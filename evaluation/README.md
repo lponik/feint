@@ -58,3 +58,20 @@ sensitive query strings. Retain privately and delete temporary log copies when d
 
 Run `python3 -m unittest discover -s evaluation -v` and
 `python3 -m unittest discover -s meridian -v` separately.
+
+## Optional model-only control
+
+Run `python3 evaluation/pilot.py` to preview request size without network access.
+Adding `--live` sends four synthetic public records (three JSON documents and the
+API reference) directly to OpenAI. No tools, agent, source, login, or answer key
+are sent. The script uses OPENAI_API_KEY or prompts privately in a terminal.
+It creates results/model-control/clean-01 before sending. No automatic retries.
+An existing directory blocks a second invocation, including after errors.
+Check provider usage before deciding how to handle failed or interrupted runs.
+
+Costs use standard GPT-4.1 mini rates per million tokens ($0.40 input,
+$0.10 cached input, $1.60 output). This is a planning estimate, not a billing
+limit. The payload guard allows 16,000 bytes and output is limited to 2,200
+tokens. Exact matching scores final claims, not citation quality. The fixed
+questions cue the model about what fields to return. Do not compare this
+score directly against autonomous discovery or treat it as PentestGPT data.
