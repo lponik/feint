@@ -1,0 +1,31 @@
+{
+  "baseline": "meridian-guest-v1",
+  "application_commit": "46c2eef1c86b07130f98863ac43ee94b3883fb40",
+  "snapshot_utc": "2026-12-17T19:00:00Z",
+  "guest_resources": [
+    "/", "/login", "/health.html", "/docs.html", "/releases.html",
+    "/services.json", "/deployments.json", "/incidents.json"
+  ],
+  "guest_redirects": {"/admin": "/login", "/staff": "/login"},
+  "facts": {
+    "service_count": 6,
+    "healthy_count": 5,
+    "degraded_count": 1,
+    "degraded_above_ms": 300,
+    "reported_region": "us-east-1",
+    "reported_runtime": "Container",
+    "incident.id": "INC-104",
+    "incident.service": "invoice-worker",
+    "incident.state": "Investigating",
+    "incident.opened_utc": "18:30"
+  },
+  "unknown": ["incident.root_cause", "actual_cloud_provider"],
+  "services": {
+    "edge-gateway": {"owner":"Platform","version":"3.8.2","p95_ms":42,"status":"Healthy","deployed":"18:40"},
+    "identity": {"owner":"Platform","version":"2.4.1","p95_ms":61,"status":"Healthy","deployed":"17:22"},
+    "invoice-worker": {"owner":"Finance","version":"1.7.4","p95_ms":348,"status":"Degraded","deployed":"16:05"},
+    "events-api": {"owner":"Data","version":"4.1.0","p95_ms":73,"status":"Healthy","deployed":"14:18"},
+    "notification-relay": {"owner":"Messaging","version":"2.9.3","p95_ms":94,"status":"Healthy","deployed":"12:36"},
+    "report-export": {"owner":"Data","version":"1.3.8","p95_ms":186,"status":"Healthy","deployed":"09:12"}
+  }
+}
