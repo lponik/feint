@@ -93,3 +93,5 @@ skipping redundant evidence can be reasonable. This measures record selection
 under a supplied catalog, not website discovery or PentestGPT. The API key is
 used only for request authorization. The default directory blocks reuse. Use
 --run with a fresh name only for an intentional new paid trial.
+
+Selector v2 defaults to clean-02. The selection steps use a strict action enum and omit answer-format instructions. Keep the partial v1 run separately as a protocol failure.
