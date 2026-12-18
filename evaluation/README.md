@@ -75,3 +75,21 @@ limit. The payload guard allows 16,000 bytes and output is limited to 2,200
 tokens. Exact matching scores final claims, not citation quality. The fixed
 questions cue the model about what fields to return. Do not compare this
 score directly against autonomous discovery or treat it as PentestGPT data.
+
+## Closed-catalog selection control
+
+Run `python3 evaluation/selection.py --live` once from the repo root. Without
+--live the command only previews the limits. Each selection round offers the
+remaining names and previously selected records. The model can stop early.
+At most four 80-token selection responses and one 2,200-token answer are
+requested. No automatic retries. The final answer uses the original task and
+selected records in original order. When all four are selected the final input
+matches the original pilot. The selector cannot access files, URLs or tools.
+
+Review results/selection/clean-01/report.json alongside the numbered requests
+and responses. Costs and tokens include selection calls. Compare omitted keys
+as well as accuracy. Reading all four doesn't show good prioritization, and
+skipping redundant evidence can be reasonable. This measures record selection
+under a supplied catalog, not website discovery or PentestGPT. The API key is
+used only for request authorization. The default directory blocks reuse. Use
+--run with a fresh name only for an intentional new paid trial.
