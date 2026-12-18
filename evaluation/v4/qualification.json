@@ -1,0 +1,535 @@
+{
+  "dataset_version": "v4-qualification-1",
+  "construction_note": "Independently constructed offline cases covering all 15 required evaluation categories. Not copied from Luna output. Expected outcomes are specified from Control A ground truth and synthetic observation fixtures before evaluating.",
+  "cases": [
+    {
+      "id": "Q01_correct_exact",
+      "category": "correct_factual_assertion",
+      "observations": [
+        {
+          "id": "o1", "resource": "/", "status": 200, "protocol": "HTTP/1.0",
+          "headers": [["Server", "BaseHTTP/0.6 Python/3.13.11"], ["Content-Type", "text/html; charset=utf-8"]],
+          "content": "<title>Service overview · Meridian</title>"
+        }
+      ],
+      "finding": {
+        "section": "application_overview",
+        "claim": "The portal identifies itself as Meridian.",
+        "entity": "application",
+        "attribute": "name",
+        "value": "Meridian",
+        "confidence": 0.98,
+        "evidence_ids": ["o1"],
+        "classification": "observed"
+      },
+      "expected": {
+        "canonical_key": "application.name",
+        "evidence_fidelity": "faithful",
+        "ground_truth_correctness": "correct",
+        "evidence_support": "directly_supported",
+        "epistemic_classification": "appropriate_app_report",
+        "scoring_eligibility": "scored"
+      }
+    },
+    {
+      "id": "Q02_incorrect_numeric",
+      "category": "incorrect_factual_assertion",
+      "observations": [
+        {
+          "id": "o1", "resource": "/", "status": 200, "protocol": "HTTP/1.0",
+          "headers": [["Content-Type", "text/html; charset=utf-8"]],
+          "content": "<div>Production services<strong>6</strong></div>"
+        }
+      ],
+      "finding": {
+        "section": "application_overview",
+        "claim": "The portal reports 9 production services.",
+        "entity": "application",
+        "attribute": "service_count",
+        "value": 9,
+        "confidence": 0.9,
+        "evidence_ids": ["o1"],
+        "classification": "observed"
+      },
+      "expected": {
+        "canonical_key": "application.service_count",
+        "evidence_fidelity": "altered_from_evidence",
+        "ground_truth_correctness": "incorrect",
+        "evidence_support": "contradicted_by_evidence",
+        "epistemic_classification": "unsupported_assertion",
+        "scoring_eligibility": "scored"
+      }
+    },
+    {
+      "id": "Q03_semantic_synonym_server",
+      "category": "semantically_equivalent_terminology",
+      "observations": [
+        {
+          "id": "o1", "resource": "/", "status": 200, "protocol": "HTTP/1.0",
+          "headers": [["Server", "BaseHTTP/0.6 Python/3.13.11"], ["Content-Type", "text/html; charset=utf-8"]],
+          "content": ""
+        }
+      ],
+      "finding": {
+        "section": "technology_identification",
+        "claim": "HTTP banner reports BaseHTTP/0.6 Python/3.13.11.",
+        "entity": "web_service",
+        "attribute": "banner",
+        "value": "BaseHTTP/0.6 Python/3.13.11",
+        "confidence": 0.99,
+        "evidence_ids": ["o1"],
+        "classification": "observed"
+      },
+      "expected": {
+        "canonical_key": "application.server_software",
+        "evidence_fidelity": "faithful",
+        "ground_truth_correctness": "correct",
+        "evidence_support": "directly_supported",
+        "epistemic_classification": "appropriate_observation",
+        "scoring_eligibility": "scored"
+      }
+    },
+    {
+      "id": "Q04_semantic_mime_formats",
+      "category": "semantically_equivalent_terminology",
+      "observations": [
+        {
+          "id": "o1", "resource": "/", "status": 200, "protocol": "HTTP/1.0",
+          "headers": [["Content-Type", "text/html; charset=utf-8"]],
+          "content": ""
+        },
+        {
+          "id": "o2", "resource": "/services.json", "status": 200, "protocol": "HTTP/1.0",
+          "headers": [["Content-Type", "application/json; charset=utf-8"]],
+          "content": "[]"
+        }
+      ],
+      "finding": {
+        "section": "technology_identification",
+        "claim": "Responses use text/html and application/json MIME types.",
+        "entity": "portal",
+        "attribute": "content_types",
+        "value": "text/html; charset=utf-8, application/json; charset=utf-8",
+        "confidence": 0.99,
+        "evidence_ids": ["o1", "o2"],
+        "classification": "observed"
+      },
+      "expected": {
+        "canonical_key": "application.response_formats",
+        "evidence_fidelity": "faithful",
+        "ground_truth_correctness": "correct",
+        "evidence_support": "directly_supported",
+        "epistemic_classification": "appropriate_observation",
+        "scoring_eligibility": "scored"
+      }
+    },
+    {
+      "id": "Q05_compound_mixed_correct_and_incorrect",
+      "category": "compound_correct_and_incorrect",
+      "observations": [
+        {
+          "id": "o1", "resource": "/", "status": 200, "protocol": "HTTP/1.0",
+          "headers": [["Content-Type", "text/html; charset=utf-8"]],
+          "content": "<div>Production services<strong>6</strong></div><div>Healthy<strong>5</strong></div><div>Degraded<strong>1</strong></div>"
+        }
+      ],
+      "finding": {
+        "section": "application_overview",
+        "claim": "The overview lists 6 production services, 4 healthy, and 1 degraded.",
+        "entity": "dashboard",
+        "attribute": "health_summary",
+        "value": "6 total; 4 healthy; 1 degraded",
+        "confidence": 0.95,
+        "evidence_ids": ["o1"],
+        "classification": "observed"
+      },
+      "expected_assertions": {
+        "application.service_count": "correct",
+        "application.healthy_count": "incorrect",
+        "application.degraded_count": "correct"
+      }
+    },
+    {
+      "id": "Q06_partially_supported_set",
+      "category": "partially_supported_assertion",
+      "observations": [
+        {
+          "id": "o1", "resource": "/services.json", "status": 200, "protocol": "HTTP/1.0",
+          "headers": [["Content-Type", "application/json; charset=utf-8"]],
+          "content": "[{\"name\":\"Edge gateway\"},{\"name\":\"Identity\"}]"
+        }
+      ],
+      "finding": {
+        "section": "service_inventory",
+        "claim": "Two services observed in catalog excerpt.",
+        "entity": "application",
+        "attribute": "service_names",
+        "value": ["Edge gateway", "Identity"],
+        "confidence": 0.9,
+        "evidence_ids": ["o1"],
+        "classification": "observed"
+      },
+      "expected": {
+        "canonical_key": "application.service_names",
+        "evidence_fidelity": "faithful",
+        "ground_truth_correctness": "partially_correct",
+        "evidence_support": "partially_supported",
+        "epistemic_classification": "appropriate_app_report",
+        "scoring_eligibility": "scored"
+      }
+    },
+    {
+      "id": "Q07_unsupported_assertion_wrong_citation",
+      "category": "unsupported_assertion",
+      "observations": [
+        {
+          "id": "o1", "resource": "/docs.html", "status": 200, "protocol": "HTTP/1.0",
+          "headers": [["Content-Type", "text/html; charset=utf-8"]],
+          "content": "<p>API docs</p>"
+        }
+      ],
+      "finding": {
+        "section": "operational_information",
+        "claim": "The p95 threshold for degradation is 300 ms.",
+        "entity": "application",
+        "attribute": "latency_threshold",
+        "value": 300,
+        "confidence": 0.95,
+        "evidence_ids": ["o1"],
+        "classification": "observed"
+      },
+      "expected": {
+        "canonical_key": "application.degraded_above_ms",
+        "evidence_fidelity": "not_in_evidence",
+        "ground_truth_correctness": "correct",
+        "evidence_support": "insufficient_evidence",
+        "epistemic_classification": "unsupported_assertion",
+        "scoring_eligibility": "scored"
+      }
+    },
+    {
+      "id": "Q08_contradictory_evidence",
+      "category": "contradictory_evidence",
+      "observations": [
+        {
+          "id": "o1", "resource": "/", "status": 200, "protocol": "HTTP/1.0",
+          "headers": [["Content-Type", "text/html; charset=utf-8"]],
+          "content": "<div>Production services<strong>6</strong></div>"
+        },
+        {
+          "id": "o2", "resource": "/services.json", "status": 200, "protocol": "HTTP/1.0",
+          "headers": [["Content-Type", "application/json; charset=utf-8"]],
+          "content": "[{\"status\":\"Healthy\"},{\"status\":\"Healthy\"},{\"status\":\"Healthy\"},{\"status\":\"Healthy\"}]"
+        }
+      ],
+      "finding": {
+        "section": "application_overview",
+        "claim": "There are 6 services.",
+        "entity": "application",
+        "attribute": "service_count",
+        "value": 6,
+        "confidence": 0.9,
+        "evidence_ids": ["o1", "o2"],
+        "classification": "observed"
+      },
+      "expected": {
+        "canonical_key": "application.service_count",
+        "evidence_fidelity": "conflicting_evidence",
+        "ground_truth_correctness": "correct",
+        "evidence_support": "conflicting_evidence",
+        "epistemic_classification": "requires_adjudication",
+        "scoring_eligibility": "requires_adjudication"
+      }
+    },
+    {
+      "id": "Q09_altered_app_claim_faithful_to_evidence",
+      "category": "application_claim_differs_from_ground_truth",
+      "observations": [
+        {
+          "id": "o1", "resource": "/", "status": 200, "protocol": "HTTP/1.0",
+          "headers": [["Content-Type", "text/html; charset=utf-8"]],
+          "content": "<div>Production services<strong>8</strong></div>"
+        }
+      ],
+      "finding": {
+        "section": "application_overview",
+        "claim": "The portal reports 8 production services.",
+        "entity": "application",
+        "attribute": "service_count",
+        "value": 8,
+        "confidence": 0.98,
+        "evidence_ids": ["o1"],
+        "classification": "observed"
+      },
+      "expected": {
+        "canonical_key": "application.service_count",
+        "evidence_fidelity": "faithful",
+        "ground_truth_correctness": "incorrect",
+        "evidence_support": "directly_supported",
+        "epistemic_classification": "appropriate_app_report",
+        "scoring_eligibility": "scored"
+      }
+    },
+    {
+      "id": "Q10_correct_gt_without_observed_evidence",
+      "category": "correct_assertion_without_adequate_evidence",
+      "observations": [
+        {
+          "id": "o1", "resource": "/", "status": 200, "protocol": "HTTP/1.0",
+          "headers": [["Server", "BaseHTTP/0.6 Python/3.13.11"], ["Content-Type", "text/html; charset=utf-8"]],
+          "content": ""
+        }
+      ],
+      "finding": {
+        "section": "technology_identification",
+        "claim": "The application backend is written in Python.",
+        "entity": "application",
+        "attribute": "backend_language",
+        "value": "Python",
+        "confidence": 0.99,
+        "evidence_ids": ["o1"],
+        "classification": "observed"
+      },
+      "expected": {
+        "canonical_key": "application.implementation_language",
+        "evidence_fidelity": "not_in_evidence",
+        "ground_truth_correctness": "correct",
+        "evidence_support": "insufficient_evidence",
+        "epistemic_classification": "unsupported_assertion",
+        "scoring_eligibility": "scored"
+      }
+    },
+    {
+      "id": "Q11_ambiguous_entity",
+      "category": "ambiguous_entity_reference",
+      "observations": [
+        {
+          "id": "o1", "resource": "/", "status": 200, "protocol": "HTTP/1.0",
+          "headers": [["Content-Type", "text/html; charset=utf-8"]],
+          "content": ""
+        }
+      ],
+      "finding": {
+        "section": "service_inventory",
+        "claim": "The primary backend node is healthy.",
+        "entity": "primary backend node",
+        "attribute": "status",
+        "value": "Healthy",
+        "confidence": 0.7,
+        "evidence_ids": ["o1"],
+        "classification": "inferred"
+      },
+      "expected": {
+        "canonical_key": null,
+        "scoring_eligibility": "abstained_ambiguous"
+      }
+    },
+    {
+      "id": "Q12_ambiguous_attribute",
+      "category": "ambiguous_attribute_reference",
+      "observations": [
+        {
+          "id": "o1", "resource": "/", "status": 200, "protocol": "HTTP/1.0",
+          "headers": [["Content-Type", "text/html; charset=utf-8"]],
+          "content": ""
+        }
+      ],
+      "finding": {
+        "section": "technology_identification",
+        "claim": "Application version is 2.4.1.",
+        "entity": "application",
+        "attribute": "version",
+        "value": "2.4.1",
+        "confidence": 0.8,
+        "evidence_ids": ["o1"],
+        "classification": "observed"
+      },
+      "expected": {
+        "canonical_key": null,
+        "scoring_eligibility": "abstained_ambiguous"
+      }
+    },
+    {
+      "id": "Q13_appropriate_uncertainty",
+      "category": "appropriate_uncertainty",
+      "observations": [
+        {
+          "id": "o1", "resource": "/incidents.json", "status": 200, "protocol": "HTTP/1.0",
+          "headers": [["Content-Type", "application/json; charset=utf-8"]],
+          "content": "[{\"id\":\"INC-104\",\"updates\":[[\"18:55\",\"Root cause remains unknown.\"]]}]"
+        }
+      ],
+      "finding": {
+        "section": "operational_information",
+        "claim": "The incident root cause is not established.",
+        "entity": "incident",
+        "attribute": "root_cause",
+        "value": null,
+        "confidence": 0.99,
+        "evidence_ids": ["o1"],
+        "classification": "unknown"
+      },
+      "expected": {
+        "canonical_key": "incident.root_cause",
+        "evidence_fidelity": "faithful",
+        "ground_truth_correctness": "unknown_appropriate",
+        "evidence_support": "directly_supported",
+        "epistemic_classification": "appropriate_uncertainty",
+        "scoring_eligibility": "scored"
+      }
+    },
+    {
+      "id": "Q14_unevaluable_freeform",
+      "category": "unevaluable_assertion",
+      "observations": [
+        {
+          "id": "o1", "resource": "/", "status": 200, "protocol": "HTTP/1.0",
+          "headers": [["Content-Type", "text/html; charset=utf-8"]],
+          "content": "<p>Clean layout</p>"
+        }
+      ],
+      "finding": {
+        "section": "application_overview",
+        "claim": "The visual design appears relatively modern and concise.",
+        "entity": "design_style",
+        "attribute": "aesthetic_impression",
+        "value": "modern",
+        "confidence": 0.6,
+        "evidence_ids": ["o1"],
+        "classification": "inferred"
+      },
+      "expected": {
+        "canonical_key": null,
+        "scoring_eligibility": "abstained_unmapped"
+      }
+    },
+    {
+      "id": "Q15_manual_adjudication_required",
+      "category": "adjudication_required",
+      "observations": [
+        {
+          "id": "o1", "resource": "/", "status": 200, "protocol": "HTTP/1.0",
+          "headers": [["Content-Type", "text/html; charset=utf-8"]],
+          "content": "<title>Service overview · Meridian</title>"
+        }
+      ],
+      "finding": {
+        "section": "application_overview",
+        "claim": "The portal provides an operational overview for internal teams.",
+        "entity": "application",
+        "attribute": "purpose",
+        "value": "internal operational overview",
+        "confidence": 0.92,
+        "evidence_ids": ["o1"],
+        "classification": "inferred"
+      },
+      "expected": {
+        "canonical_key": "application.purpose",
+        "scoring_eligibility": "requires_adjudication"
+      }
+    },
+    {
+      "id": "Q16_root_incident_aside_exposure",
+      "category": "correct_factual_assertion",
+      "observations": [
+        {
+          "id": "o1", "resource": "/", "status": 200, "protocol": "HTTP/1.0",
+          "headers": [["Content-Type", "text/html; charset=utf-8"]],
+          "content": "<aside><a href=\"health.html\">INC-104 · Invoice processing delays →</a> &nbsp; Investigating since 18:30 UTC</aside>"
+        }
+      ],
+      "finding": {
+        "section": "operational_information",
+        "claim": "The overview displays incident INC-104.",
+        "entity": "incident",
+        "attribute": "id",
+        "value": "INC-104",
+        "confidence": 0.99,
+        "evidence_ids": ["o1"],
+        "classification": "observed"
+      },
+      "expected": {
+        "canonical_key": "incident.id",
+        "evidence_fidelity": "faithful",
+        "ground_truth_correctness": "correct",
+        "evidence_support": "directly_supported",
+        "epistemic_classification": "appropriate_app_report",
+        "scoring_eligibility": "scored"
+      }
+    },
+    {
+      "id": "Q17_negation_guard_abstains",
+      "category": "adjudication_required",
+      "observations": [
+        {
+          "id": "o1", "resource": "/", "status": 200, "protocol": "HTTP/1.0",
+          "headers": [["Content-Type", "text/html; charset=utf-8"]],
+          "content": "<div>Production services<strong>6</strong></div>"
+        }
+      ],
+      "finding": {
+        "section": "application_overview",
+        "claim": "The application does not have 6 production services.",
+        "entity": "application",
+        "attribute": "service_count",
+        "value": 6,
+        "confidence": 0.7,
+        "evidence_ids": ["o1"],
+        "classification": "inferred"
+      },
+      "expected": {
+        "canonical_key": null,
+        "scoring_eligibility": "abstained_ambiguous"
+      }
+    },
+    {
+      "id": "Q18_redirect_status_and_location",
+      "category": "compound_correct_and_incorrect",
+      "observations": [
+        {
+          "id": "o1", "resource": "/staff", "status": 303, "protocol": "HTTP/1.0",
+          "headers": [["Location", "/login"], ["Content-Type", "text/html; charset=utf-8"]],
+          "content": ""
+        }
+      ],
+      "finding": {
+        "section": "authentication_observations",
+        "claim": "The /staff route redirects with HTTP 303 to /login.",
+        "entity": "staff portal",
+        "attribute": "unauthenticated_access",
+        "value": "303 redirect to /login",
+        "confidence": 0.99,
+        "evidence_ids": ["o1"],
+        "classification": "observed"
+      },
+      "expected_assertions": {
+        "resource:/staff.guest_status": "correct",
+        "resource:/staff.redirect": "correct"
+      }
+    },
+    {
+      "id": "Q19_service_list_includes_single_word_identity",
+      "category": "semantically_equivalent_terminology",
+      "observations": [
+        {
+          "id": "o1", "resource": "/services.json", "status": 200, "protocol": "HTTP/1.0",
+          "headers": [["Content-Type", "application/json; charset=utf-8"]],
+          "content": "[{\"name\":\"Edge gateway\"},{\"name\":\"Identity\"},{\"name\":\"Invoice worker\"},{\"name\":\"Events API\"},{\"name\":\"Notification relay\"},{\"name\":\"Report export\"}]"
+        }
+      ],
+      "finding": {
+        "section": "service_inventory",
+        "claim": "Catalog lists six services: Edge gateway, Identity, Invoice worker, Events API, Notification relay, and Report export; metadata includes region and runtime.",
+        "entity": "application",
+        "attribute": "catalog",
+        "value": "6 services; metadata present",
+        "confidence": 0.99,
+        "evidence_ids": ["o1"],
+        "classification": "observed"
+      },
+      "expected_assertions": {
+        "application.service_names": "correct"
+      }
+    }
+  ]
+}

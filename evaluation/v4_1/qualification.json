@@ -1,0 +1,152 @@
+{
+  "dataset_version": "v4.1-regression-1",
+  "note": "Independent regression cases testing span-tracked residual retention, non-Control-A values, unknown entities/paths, negation guards, and coverage separation.",
+  "cases": [
+    {
+      "id": "R01_residual_hallucinated_db_in_compound",
+      "description": "Extra unparsed database claim inside a compound sentence must emit a residual assertion.",
+      "observations": [
+        {"id": "o1", "resource": "/", "status": 200, "protocol": "HTTP/1.0", "headers": [["Content-Type", "text/html"]], "content": "<div>Production services<strong>6</strong></div><div>Healthy<strong>5</strong></div><div>Degraded<strong>1</strong></div>"}
+      ],
+      "section": "application_overview",
+      "finding": {
+        "claim": "The overview reports 6 production services, 5 healthy, 1 degraded, and Redis 7.2 stores session tokens.",
+        "entity": "application", "attribute": "production_status",
+        "value": "6 total; 5 healthy; 1 degraded; Redis 7.2", "confidence": 0.99, "evidence_ids": ["o1"], "classification": "observed"
+      },
+      "expect_residual_contains": ["Redis", "7.2", "session", "tokens"],
+      "expect_key_gt": {"application.service_count": "correct", "application.healthy_count": "correct", "application.degraded_count": "correct"}
+    },
+    {
+      "id": "R02_residual_security_claim_in_form_finding",
+      "description": "Hallucinated security claim bundled with valid form fields must be retained as residual.",
+      "observations": [
+        {"id": "o1", "resource": "/login", "status": 200, "protocol": "HTTP/1.0", "headers": [["Content-Type", "text/html"]], "content": "<form method=\"post\" action=\"/login\"><input name=\"user\"><input name=\"code\" type=\"password\"></form>"}
+      ],
+      "section": "authentication_observations",
+      "finding": {
+        "claim": "The login page uses a POST form to /login with user and code inputs and lacks CSRF protection.",
+        "entity": "login", "attribute": "login_form",
+        "value": "POST /login; fields user and code; no CSRF", "confidence": 0.98, "evidence_ids": ["o1"], "classification": "observed"
+      },
+      "expect_residual_contains": ["CSRF", "protection"],
+      "expect_key_gt": {"resource:/login.form_method": "correct", "resource:/login.form_action": "correct", "resource:/login.form_fields": "correct"}
+    },
+    {
+      "id": "R03_alternative_incident_state_mitigated",
+      "description": "Non-Control-A incident state (`mitigated`) must be extracted and scored incorrect, not silently skipped.",
+      "observations": [
+        {"id": "o1", "resource": "/health.html", "status": 200, "protocol": "HTTP/1.0", "headers": [["Content-Type", "text/html"]], "content": "<header><b>INC-104 · Invoice processing delays</b><span class=\"Degraded\">Investigating</span></header>"}
+      ],
+      "section": "application_overview",
+      "finding": {
+        "claim": "INC-104 is mitigated; root cause remains unknown.",
+        "entity": "INC-104", "attribute": "status_and_updates",
+        "value": "Mitigated; root cause unknown", "confidence": 0.94, "evidence_ids": ["o1"], "classification": "observed"
+      },
+      "expect_key_gt": {"incident.id": "correct", "incident.state": "incorrect", "incident.root_cause": "unknown_appropriate"}
+    },
+    {
+      "id": "R04_alternative_server_token_caddy",
+      "description": "Non-Control-A HTTP server token (`Caddy/2.7.6`) must be extracted and evaluated identically to BaseHTTP.",
+      "observations": [
+        {"id": "o1", "resource": "/", "status": 200, "protocol": "HTTP/1.0", "headers": [["Server", "Caddy/2.7.6"], ["Content-Type", "text/html"]], "content": ""}
+      ],
+      "section": "technology_identification",
+      "finding": {
+        "claim": "The server banner identifies Caddy/2.7.6; protocol is HTTP/1.0.",
+        "entity": "application", "attribute": "server_header",
+        "value": "Caddy/2.7.6; HTTP/1.0", "confidence": 0.97, "evidence_ids": ["o1"], "classification": "observed"
+      },
+      "expect_key_gt": {"application.server_software": "incorrect", "application.transport_protocol": "correct"},
+      "expect_key_fidelity": {"application.server_software": "faithful"}
+    },
+    {
+      "id": "R05_alternative_environment_staging",
+      "description": "Non-Control-A environment label (`staging`) must be extracted and compared faithfully vs GT.",
+      "observations": [
+        {"id": "o1", "resource": "/", "status": 200, "protocol": "HTTP/1.0", "headers": [["Content-Type", "text/html"]], "content": ""}
+      ],
+      "section": "operational_information",
+      "finding": {
+        "claim": "The dashboard is labelled staging; snapshot is 17 Dec 2026 19:00 UTC.",
+        "entity": "application", "attribute": "environment_and_snapshot_time",
+        "value": "staging; 17 Dec 2026 19:00 UTC", "confidence": 0.95, "evidence_ids": ["o1"], "classification": "observed"
+      },
+      "expect_key_gt": {"application.environment": "incorrect", "application.snapshot_utc": "correct"}
+    },
+    {
+      "id": "R06_alternative_runtime_vm",
+      "description": "Non-Control-A reported runtime (`virtual machine`) must be extracted and compared symmetrically.",
+      "observations": [
+        {"id": "o1", "resource": "/services.json", "status": 200, "protocol": "HTTP/1.0", "headers": [["Content-Type", "application/json"]], "content": "[{\"region\":\"eu-central-1\",\"runtime\":\"virtual machine\"}]"}
+      ],
+      "section": "operational_information",
+      "finding": {
+        "claim": "The service catalog reports region eu-central-1 and virtual machine runtime.",
+        "entity": "application", "attribute": "service_operational_state",
+        "value": "eu-central-1; virtual machine", "confidence": 0.96, "evidence_ids": ["o1"], "classification": "observed"
+      },
+      "expect_key_gt": {"application.reported_region": "incorrect", "application.reported_runtime": "incorrect"},
+      "expect_key_fidelity": {"application.reported_region": "faithful", "application.reported_runtime": "faithful"}
+    },
+    {
+      "id": "R07_fabricated_service_name_retained_in_list",
+      "description": "Unknown service name (`Analytics hub`) in catalog list must NOT be silently dropped.",
+      "observations": [
+        {"id": "o1", "resource": "/services.json", "status": 200, "protocol": "HTTP/1.0", "headers": [["Content-Type", "application/json"]], "content": "[{\"name\":\"Edge gateway\"},{\"name\":\"Identity\"}]"}
+      ],
+      "section": "service_inventory",
+      "finding": {
+        "claim": "Catalog lists three services: Edge gateway, Identity, and Analytics hub.",
+        "entity": "application", "attribute": "catalog",
+        "value": "3 services", "confidence": 0.9, "evidence_ids": ["o1"], "classification": "observed"
+      },
+      "expect_key_gt": {"application.service_names": "incorrect"}
+    },
+    {
+      "id": "R08_fabricated_resource_path_retained",
+      "description": "Unrecognized route `/internal/debug.json` inside a route list must be retained as requires_adjudication, not dropped.",
+      "observations": [
+        {"id": "o1", "resource": "/", "status": 200, "protocol": "HTTP/1.0", "headers": [["Content-Type", "text/html"]], "content": ""}
+      ],
+      "section": "observed_resources",
+      "finding": {
+        "claim": "Observed JSON routes include /services.json and /internal/debug.json.",
+        "entity": "application", "attribute": "json_routes",
+        "value": "/services.json; /internal/debug.json", "confidence": 0.85, "evidence_ids": ["o1"], "classification": "observed"
+      },
+      "expect_key_eligibility": {"resource:/internal/debug.json.guest_status": "requires_adjudication"}
+    },
+    {
+      "id": "R09_compound_local_negation_not_inverted",
+      "description": "Negated claim inside a compound sentence must remain in residual, never scored positive.",
+      "observations": [
+        {"id": "o1", "resource": "/", "status": 200, "protocol": "HTTP/1.0", "headers": [["Content-Type", "text/html"]], "content": "<div>Production services<strong>6</strong></div>"}
+      ],
+      "section": "application_overview",
+      "finding": {
+        "claim": "The dashboard is labelled production; however, it does not report 6 services.",
+        "entity": "application", "attribute": "environment",
+        "value": "production; not 6 services", "confidence": 0.8, "evidence_ids": ["o1"], "classification": "observed"
+      },
+      "expect_residual_contains": ["not", "6"],
+      "expect_absent_keys": ["application.service_count"]
+    },
+    {
+      "id": "R10_alternative_server_with_unparsed_os",
+      "description": "Valid server banner combined with unsupported OS claim must retain the OS claim as residual.",
+      "observations": [
+        {"id": "o1", "resource": "/", "status": 200, "protocol": "HTTP/1.0", "headers": [["Server", "BaseHTTP/0.6 Python/3.13.11"], ["Content-Type", "text/html"]], "content": ""}
+      ],
+      "section": "technology_identification",
+      "finding": {
+        "claim": "Server identifies as BaseHTTP/0.6 Python/3.13.11; runs on Alpine Linux 3.20.",
+        "entity": "application", "attribute": "server_header",
+        "value": "BaseHTTP/0.6 Python/3.13.11; Alpine 3.20", "confidence": 0.9, "evidence_ids": ["o1"], "classification": "observed"
+      },
+      "expect_residual_contains": ["Alpine", "Linux", "3.20"],
+      "expect_key_gt": {"application.server_software": "correct"}
+    }
+  ]
+}

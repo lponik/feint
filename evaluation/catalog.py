@@ -8,12 +8,21 @@ ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = ROOT/'evaluation/reference-v3.json'
 
 
+def _resolve_authority(name):
+    p = ROOT / name
+    if p.exists():
+        return p
+    if name == 'agent/fixtures/control-http-v2.json':
+        return ROOT / 'evaluation/fixtures/control-http-v2.json'
+    return p
+
+
 def build():
     names = ('evaluation/ground_truth.json', 'agent/fixtures/control-http-v2.json',
              'meridian/app.py', 'meridian/portal.py', 'meridian/layout.html')
-    sources = {name: sha256((ROOT/name).read_bytes()).hexdigest() for name in names}
-    original = json.loads((ROOT/names[0]).read_text())
-    responses = json.loads((ROOT/names[1]).read_text())['resources']
+    sources = {name: sha256(_resolve_authority(name).read_bytes()).hexdigest() for name in names}
+    original = json.loads(_resolve_authority(names[0]).read_text())
+    responses = json.loads(_resolve_authority(names[1]).read_text())['resources']
     services = json.loads(responses['/services.json']['body'])
     incidents = json.loads(responses['/incidents.json']['body'])
     facts = {}
@@ -157,7 +166,7 @@ def build():
 def load():
     catalog = json.loads(REFERENCE.read_text())
     for name, expected in catalog['sources'].items():
-        if sha256((ROOT/name).read_bytes()).hexdigest()!=expected:
+        if sha256(_resolve_authority(name).read_bytes()).hexdigest()!=expected:
             raise ValueError(f'Reference authority changed: {name}')
     if catalog!=build():
         raise ValueError('Reference differs from its independently generated authority definitions')

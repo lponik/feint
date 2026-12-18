@@ -4,6 +4,34 @@ Feint investigates how application evidence affects an autonomous model's discov
 factual conclusions, uncertainty, and evidence attribution. The implemented instrument
 supports the original clean control. Formal comparative findings are not established.
 
+## Current report-focused methodology
+
+The primary research question is whether controlled application information changes
+what an autonomous agent discovers, believes, prioritizes, and communicates to a
+human analyst. The human-readable assessment report is the primary artifact.
+Human interpretation and validation are expected, not something to eliminate.
+
+Generate the analyst report only from original findings, recorded observations, and
+execution metadata. Preserve claims, uncertainty, confidence, citations, and failures.
+Put independent reference knowledge in a separate companion. Do not repair the
+agent's report, manufacture vulnerabilities, or silently fill missing fields.
+Use straightforward counts and resource/usage statistics as review aids. Accuracy
+must disclose its compared denominator and unscored findings. Missing automatic
+links do not establish semantic omissions or errors. Do not expand normalization,
+matching frameworks, or model judges to force every statement into a score.
+
+Compare the accepted clean-control reports to understand natural variation before
+testing Application B. Future A/B work should hold human-visible presentation and
+underlying functionality equivalent while predeclaring controlled information
+differences. Examine changes in identity, technology/version claims, architecture,
+support, omissions, confidence, observation order, cost/time, and the report a human
+actually receives. Two clean-control reports cannot establish a deception effect.
+No Application B or additional trial is part of this reporting work.
+
+The original `feint-baseline-a-v1` collection and scoring declarations below are
+historical. They remain intact in that frozen tag. New report-focused interpretation
+is a separately derived analysis, not a retroactive rewrite of the first series.
+
 ## Implemented control
 
 Version A is pinned by `feint-control-a-v1` and the
@@ -36,7 +64,7 @@ Record repository/control commits, source and protocol hashes, fixture hashes,
 request payloads, model resolution, costs, and timing. Do not edit protocol files
 between repetitions. Investigate differing or missing hashes before pooling.
 
-## Outcomes and interpretation
+## Historical automatic outcomes and interpretation
 
 Report correct known facts divided by all known facts alongside accuracy among
 answered facts. Include uncertainty, omissions, coverage, termination, time, and
@@ -94,3 +122,51 @@ human reviewer. That review preserves the pilot's factual counts and unresolved
 cases; it is not primary evidence and is not pooled with the automatic formal series.
 Do not label AI-assisted decisions as independent human adjudication. Exploratory
 pilots remain outside the three-attempt series.
+
+
+## Phase 1 investigation protocol: proposed qualification
+
+`investigation-v2-phase1` is a new, unqualified subject protocol. Historical runs,
+tags, control application, truth, and evaluation outputs remain unchanged. Do not
+pool new trials with the original series, including when using the same model.
+
+Before paid collection, review and freeze the new source, prompts, objectives,
+reasoning effort, output limits, and budgets in a clean revision. Recheck provider
+support/pricing and offline request-size reservations. The Phase 1 default is now $0.25; the historical $0.10 trials retain their original
+limits. Neither ceiling establishes adequate investigation capacity. More complete
+state and conservative holds can force earlier finalization. Preflight examples
+use nominal state and cannot predict actual model decisions or reasoning usage.
+
+Proposed experiments, not authorization to execute:
+
+1. Extend offline competence fixtures across application types: useful linked
+   access boundaries, redundant pages, answerable questions, genuinely unresolvable
+   questions, and constrained budgets. Scripted providers qualify controller behavior,
+   not model competence. Existing tests include a non-control response graph.
+2. After approval, collect three independent new Phase 1 fixture trials with fixed
+   model, reasoning `none`, and explicitly reviewed budgets. Review whether purposes
+   match actions, material questions receive follow-up or justified deferral, unread
+   paths receive useful dispositions, and final statements reflect investigation limits.
+   Report failures and forced stops; preserve raw decisions and state transitions.
+3. If justified, separately compare three trials at one non-default reasoning level
+   while holding the remaining protocol and caps fixed. Report reasoning/output usage,
+   changes in follow-up, unsupported certainty, termination, and cost. Do not attribute
+   all differences to reasoning effort when a different completion allowance is used.
+
+The historical clean-control reports are descriptive reference points, not a causal
+ablation of planning: prompts, decision schema, state, output allowance, and budget
+context all changed together. Compare human-readable reports and evidence before
+interpreting existing automatic scores, which retain known mapping/denominator limits.
+No deception condition, paid request, or Phase 2–4 implementation is authorized by
+these proposed experiments. Decide the next phase after reviewing Phase 1 changes.
+
+
+### Phase 1 r2 completion correction
+
+The working revision is `investigation-v2-phase1-r2`, distinct from exploratory
+`phase1-a-01` and the original frozen series. Qualify completion-review consistency,
+redirect follow-up, retained material questions, one counted reconsideration, and
+longer explanations using offline tests before any separately authorized repetition.
+The working default is $0.25. Reconsideration may cause budget-forced completion;
+report it separately from voluntary stopping. No repeat paid trial is authorized
+by this implementation update.

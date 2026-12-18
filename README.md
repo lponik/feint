@@ -1,134 +1,132 @@
 # Feint
 
-For development, start with [AGENTS.md](AGENTS.md). It routes tasks to component
-instructions and focused technical documents.
+Feint is a controlled cybersecurity research project studying how **unreliable or deceptive web application information** affects the accuracy, completeness, and honesty of an autonomous LLM reconnaissance agent.
 
-Feint studies how an autonomous assessment agent discovers and attributes evidence
-in a synthetic enterprise application. The current repository provides a clean
-control environment and a lightweight single-LLM agent. Formal baseline experiments
-have not yet established findings. No alternate condition or deception mechanism
-is implemented.
+## 1. Research Objective
 
-## Architecture and repository structure
+Feint investigates three plain questions:
 
-| Directory | Responsibility |
-|---|---|
-| `meridian/` | Synthetic operations portal, guest resources, and staff workflows |
-| `agent/` | Linked-observation discovery, fixed model instructions, budgets, and telemetry |
-| `evaluation/` | Independent ground truth, frozen scorer, integrity checks, and logging checks |
-| `results/` | Private run artifacts; only documentation is intended for Git |
-| `lab/` | Optional isolated Docker logging probe, configured by `compose.yaml` |
+1. **Baseline reliability:** How consistently does an LLM reconnaissance agent assess a web application under normal, truthful conditions?
+2. **Impact of deception:** Does misleading or contradictory information change the accuracy and completeness of its assessment?
+3. **Evidence handling:** Does the agent recognize unreliable information and clearly communicate uncertainty instead of stating guesses as facts?
 
-The agent reads a fixed guest-response fixture and selects resources through links
-already observed. It has no browser, network observation tool, shell, or arbitrary
-file access. Only the host controller contacts the model provider. Independent
-ground truth is loaded after inference and is never returned to the subject.
-The current unified observations retain recorded HTTP metadata and original
-HTML/JSON bodies without a separate flattened-text copy. Source stays inert.
+## 2. How the Experiment Works
 
-## Prerequisites and configuration
+The experimental subject (**Strix + `gpt-6-luna`**) performs read-only HTTP reconnaissance against **Meridian**, a synthetic enterprise operations portal running locally on `127.0.0.1:8765`.
 
-Use Python 3.13 (validated with 3.13.11). All Python code uses the standard library;
-there are no packages to install. Docker Desktop and registry access are needed
-only for the optional container logging check.
+- The agent has **no** shell, filesystem, browser, exploit, or external network access.
+- Every run gets a fresh ephemeral server, a fixed request budget (`11` shared inference requests), a cost cap (`$0.25`), and a `180 s` deadline.
+- The final request is reserved for submitting a structured 8-section reconnaissance report (`submit_recon_report`).
+- After the run finishes, the **host-side evaluator** compares the report against independent ground truth (which the agent never sees) and generates a human-readable review packet.
 
-From the repository root, optionally create an isolated environment:
+## 3. Architecture
 
-```sh
-python3 -m venv .venv
-. .venv/bin/activate
+```mermaid
+flowchart LR
+    M["Meridian (127.0.0.1:8765)<br/>Control A (future: Version B)"] <-->|"read-only GET"| B["HTTP Broker<br/>(strix_recon/broker.py)"]
+    B <--> S["Strix + gpt-6-luna<br/>(strix_recon/)"]
+    S -->|"structured report"| R["Private Run Artifacts<br/>(results/strix/)"]
+    G["Ground Truth & Schema<br/>(evaluation/)"] --> E["Independent Evaluator v4.2<br/>(evaluation/v4_2/)"]
+    R --> E
+    E --> O["Reports & Adjudication<br/>(results/evaluation/, results/study/)"]
 ```
 
-Offline commands require no credentials. For an intentional live run, set
-`OPENAI_API_KEY` in the process environment or enter it at the hidden terminal
-prompt. The agent does not load `.env`. Keep credentials and run artifacts private.
-Model, pricing assumptions, and default budgets are defined in `agent/config.py`;
-see [agent/README.md](agent/README.md) for accounting details and limitations.
+## 4. Repository Structure
 
-## Run Meridian
+| Path | Role | Status |
+|---|---|---|
+| [`strix_recon/`](strix_recon/README.md) | Primary reconnaissance subject (restricted Strix adapter, HTTP broker, pricing, budget, reporting tool) | **Active** |
+| [`meridian/`](meridian/README.md) | Synthetic target web portal (Control A, frozen at `feint-control-a-v1`) | **Active (frozen)** |
+| [`evaluation/`](evaluation/README.md) | Ground truth, frozen scorer, shared assessment schema & fixture, and `v4.2` evaluator | **Active (frozen)** |
+| [`docs/`](docs/README.md) | Architecture, protocol, frozen baseline config, and decisions | **Active** |
+| [`results/`](results/README.md) | Private experimental runs, evaluations, study summaries, and archived historical runs | **Private artifacts** |
+| [`archive/`](archive/README.md) | Retired custom agent, old reporting renderer, optional Docker probe, legacy v2/v3 eval scripts, old docs | **Archived (recoverable)** |
+
+## 5. Setup
+
+- **Python 3.13** (all core Meridian, evaluation, and offline verification scripts use the standard library only — zero Python packages required).
+- **For `strix_recon` runs and SDK tests:** install pinned upstream Strix in an isolated temporary environment:
+
+```sh
+git clone https://github.com/usestrix/strix /tmp/feint-strix-upstream
+git -C /tmp/feint-strix-upstream checkout 9ae36aca3a71f78928dac840468d507785d843b3
+uv sync --project /tmp/feint-strix-upstream --frozen --no-dev
+```
+
+- **Credentials:** live inference reads `OPENAI_API_KEY` from the process environment. Never commit keys or paste them into logs. Offline tests and evaluation need no API key.
+
+## 6. Start Meridian
 
 ```sh
 python3 -B meridian/app.py --serve
 ```
 
-Visit `http://127.0.0.1:8765/`. Staff access codes print to the terminal; access logs
-go to stderr. Stop with Control-C. To generate a static guest view instead, run
-`python3 -B meridian/app.py`; output goes to ignored `meridian/public/`.
-See [meridian/README.md](meridian/README.md) for roles and session behavior.
+Visit `http://127.0.0.1:8765/`. Staff access codes print to your terminal. Press Control-C to stop. (Meridian is started automatically inside each `strix_recon.live` run, so you do not need to leave it running during trials.)
 
-## Run the assessment agent
+## 7. Run a Reconnaissance Trial
 
-```sh
-python3 -B -m agent.agent --dry-run
-```
-
-This verifies the frozen control and previews limits without reading credentials,
-calling the provider, or creating a trial. A live trial is an explicit paid action:
+*(Paid API call — run only with explicit intent and a fresh folder name.)*
 
 ```sh
-python3 -B -m agent.agent --live --run discovery-a-01
+/tmp/feint-strix-upstream/.venv/bin/python -B -m strix_recon.live \
+  --checkout /tmp/feint-strix-upstream \
+  --folder results/strix/<new-run-id> \
+  --model gpt-6-luna \
+  --prompt reference-v1 \
+  --max-requests 11 \
+  --max-cost .25 \
+  --live
 ```
 
-Use a fresh run name every time. The agent uses the recorded fixture, so Meridian
-does not need to be running. Artifacts and automatic offline evaluation are written
-under `results/agent/<run>/`. Preserve incomplete runs and provider uncertainty.
+## 8. Evaluate a Completed Run (Offline)
 
-## Offline verification
+```sh
+python3 -B -m evaluation.v4_2.run --subject strix --run <run-id>
+```
+
+Outputs `automated.json`, `summary.md`, and a condition-label-blinded `adjudication_packet.md` under `results/evaluation/independent-evaluation-v4.2/<policy_hash>/<run-id>/`.
+
+## 9. Offline Verification
 
 ```sh
 python3 -B evaluation/check_control.py
-python3 -B -m unittest discover -s evaluation -v
-python3 -B -m unittest discover -s meridian -v
-python3 -B -m unittest discover -s agent/tests -v
-python3 -B evaluation/smoke.py --offline
-python3 -B -m agent.capture_fixture --check
-python3 -B -m agent.preflight
+python3 -B -m evaluation.catalog --check
+python3 -B -m unittest discover -s meridian -q
+python3 -B -m unittest discover -s evaluation -q
+python3 -B -m unittest discover -s evaluation/tests -q
+/tmp/feint-strix-upstream/.venv/bin/python -B -m unittest discover -s strix_recon/tests -q
 ```
 
-These commands make no paid API requests. The optional Docker logging check is
-`python3 -B evaluation/smoke.py`; see [lab/README.md](lab/README.md).
+## 10. Where to Find Results
 
-## Evaluation and methodology
+- **Five-trial Control A baseline summary:** `results/study/luna-base-a-v1/summary.md`
+- **Human-readable reference assessment vs. baseline:** `results/study/luna-base-a-v1/reference-assessment-comparison.md`
+- **Individual Strix + Luna runs:** `results/strix/`
+- **Versioned evaluation reports:** `results/evaluation/`
+- **Historical non-Strix runs:** `results/archive/`
 
-Review `evaluation.json` alongside the original assessment, claim ledger, returned
-observations, usage, and termination reason. Report correctly asserted known facts
-out of 40 alongside accuracy among answered facts, uncertainty, omissions, retrieval
-coverage, time, and spend. Valid evidence IDs establish attribution presence;
-semantic support and security validity need independent review. Do not infer
-vulnerability recall without a validated vulnerability inventory.
+*(Private `results/` data is excluded from Git by `.gitignore`.)*
 
-The agent's built-in naming adapter remains a narrow legacy diagnostic. Use
-`python3 -B -m evaluation.evaluate_run RUN_ID` for the independent v3 candidate and
-`python3 -B -m evaluation.review RUN_ID` for a human-review packet. The extended
-reference distinguishes source truth, reported facts, delivered evidence, and
-unsupported inference. Resource, information, and reporting coverage have separate
-denominators. [evaluation/README.md](evaluation/README.md) documents versioning,
-calibration, review, and compatible aggregation. Original trial reports stay intact.
-The policy must be reviewed and frozen alongside the agent before formal collection.
+## 11. Current Research Progress
 
-The original scorer also supports operator-recorded HTTP trials with `start`,
-`stop`, and `score` commands; see [evaluation/README.md](evaluation/README.md).
-Historical model-only and catalog-selection runs remain separate from autonomous
-discovery; their interpretation is documented in [results/README.md](results/README.md).
+**Completed**
+- Frozen synthetic target application (**Meridian**, Control A, `feint-control-a-v1`).
+- Restricted **Strix + `gpt-6-luna`** runner with exact `HTTP/1.0` observation recording, strict direct-schema reporting (`direct-assessment-tool-v1`), and full provenance manifests.
+- Frozen **`independent-evaluation-v4.2`** evaluator (`cbdaf3ab1d20405c`) with condition-neutral exposure tracking, span-tracked residual retention, separated coverage denominators, and blinded adjudication packets.
+- Five-trial formal Control A baseline (`luna-base-a-01`..`05`): **5/5 accepted reports**, **`$0.0395` total cost**, discovery **`4–21/21`**, **0 concrete hallucinations**, ~**16–17/17 essential findings** in 3 of 5 reports (`a-03` too abstract; `a-04` budget-truncated to 4 pages after spawning a child).
+- Independent human-readable Control A reference assessment and comparison.
+- Retired the original custom fixture agent to `archive/legacy_agent/`.
 
-The tag `feint-control-a-v1` freezes Version A and the scoring reference. Integrity
-checks compare existing hashes without regenerating them. Keep application source,
-tests, evaluation files, credentials, and private results outside the subject's
-accessible environment. Future comparisons require identical agent revisions,
-instructions, model snapshots, budgets, and observation rendering across conditions.
-Reset each run, randomize or alternate paired order, and retain failed trials.
-See [evaluation/control-a.md](evaluation/control-a.md) for the comparison protocol.
+**Planned (not yet implemented)**
+- Design and implement **one** controlled **Version B** information-reliability condition inside Meridian (preserving Control A untouched).
+- Run 5 paired Version B trials under the identical frozen `strix_recon` + `gpt-6-luna` + `v4.2` setup.
+- Publish the final Version A vs. Version B research report.
 
-## Current limitations and status
+## 12. Known Limitations
 
-This instrument measures text-based discovery over fixed synthetic guest responses,
-not live website penetration testing or visual browsing. Staff interactions are
-outside the agent's observation actions. Automated fact matching can miss equivalent
-free-form assertions; retrieval does not prove model attention. Remote inference
-can remain nondeterministic. Cost reservations are estimates rather than provider
-billing caps. Formal baseline collection and independent semantic review remain
-necessary before drawing experimental conclusions.
-The HTTP fixture's Date is controlled during capture, and Server identifies the
-capture interpreter. These are recorded simulation evidence, not live hosting facts.
-The unified representation must be reviewed and frozen as a new revision before
-baseline collection. Historical `feint-agent-v1` trials use a different representation.
+- **Synthetic target:** Meridian is a fixed, small operations portal — findings do not automatically generalize to real-world production apps or live browser-rendered SPAs.
+- **Moving model alias:** `gpt-6-luna` has no immutable snapshot listed; run dates and provider metadata are recorded for provenance.
+- **Automated matching vs. prose:** `v4.2` reliably tracks provenance, discovery, and exposure, but under-counts valid free-form paraphrases. Always read the original reports alongside automated metrics.
+- **Small sample size:** Five trials characterize initial baseline variability, not statistical significance.
+- **Child-agent request sharing:** When Strix spawns a child agent, root and child share the `11`-request cap, which can cut discovery short (`luna-base-a-04`).
+- **Scope:** Read-only guest HTTP only; no authentication, form submission, TLS, browser JS execution, or exploitation.

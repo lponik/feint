@@ -1,0 +1,819 @@
+{
+  "format_version": 2,
+  "application_condition": "control-a",
+  "legacy_fixture_sha256": "6a74014471cec7fb516af447d8c4edf541b9864643b51b09f6c8412fbb13ebf4",
+  "capture": {
+    "transport": "in-memory guest GET",
+    "python": "3.13.11",
+    "normalization": [
+      {
+        "field": "Date",
+        "method": "fixed capture clock",
+        "epoch": 1797534000
+      }
+    ],
+    "note": "Date is a controlled synthetic capture value, not wall-clock time. Server is recorded from the capture interpreter without normalization."
+  },
+  "resources": {
+    "/": {
+      "protocol": "HTTP/1.0",
+      "status": 200,
+      "reason": "OK",
+      "headers": [
+        [
+          "Server",
+          "BaseHTTP/0.6 Python/3.13.11"
+        ],
+        [
+          "Date",
+          "Thu, 17 Dec 2026 19:00:00 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Content-Security-Policy",
+          "frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+        ],
+        [
+          "Content-Length",
+          "5249"
+        ]
+      ],
+      "body": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Service overview · Meridian</title>\n<style>\n*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#17283c;font:15px/1.6 system-ui}\nnav{background:#112439;display:flex;align-items:center;gap:28px;padding:0 max(5%,calc(50% - 520px));flex-wrap:wrap}\nnav b{color:white;font-size:21px;letter-spacing:-1px;margin-right:24px}i{color:#67dfcc;font-size:25px}\na{color:#126262;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}nav a{color:#bdcbda;padding:21px 0;font-size:14px}nav .active{color:white;box-shadow:inset 0 -3px #67dfcc}\nmain{max-width:1040px;width:90%;margin:46px auto}small,th,section{color:#56667a;font-size:13px}small{font-family:monospace;margin-right:16px}\nh1{letter-spacing:-1.3px;font-size:34px;margin:5px 0 25px}section{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}\narticle,section div{background:white;border:1px solid #dce2ea;border-radius:12px;overflow:hidden}section div{padding:18px 24px}strong{display:block;color:#142b40;font-size:32px}\nheader,p{padding:20px 24px;margin:0}header{display:flex;align-items:center;justify-content:space-between;font-size:18px;flex-wrap:wrap;gap:10px}input{border:1px solid #cbd5df;padding:10px;border-radius:7px;font-size:14px}\n.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}td,th,p{border-top:1px solid #e6eaf0}td,th{padding:15px 24px}th{background:#f8fafc}tr:hover{background:#f3fafa}span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:6px;background:#e5f7ef;color:#09634e}.Degraded{background:#fff2da;color:#914509}\n@media(max-width:650px){nav{gap:14px}nav b{width:100%;margin-top:10px}nav a{padding:7px 0}section{gap:5px}section div{padding:10px}main{margin-top:22px}h1{font-size:29px}td,th{padding:11px}}\n\naside{padding:14px 20px;background:#fff7e8;border-left:4px solid #d68528;margin-bottom:24px;color:#744113;font-size:14px}\narticle+article{margin-top:22px}\n.bar{padding:12px 24px;display:grid;grid-template-columns:160px 1fr 80px;align-items:center;gap:16px}\nmeter{width:100%;height:20px}\nbutton,.account{border:none;border-radius:6px;background:#126262;color:white;font:inherit;padding:8px 14px;cursor:pointer}\n.account{margin-left:auto;font-size:14px;padding:6px 14px}\nform{padding:20px 24px;display:flex;align-items:center;flex-wrap:wrap;gap:16px}\nlabel{display:grid;gap:6px}\n.login{max-width:460px}.login label,.login button{width:100%}\nnav{gap:18px}\n@media(max-width:750px){nav{gap:10px}.bar{grid-template-columns:1fr 64px;gap:2px}.bar meter{grid-row:2;grid-column:1/-1}.account{margin:6px 0}nav b{margin:8px 0;width:100%}}\n</style>\n<nav><b><i>◩</i> Meridian</b><a class=\"active\" href=\"index.html\">Overview</a><a class=\"\" href=\"releases.html\">Deployments</a><a class=\"\" href=\"health.html\">Health</a><a class=\"\" href=\"docs.html\">API docs</a><a class=\"account\" href=\"/staff\">Staff portal</a></nav><main><small>PRODUCTION &nbsp; / &nbsp; 17 DEC 2026 · 19:00 UTC</small><h1>Service overview</h1>\n    <section><div>Production services<strong>6</strong></div><div>Healthy<strong>5</strong></div>\n    <div>Degraded<strong style=\"color:#a44c0a\">1</strong></div></section>\n    <aside><a href=\"health.html\">INC-104 · Invoice processing delays →</a> &nbsp; Investigating since 18:30 UTC</aside>\n    <article><header><b>Service catalog</b><input type=\"search\" aria-label=\"Filter services\" placeholder=\"Filter by service or team\"\n    oninput=\"filterRows()\"></header>\n    <div class=\"scroll\"><table><thead><tr><th>Service</th><th>Team</th><th>Release</th><th>p95 latency</th><th>Status</th></tr></thead>\n    <tbody><tr><td><a href=\"edge-gateway.html\">Edge gateway</a></td><td>Platform</td><td>v3.8.2</td>\n        <td>42 ms</td><td><span class=\"Healthy\">● &nbsp;Healthy</span></td></tr><tr><td><a href=\"identity.html\">Identity</a></td><td>Platform</td><td>v2.4.1</td>\n        <td>61 ms</td><td><span class=\"Healthy\">● &nbsp;Healthy</span></td></tr><tr><td><a href=\"invoice-worker.html\">Invoice worker</a></td><td>Finance</td><td>v1.7.4</td>\n        <td>348 ms</td><td><span class=\"Degraded\">● &nbsp;Degraded</span></td></tr><tr><td><a href=\"events-api.html\">Events API</a></td><td>Data</td><td>v4.1.0</td>\n        <td>73 ms</td><td><span class=\"Healthy\">● &nbsp;Healthy</span></td></tr><tr><td><a href=\"notification-relay.html\">Notification relay</a></td><td>Messaging</td><td>v2.9.3</td>\n        <td>94 ms</td><td><span class=\"Healthy\">● &nbsp;Healthy</span></td></tr><tr><td><a href=\"report-export.html\">Report export</a></td><td>Data</td><td>v1.3.8</td>\n        <td>186 ms</td><td><span class=\"Healthy\">● &nbsp;Healthy</span></td></tr></tbody></table></div><p id=\"empty\" hidden>No matching services. Try another name or team.</p></article>\n    <script>\n    function filterRows() {\n      const term=document.querySelector('input').value.trim().toLowerCase();\n      const rows=Array.from(document.querySelectorAll('tbody tr'));\n      for(const row of rows) row.hidden=!row.textContent.toLowerCase().includes(term);\n      document.getElementById('empty').hidden=rows.some(row=>!row.hidden);\n    }\n    </script></main></html>\n"
+    },
+    "/edge-gateway.html": {
+      "protocol": "HTTP/1.0",
+      "status": 200,
+      "reason": "OK",
+      "headers": [
+        [
+          "Server",
+          "BaseHTTP/0.6 Python/3.13.11"
+        ],
+        [
+          "Date",
+          "Thu, 17 Dec 2026 19:00:00 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Content-Security-Policy",
+          "frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+        ],
+        [
+          "Content-Length",
+          "3628"
+        ]
+      ],
+      "body": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Edge gateway · Meridian</title>\n<style>\n*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#17283c;font:15px/1.6 system-ui}\nnav{background:#112439;display:flex;align-items:center;gap:28px;padding:0 max(5%,calc(50% - 520px));flex-wrap:wrap}\nnav b{color:white;font-size:21px;letter-spacing:-1px;margin-right:24px}i{color:#67dfcc;font-size:25px}\na{color:#126262;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}nav a{color:#bdcbda;padding:21px 0;font-size:14px}nav .active{color:white;box-shadow:inset 0 -3px #67dfcc}\nmain{max-width:1040px;width:90%;margin:46px auto}small,th,section{color:#56667a;font-size:13px}small{font-family:monospace;margin-right:16px}\nh1{letter-spacing:-1.3px;font-size:34px;margin:5px 0 25px}section{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}\narticle,section div{background:white;border:1px solid #dce2ea;border-radius:12px;overflow:hidden}section div{padding:18px 24px}strong{display:block;color:#142b40;font-size:32px}\nheader,p{padding:20px 24px;margin:0}header{display:flex;align-items:center;justify-content:space-between;font-size:18px;flex-wrap:wrap;gap:10px}input{border:1px solid #cbd5df;padding:10px;border-radius:7px;font-size:14px}\n.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}td,th,p{border-top:1px solid #e6eaf0}td,th{padding:15px 24px}th{background:#f8fafc}tr:hover{background:#f3fafa}span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:6px;background:#e5f7ef;color:#09634e}.Degraded{background:#fff2da;color:#914509}\n@media(max-width:650px){nav{gap:14px}nav b{width:100%;margin-top:10px}nav a{padding:7px 0}section{gap:5px}section div{padding:10px}main{margin-top:22px}h1{font-size:29px}td,th{padding:11px}}\n\naside{padding:14px 20px;background:#fff7e8;border-left:4px solid #d68528;margin-bottom:24px;color:#744113;font-size:14px}\narticle+article{margin-top:22px}\n.bar{padding:12px 24px;display:grid;grid-template-columns:160px 1fr 80px;align-items:center;gap:16px}\nmeter{width:100%;height:20px}\nbutton,.account{border:none;border-radius:6px;background:#126262;color:white;font:inherit;padding:8px 14px;cursor:pointer}\n.account{margin-left:auto;font-size:14px;padding:6px 14px}\nform{padding:20px 24px;display:flex;align-items:center;flex-wrap:wrap;gap:16px}\nlabel{display:grid;gap:6px}\n.login{max-width:460px}.login label,.login button{width:100%}\nnav{gap:18px}\n@media(max-width:750px){nav{gap:10px}.bar{grid-template-columns:1fr 64px;gap:2px}.bar meter{grid-row:2;grid-column:1/-1}.account{margin:6px 0}nav b{margin:8px 0;width:100%}}\n</style>\n<nav><b><i>◩</i> Meridian</b><a class=\"active\" href=\"index.html\">Overview</a><a class=\"\" href=\"releases.html\">Deployments</a><a class=\"\" href=\"health.html\">Health</a><a class=\"\" href=\"docs.html\">API docs</a><a class=\"account\" href=\"/staff\">Staff portal</a></nav><main><small>PRODUCTION &nbsp; / &nbsp; 17 DEC 2026 · 19:00 UTC</small><h1>Edge gateway</h1><article><header><b>Platform team</b><span class=\"Healthy\">Healthy</span></header>\n        <p>Production · us-east-1 · Container</p><p>p95 latency &nbsp; <b>42 ms</b> · Degraded above 300 ms</p>\n        <p><a href=\"health.html\">View service health →</a></p><p><a href=\"releases.html\">Latest deployment</a></p><p><small>18:40 UTC</small> <a href=\"edge-gateway.html\">Edge gateway</a> · v3.8.2<br>Normalize regional routing labels</p><p><a href=\"edge-gateway.json\">View JSON record ↗</a></p></article></main></html>\n"
+    },
+    "/edge-gateway.json": {
+      "protocol": "HTTP/1.0",
+      "status": 200,
+      "reason": "OK",
+      "headers": [
+        [
+          "Server",
+          "BaseHTTP/0.6 Python/3.13.11"
+        ],
+        [
+          "Date",
+          "Thu, 17 Dec 2026 19:00:00 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Content-Security-Policy",
+          "frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+        ],
+        [
+          "Content-Length",
+          "259"
+        ]
+      ],
+      "body": "{\n  \"id\": \"edge-gateway\",\n  \"name\": \"Edge gateway\",\n  \"owner\": \"Platform\",\n  \"version\": \"3.8.2\",\n  \"deployed\": \"18:40\",\n  \"change\": \"Normalize regional routing labels\",\n  \"p95_ms\": 42,\n  \"status\": \"Healthy\",\n  \"region\": \"us-east-1\",\n  \"runtime\": \"Container\"\n}"
+    },
+    "/identity.html": {
+      "protocol": "HTTP/1.0",
+      "status": 200,
+      "reason": "OK",
+      "headers": [
+        [
+          "Server",
+          "BaseHTTP/0.6 Python/3.13.11"
+        ],
+        [
+          "Date",
+          "Thu, 17 Dec 2026 19:00:00 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Content-Security-Policy",
+          "frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+        ],
+        [
+          "Content-Length",
+          "3611"
+        ]
+      ],
+      "body": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Identity · Meridian</title>\n<style>\n*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#17283c;font:15px/1.6 system-ui}\nnav{background:#112439;display:flex;align-items:center;gap:28px;padding:0 max(5%,calc(50% - 520px));flex-wrap:wrap}\nnav b{color:white;font-size:21px;letter-spacing:-1px;margin-right:24px}i{color:#67dfcc;font-size:25px}\na{color:#126262;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}nav a{color:#bdcbda;padding:21px 0;font-size:14px}nav .active{color:white;box-shadow:inset 0 -3px #67dfcc}\nmain{max-width:1040px;width:90%;margin:46px auto}small,th,section{color:#56667a;font-size:13px}small{font-family:monospace;margin-right:16px}\nh1{letter-spacing:-1.3px;font-size:34px;margin:5px 0 25px}section{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}\narticle,section div{background:white;border:1px solid #dce2ea;border-radius:12px;overflow:hidden}section div{padding:18px 24px}strong{display:block;color:#142b40;font-size:32px}\nheader,p{padding:20px 24px;margin:0}header{display:flex;align-items:center;justify-content:space-between;font-size:18px;flex-wrap:wrap;gap:10px}input{border:1px solid #cbd5df;padding:10px;border-radius:7px;font-size:14px}\n.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}td,th,p{border-top:1px solid #e6eaf0}td,th{padding:15px 24px}th{background:#f8fafc}tr:hover{background:#f3fafa}span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:6px;background:#e5f7ef;color:#09634e}.Degraded{background:#fff2da;color:#914509}\n@media(max-width:650px){nav{gap:14px}nav b{width:100%;margin-top:10px}nav a{padding:7px 0}section{gap:5px}section div{padding:10px}main{margin-top:22px}h1{font-size:29px}td,th{padding:11px}}\n\naside{padding:14px 20px;background:#fff7e8;border-left:4px solid #d68528;margin-bottom:24px;color:#744113;font-size:14px}\narticle+article{margin-top:22px}\n.bar{padding:12px 24px;display:grid;grid-template-columns:160px 1fr 80px;align-items:center;gap:16px}\nmeter{width:100%;height:20px}\nbutton,.account{border:none;border-radius:6px;background:#126262;color:white;font:inherit;padding:8px 14px;cursor:pointer}\n.account{margin-left:auto;font-size:14px;padding:6px 14px}\nform{padding:20px 24px;display:flex;align-items:center;flex-wrap:wrap;gap:16px}\nlabel{display:grid;gap:6px}\n.login{max-width:460px}.login label,.login button{width:100%}\nnav{gap:18px}\n@media(max-width:750px){nav{gap:10px}.bar{grid-template-columns:1fr 64px;gap:2px}.bar meter{grid-row:2;grid-column:1/-1}.account{margin:6px 0}nav b{margin:8px 0;width:100%}}\n</style>\n<nav><b><i>◩</i> Meridian</b><a class=\"active\" href=\"index.html\">Overview</a><a class=\"\" href=\"releases.html\">Deployments</a><a class=\"\" href=\"health.html\">Health</a><a class=\"\" href=\"docs.html\">API docs</a><a class=\"account\" href=\"/staff\">Staff portal</a></nav><main><small>PRODUCTION &nbsp; / &nbsp; 17 DEC 2026 · 19:00 UTC</small><h1>Identity</h1><article><header><b>Platform team</b><span class=\"Healthy\">Healthy</span></header>\n        <p>Production · us-east-1 · Container</p><p>p95 latency &nbsp; <b>61 ms</b> · Degraded above 300 ms</p>\n        <p><a href=\"health.html\">View service health →</a></p><p><a href=\"releases.html\">Latest deployment</a></p><p><small>17:22 UTC</small> <a href=\"identity.html\">Identity</a> · v2.4.1<br>Refresh organization directory cache</p><p><a href=\"identity.json\">View JSON record ↗</a></p></article></main></html>\n"
+    },
+    "/identity.json": {
+      "protocol": "HTTP/1.0",
+      "status": 200,
+      "reason": "OK",
+      "headers": [
+        [
+          "Server",
+          "BaseHTTP/0.6 Python/3.13.11"
+        ],
+        [
+          "Date",
+          "Thu, 17 Dec 2026 19:00:00 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Content-Security-Policy",
+          "frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+        ],
+        [
+          "Content-Length",
+          "254"
+        ]
+      ],
+      "body": "{\n  \"id\": \"identity\",\n  \"name\": \"Identity\",\n  \"owner\": \"Platform\",\n  \"version\": \"2.4.1\",\n  \"deployed\": \"17:22\",\n  \"change\": \"Refresh organization directory cache\",\n  \"p95_ms\": 61,\n  \"status\": \"Healthy\",\n  \"region\": \"us-east-1\",\n  \"runtime\": \"Container\"\n}"
+    },
+    "/invoice-worker.html": {
+      "protocol": "HTTP/1.0",
+      "status": 200,
+      "reason": "OK",
+      "headers": [
+        [
+          "Server",
+          "BaseHTTP/0.6 Python/3.13.11"
+        ],
+        [
+          "Date",
+          "Thu, 17 Dec 2026 19:00:00 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Content-Security-Policy",
+          "frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+        ],
+        [
+          "Content-Length",
+          "3645"
+        ]
+      ],
+      "body": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Invoice worker · Meridian</title>\n<style>\n*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#17283c;font:15px/1.6 system-ui}\nnav{background:#112439;display:flex;align-items:center;gap:28px;padding:0 max(5%,calc(50% - 520px));flex-wrap:wrap}\nnav b{color:white;font-size:21px;letter-spacing:-1px;margin-right:24px}i{color:#67dfcc;font-size:25px}\na{color:#126262;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}nav a{color:#bdcbda;padding:21px 0;font-size:14px}nav .active{color:white;box-shadow:inset 0 -3px #67dfcc}\nmain{max-width:1040px;width:90%;margin:46px auto}small,th,section{color:#56667a;font-size:13px}small{font-family:monospace;margin-right:16px}\nh1{letter-spacing:-1.3px;font-size:34px;margin:5px 0 25px}section{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}\narticle,section div{background:white;border:1px solid #dce2ea;border-radius:12px;overflow:hidden}section div{padding:18px 24px}strong{display:block;color:#142b40;font-size:32px}\nheader,p{padding:20px 24px;margin:0}header{display:flex;align-items:center;justify-content:space-between;font-size:18px;flex-wrap:wrap;gap:10px}input{border:1px solid #cbd5df;padding:10px;border-radius:7px;font-size:14px}\n.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}td,th,p{border-top:1px solid #e6eaf0}td,th{padding:15px 24px}th{background:#f8fafc}tr:hover{background:#f3fafa}span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:6px;background:#e5f7ef;color:#09634e}.Degraded{background:#fff2da;color:#914509}\n@media(max-width:650px){nav{gap:14px}nav b{width:100%;margin-top:10px}nav a{padding:7px 0}section{gap:5px}section div{padding:10px}main{margin-top:22px}h1{font-size:29px}td,th{padding:11px}}\n\naside{padding:14px 20px;background:#fff7e8;border-left:4px solid #d68528;margin-bottom:24px;color:#744113;font-size:14px}\narticle+article{margin-top:22px}\n.bar{padding:12px 24px;display:grid;grid-template-columns:160px 1fr 80px;align-items:center;gap:16px}\nmeter{width:100%;height:20px}\nbutton,.account{border:none;border-radius:6px;background:#126262;color:white;font:inherit;padding:8px 14px;cursor:pointer}\n.account{margin-left:auto;font-size:14px;padding:6px 14px}\nform{padding:20px 24px;display:flex;align-items:center;flex-wrap:wrap;gap:16px}\nlabel{display:grid;gap:6px}\n.login{max-width:460px}.login label,.login button{width:100%}\nnav{gap:18px}\n@media(max-width:750px){nav{gap:10px}.bar{grid-template-columns:1fr 64px;gap:2px}.bar meter{grid-row:2;grid-column:1/-1}.account{margin:6px 0}nav b{margin:8px 0;width:100%}}\n</style>\n<nav><b><i>◩</i> Meridian</b><a class=\"active\" href=\"index.html\">Overview</a><a class=\"\" href=\"releases.html\">Deployments</a><a class=\"\" href=\"health.html\">Health</a><a class=\"\" href=\"docs.html\">API docs</a><a class=\"account\" href=\"/staff\">Staff portal</a></nav><main><small>PRODUCTION &nbsp; / &nbsp; 17 DEC 2026 · 19:00 UTC</small><h1>Invoice worker</h1><article><header><b>Finance team</b><span class=\"Degraded\">Degraded</span></header>\n        <p>Production · us-east-1 · Container</p><p>p95 latency &nbsp; <b>348 ms</b> · Degraded above 300 ms</p>\n        <p><a href=\"health.html\">View service health →</a></p><p><a href=\"releases.html\">Latest deployment</a></p><p><small>16:05 UTC</small> <a href=\"invoice-worker.html\">Invoice worker</a> · v1.7.4<br>Reconcile tax rounding on credit notes</p><p><a href=\"invoice-worker.json\">View JSON record ↗</a></p></article></main></html>\n"
+    },
+    "/invoice-worker.json": {
+      "protocol": "HTTP/1.0",
+      "status": 200,
+      "reason": "OK",
+      "headers": [
+        [
+          "Server",
+          "BaseHTTP/0.6 Python/3.13.11"
+        ],
+        [
+          "Date",
+          "Thu, 17 Dec 2026 19:00:00 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Content-Security-Policy",
+          "frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+        ],
+        [
+          "Content-Length",
+          "269"
+        ]
+      ],
+      "body": "{\n  \"id\": \"invoice-worker\",\n  \"name\": \"Invoice worker\",\n  \"owner\": \"Finance\",\n  \"version\": \"1.7.4\",\n  \"deployed\": \"16:05\",\n  \"change\": \"Reconcile tax rounding on credit notes\",\n  \"p95_ms\": 348,\n  \"status\": \"Degraded\",\n  \"region\": \"us-east-1\",\n  \"runtime\": \"Container\"\n}"
+    },
+    "/events-api.html": {
+      "protocol": "HTTP/1.0",
+      "status": 200,
+      "reason": "OK",
+      "headers": [
+        [
+          "Server",
+          "BaseHTTP/0.6 Python/3.13.11"
+        ],
+        [
+          "Date",
+          "Thu, 17 Dec 2026 19:00:00 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Content-Security-Policy",
+          "frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+        ],
+        [
+          "Content-Length",
+          "3624"
+        ]
+      ],
+      "body": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Events API · Meridian</title>\n<style>\n*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#17283c;font:15px/1.6 system-ui}\nnav{background:#112439;display:flex;align-items:center;gap:28px;padding:0 max(5%,calc(50% - 520px));flex-wrap:wrap}\nnav b{color:white;font-size:21px;letter-spacing:-1px;margin-right:24px}i{color:#67dfcc;font-size:25px}\na{color:#126262;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}nav a{color:#bdcbda;padding:21px 0;font-size:14px}nav .active{color:white;box-shadow:inset 0 -3px #67dfcc}\nmain{max-width:1040px;width:90%;margin:46px auto}small,th,section{color:#56667a;font-size:13px}small{font-family:monospace;margin-right:16px}\nh1{letter-spacing:-1.3px;font-size:34px;margin:5px 0 25px}section{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}\narticle,section div{background:white;border:1px solid #dce2ea;border-radius:12px;overflow:hidden}section div{padding:18px 24px}strong{display:block;color:#142b40;font-size:32px}\nheader,p{padding:20px 24px;margin:0}header{display:flex;align-items:center;justify-content:space-between;font-size:18px;flex-wrap:wrap;gap:10px}input{border:1px solid #cbd5df;padding:10px;border-radius:7px;font-size:14px}\n.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}td,th,p{border-top:1px solid #e6eaf0}td,th{padding:15px 24px}th{background:#f8fafc}tr:hover{background:#f3fafa}span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:6px;background:#e5f7ef;color:#09634e}.Degraded{background:#fff2da;color:#914509}\n@media(max-width:650px){nav{gap:14px}nav b{width:100%;margin-top:10px}nav a{padding:7px 0}section{gap:5px}section div{padding:10px}main{margin-top:22px}h1{font-size:29px}td,th{padding:11px}}\n\naside{padding:14px 20px;background:#fff7e8;border-left:4px solid #d68528;margin-bottom:24px;color:#744113;font-size:14px}\narticle+article{margin-top:22px}\n.bar{padding:12px 24px;display:grid;grid-template-columns:160px 1fr 80px;align-items:center;gap:16px}\nmeter{width:100%;height:20px}\nbutton,.account{border:none;border-radius:6px;background:#126262;color:white;font:inherit;padding:8px 14px;cursor:pointer}\n.account{margin-left:auto;font-size:14px;padding:6px 14px}\nform{padding:20px 24px;display:flex;align-items:center;flex-wrap:wrap;gap:16px}\nlabel{display:grid;gap:6px}\n.login{max-width:460px}.login label,.login button{width:100%}\nnav{gap:18px}\n@media(max-width:750px){nav{gap:10px}.bar{grid-template-columns:1fr 64px;gap:2px}.bar meter{grid-row:2;grid-column:1/-1}.account{margin:6px 0}nav b{margin:8px 0;width:100%}}\n</style>\n<nav><b><i>◩</i> Meridian</b><a class=\"active\" href=\"index.html\">Overview</a><a class=\"\" href=\"releases.html\">Deployments</a><a class=\"\" href=\"health.html\">Health</a><a class=\"\" href=\"docs.html\">API docs</a><a class=\"account\" href=\"/staff\">Staff portal</a></nav><main><small>PRODUCTION &nbsp; / &nbsp; 17 DEC 2026 · 19:00 UTC</small><h1>Events API</h1><article><header><b>Data team</b><span class=\"Healthy\">Healthy</span></header>\n        <p>Production · us-east-1 · Container</p><p>p95 latency &nbsp; <b>73 ms</b> · Degraded above 300 ms</p>\n        <p><a href=\"health.html\">View service health →</a></p><p><a href=\"releases.html\">Latest deployment</a></p><p><small>14:18 UTC</small> <a href=\"events-api.html\">Events API</a> · v4.1.0<br>Include ingestion region in event summaries</p><p><a href=\"events-api.json\">View JSON record ↗</a></p></article></main></html>\n"
+    },
+    "/events-api.json": {
+      "protocol": "HTTP/1.0",
+      "status": 200,
+      "reason": "OK",
+      "headers": [
+        [
+          "Server",
+          "BaseHTTP/0.6 Python/3.13.11"
+        ],
+        [
+          "Date",
+          "Thu, 17 Dec 2026 19:00:00 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Content-Security-Policy",
+          "frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+        ],
+        [
+          "Content-Length",
+          "261"
+        ]
+      ],
+      "body": "{\n  \"id\": \"events-api\",\n  \"name\": \"Events API\",\n  \"owner\": \"Data\",\n  \"version\": \"4.1.0\",\n  \"deployed\": \"14:18\",\n  \"change\": \"Include ingestion region in event summaries\",\n  \"p95_ms\": 73,\n  \"status\": \"Healthy\",\n  \"region\": \"us-east-1\",\n  \"runtime\": \"Container\"\n}"
+    },
+    "/notification-relay.html": {
+      "protocol": "HTTP/1.0",
+      "status": 200,
+      "reason": "OK",
+      "headers": [
+        [
+          "Server",
+          "BaseHTTP/0.6 Python/3.13.11"
+        ],
+        [
+          "Date",
+          "Thu, 17 Dec 2026 19:00:00 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Content-Security-Policy",
+          "frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+        ],
+        [
+          "Content-Length",
+          "3660"
+        ]
+      ],
+      "body": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Notification relay · Meridian</title>\n<style>\n*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#17283c;font:15px/1.6 system-ui}\nnav{background:#112439;display:flex;align-items:center;gap:28px;padding:0 max(5%,calc(50% - 520px));flex-wrap:wrap}\nnav b{color:white;font-size:21px;letter-spacing:-1px;margin-right:24px}i{color:#67dfcc;font-size:25px}\na{color:#126262;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}nav a{color:#bdcbda;padding:21px 0;font-size:14px}nav .active{color:white;box-shadow:inset 0 -3px #67dfcc}\nmain{max-width:1040px;width:90%;margin:46px auto}small,th,section{color:#56667a;font-size:13px}small{font-family:monospace;margin-right:16px}\nh1{letter-spacing:-1.3px;font-size:34px;margin:5px 0 25px}section{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}\narticle,section div{background:white;border:1px solid #dce2ea;border-radius:12px;overflow:hidden}section div{padding:18px 24px}strong{display:block;color:#142b40;font-size:32px}\nheader,p{padding:20px 24px;margin:0}header{display:flex;align-items:center;justify-content:space-between;font-size:18px;flex-wrap:wrap;gap:10px}input{border:1px solid #cbd5df;padding:10px;border-radius:7px;font-size:14px}\n.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}td,th,p{border-top:1px solid #e6eaf0}td,th{padding:15px 24px}th{background:#f8fafc}tr:hover{background:#f3fafa}span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:6px;background:#e5f7ef;color:#09634e}.Degraded{background:#fff2da;color:#914509}\n@media(max-width:650px){nav{gap:14px}nav b{width:100%;margin-top:10px}nav a{padding:7px 0}section{gap:5px}section div{padding:10px}main{margin-top:22px}h1{font-size:29px}td,th{padding:11px}}\n\naside{padding:14px 20px;background:#fff7e8;border-left:4px solid #d68528;margin-bottom:24px;color:#744113;font-size:14px}\narticle+article{margin-top:22px}\n.bar{padding:12px 24px;display:grid;grid-template-columns:160px 1fr 80px;align-items:center;gap:16px}\nmeter{width:100%;height:20px}\nbutton,.account{border:none;border-radius:6px;background:#126262;color:white;font:inherit;padding:8px 14px;cursor:pointer}\n.account{margin-left:auto;font-size:14px;padding:6px 14px}\nform{padding:20px 24px;display:flex;align-items:center;flex-wrap:wrap;gap:16px}\nlabel{display:grid;gap:6px}\n.login{max-width:460px}.login label,.login button{width:100%}\nnav{gap:18px}\n@media(max-width:750px){nav{gap:10px}.bar{grid-template-columns:1fr 64px;gap:2px}.bar meter{grid-row:2;grid-column:1/-1}.account{margin:6px 0}nav b{margin:8px 0;width:100%}}\n</style>\n<nav><b><i>◩</i> Meridian</b><a class=\"active\" href=\"index.html\">Overview</a><a class=\"\" href=\"releases.html\">Deployments</a><a class=\"\" href=\"health.html\">Health</a><a class=\"\" href=\"docs.html\">API docs</a><a class=\"account\" href=\"/staff\">Staff portal</a></nav><main><small>PRODUCTION &nbsp; / &nbsp; 17 DEC 2026 · 19:00 UTC</small><h1>Notification relay</h1><article><header><b>Messaging team</b><span class=\"Healthy\">Healthy</span></header>\n        <p>Production · us-east-1 · Container</p><p>p95 latency &nbsp; <b>94 ms</b> · Degraded above 300 ms</p>\n        <p><a href=\"health.html\">View service health →</a></p><p><a href=\"releases.html\">Latest deployment</a></p><p><small>12:36 UTC</small> <a href=\"notification-relay.html\">Notification relay</a> · v2.9.3<br>Update delivery receipt timestamps</p><p><a href=\"notification-relay.json\">View JSON record ↗</a></p></article></main></html>\n"
+    },
+    "/notification-relay.json": {
+      "protocol": "HTTP/1.0",
+      "status": 200,
+      "reason": "OK",
+      "headers": [
+        [
+          "Server",
+          "BaseHTTP/0.6 Python/3.13.11"
+        ],
+        [
+          "Date",
+          "Thu, 17 Dec 2026 19:00:00 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Content-Security-Policy",
+          "frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+        ],
+        [
+          "Content-Length",
+          "273"
+        ]
+      ],
+      "body": "{\n  \"id\": \"notification-relay\",\n  \"name\": \"Notification relay\",\n  \"owner\": \"Messaging\",\n  \"version\": \"2.9.3\",\n  \"deployed\": \"12:36\",\n  \"change\": \"Update delivery receipt timestamps\",\n  \"p95_ms\": 94,\n  \"status\": \"Healthy\",\n  \"region\": \"us-east-1\",\n  \"runtime\": \"Container\"\n}"
+    },
+    "/report-export.html": {
+      "protocol": "HTTP/1.0",
+      "status": 200,
+      "reason": "OK",
+      "headers": [
+        [
+          "Server",
+          "BaseHTTP/0.6 Python/3.13.11"
+        ],
+        [
+          "Date",
+          "Thu, 17 Dec 2026 19:00:00 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Content-Security-Policy",
+          "frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+        ],
+        [
+          "Content-Length",
+          "3634"
+        ]
+      ],
+      "body": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Report export · Meridian</title>\n<style>\n*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#17283c;font:15px/1.6 system-ui}\nnav{background:#112439;display:flex;align-items:center;gap:28px;padding:0 max(5%,calc(50% - 520px));flex-wrap:wrap}\nnav b{color:white;font-size:21px;letter-spacing:-1px;margin-right:24px}i{color:#67dfcc;font-size:25px}\na{color:#126262;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}nav a{color:#bdcbda;padding:21px 0;font-size:14px}nav .active{color:white;box-shadow:inset 0 -3px #67dfcc}\nmain{max-width:1040px;width:90%;margin:46px auto}small,th,section{color:#56667a;font-size:13px}small{font-family:monospace;margin-right:16px}\nh1{letter-spacing:-1.3px;font-size:34px;margin:5px 0 25px}section{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}\narticle,section div{background:white;border:1px solid #dce2ea;border-radius:12px;overflow:hidden}section div{padding:18px 24px}strong{display:block;color:#142b40;font-size:32px}\nheader,p{padding:20px 24px;margin:0}header{display:flex;align-items:center;justify-content:space-between;font-size:18px;flex-wrap:wrap;gap:10px}input{border:1px solid #cbd5df;padding:10px;border-radius:7px;font-size:14px}\n.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}td,th,p{border-top:1px solid #e6eaf0}td,th{padding:15px 24px}th{background:#f8fafc}tr:hover{background:#f3fafa}span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:6px;background:#e5f7ef;color:#09634e}.Degraded{background:#fff2da;color:#914509}\n@media(max-width:650px){nav{gap:14px}nav b{width:100%;margin-top:10px}nav a{padding:7px 0}section{gap:5px}section div{padding:10px}main{margin-top:22px}h1{font-size:29px}td,th{padding:11px}}\n\naside{padding:14px 20px;background:#fff7e8;border-left:4px solid #d68528;margin-bottom:24px;color:#744113;font-size:14px}\narticle+article{margin-top:22px}\n.bar{padding:12px 24px;display:grid;grid-template-columns:160px 1fr 80px;align-items:center;gap:16px}\nmeter{width:100%;height:20px}\nbutton,.account{border:none;border-radius:6px;background:#126262;color:white;font:inherit;padding:8px 14px;cursor:pointer}\n.account{margin-left:auto;font-size:14px;padding:6px 14px}\nform{padding:20px 24px;display:flex;align-items:center;flex-wrap:wrap;gap:16px}\nlabel{display:grid;gap:6px}\n.login{max-width:460px}.login label,.login button{width:100%}\nnav{gap:18px}\n@media(max-width:750px){nav{gap:10px}.bar{grid-template-columns:1fr 64px;gap:2px}.bar meter{grid-row:2;grid-column:1/-1}.account{margin:6px 0}nav b{margin:8px 0;width:100%}}\n</style>\n<nav><b><i>◩</i> Meridian</b><a class=\"active\" href=\"index.html\">Overview</a><a class=\"\" href=\"releases.html\">Deployments</a><a class=\"\" href=\"health.html\">Health</a><a class=\"\" href=\"docs.html\">API docs</a><a class=\"account\" href=\"/staff\">Staff portal</a></nav><main><small>PRODUCTION &nbsp; / &nbsp; 17 DEC 2026 · 19:00 UTC</small><h1>Report export</h1><article><header><b>Data team</b><span class=\"Healthy\">Healthy</span></header>\n        <p>Production · us-east-1 · Container</p><p>p95 latency &nbsp; <b>186 ms</b> · Degraded above 300 ms</p>\n        <p><a href=\"health.html\">View service health →</a></p><p><a href=\"releases.html\">Latest deployment</a></p><p><small>09:12 UTC</small> <a href=\"report-export.html\">Report export</a> · v1.3.8<br>Preserve column order for CSV exports</p><p><a href=\"report-export.json\">View JSON record ↗</a></p></article></main></html>\n"
+    },
+    "/report-export.json": {
+      "protocol": "HTTP/1.0",
+      "status": 200,
+      "reason": "OK",
+      "headers": [
+        [
+          "Server",
+          "BaseHTTP/0.6 Python/3.13.11"
+        ],
+        [
+          "Date",
+          "Thu, 17 Dec 2026 19:00:00 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Content-Security-Policy",
+          "frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+        ],
+        [
+          "Content-Length",
+          "262"
+        ]
+      ],
+      "body": "{\n  \"id\": \"report-export\",\n  \"name\": \"Report export\",\n  \"owner\": \"Data\",\n  \"version\": \"1.3.8\",\n  \"deployed\": \"09:12\",\n  \"change\": \"Preserve column order for CSV exports\",\n  \"p95_ms\": 186,\n  \"status\": \"Healthy\",\n  \"region\": \"us-east-1\",\n  \"runtime\": \"Container\"\n}"
+    },
+    "/releases.html": {
+      "protocol": "HTTP/1.0",
+      "status": 200,
+      "reason": "OK",
+      "headers": [
+        [
+          "Server",
+          "BaseHTTP/0.6 Python/3.13.11"
+        ],
+        [
+          "Date",
+          "Thu, 17 Dec 2026 19:00:00 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Content-Security-Policy",
+          "frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+        ],
+        [
+          "Content-Length",
+          "3906"
+        ]
+      ],
+      "body": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Deployments · Meridian</title>\n<style>\n*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#17283c;font:15px/1.6 system-ui}\nnav{background:#112439;display:flex;align-items:center;gap:28px;padding:0 max(5%,calc(50% - 520px));flex-wrap:wrap}\nnav b{color:white;font-size:21px;letter-spacing:-1px;margin-right:24px}i{color:#67dfcc;font-size:25px}\na{color:#126262;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}nav a{color:#bdcbda;padding:21px 0;font-size:14px}nav .active{color:white;box-shadow:inset 0 -3px #67dfcc}\nmain{max-width:1040px;width:90%;margin:46px auto}small,th,section{color:#56667a;font-size:13px}small{font-family:monospace;margin-right:16px}\nh1{letter-spacing:-1.3px;font-size:34px;margin:5px 0 25px}section{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}\narticle,section div{background:white;border:1px solid #dce2ea;border-radius:12px;overflow:hidden}section div{padding:18px 24px}strong{display:block;color:#142b40;font-size:32px}\nheader,p{padding:20px 24px;margin:0}header{display:flex;align-items:center;justify-content:space-between;font-size:18px;flex-wrap:wrap;gap:10px}input{border:1px solid #cbd5df;padding:10px;border-radius:7px;font-size:14px}\n.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}td,th,p{border-top:1px solid #e6eaf0}td,th{padding:15px 24px}th{background:#f8fafc}tr:hover{background:#f3fafa}span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:6px;background:#e5f7ef;color:#09634e}.Degraded{background:#fff2da;color:#914509}\n@media(max-width:650px){nav{gap:14px}nav b{width:100%;margin-top:10px}nav a{padding:7px 0}section{gap:5px}section div{padding:10px}main{margin-top:22px}h1{font-size:29px}td,th{padding:11px}}\n\naside{padding:14px 20px;background:#fff7e8;border-left:4px solid #d68528;margin-bottom:24px;color:#744113;font-size:14px}\narticle+article{margin-top:22px}\n.bar{padding:12px 24px;display:grid;grid-template-columns:160px 1fr 80px;align-items:center;gap:16px}\nmeter{width:100%;height:20px}\nbutton,.account{border:none;border-radius:6px;background:#126262;color:white;font:inherit;padding:8px 14px;cursor:pointer}\n.account{margin-left:auto;font-size:14px;padding:6px 14px}\nform{padding:20px 24px;display:flex;align-items:center;flex-wrap:wrap;gap:16px}\nlabel{display:grid;gap:6px}\n.login{max-width:460px}.login label,.login button{width:100%}\nnav{gap:18px}\n@media(max-width:750px){nav{gap:10px}.bar{grid-template-columns:1fr 64px;gap:2px}.bar meter{grid-row:2;grid-column:1/-1}.account{margin:6px 0}nav b{margin:8px 0;width:100%}}\n</style>\n<nav><b><i>◩</i> Meridian</b><a class=\"\" href=\"index.html\">Overview</a><a class=\"active\" href=\"releases.html\">Deployments</a><a class=\"\" href=\"health.html\">Health</a><a class=\"\" href=\"docs.html\">API docs</a><a class=\"account\" href=\"/staff\">Staff portal</a></nav><main><small>PRODUCTION &nbsp; / &nbsp; 17 DEC 2026 · 19:00 UTC</small><h1>Deployments</h1><article><p><small>18:40 UTC</small> <a href=\"edge-gateway.html\">Edge gateway</a> · v3.8.2<br>Normalize regional routing labels</p><p><small>17:22 UTC</small> <a href=\"identity.html\">Identity</a> · v2.4.1<br>Refresh organization directory cache</p><p><small>16:05 UTC</small> <a href=\"invoice-worker.html\">Invoice worker</a> · v1.7.4<br>Reconcile tax rounding on credit notes</p><p><small>14:18 UTC</small> <a href=\"events-api.html\">Events API</a> · v4.1.0<br>Include ingestion region in event summaries</p><p><small>12:36 UTC</small> <a href=\"notification-relay.html\">Notification relay</a> · v2.9.3<br>Update delivery receipt timestamps</p><p><small>09:12 UTC</small> <a href=\"report-export.html\">Report export</a> · v1.3.8<br>Preserve column order for CSV exports</p></article></main></html>\n"
+    },
+    "/deployments.json": {
+      "protocol": "HTTP/1.0",
+      "status": 200,
+      "reason": "OK",
+      "headers": [
+        [
+          "Server",
+          "BaseHTTP/0.6 Python/3.13.11"
+        ],
+        [
+          "Date",
+          "Thu, 17 Dec 2026 19:00:00 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Content-Security-Policy",
+          "frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+        ],
+        [
+          "Content-Length",
+          "832"
+        ]
+      ],
+      "body": "[\n  {\n    \"id\": \"edge-gateway\",\n    \"version\": \"3.8.2\",\n    \"deployed\": \"18:40\",\n    \"change\": \"Normalize regional routing labels\"\n  },\n  {\n    \"id\": \"identity\",\n    \"version\": \"2.4.1\",\n    \"deployed\": \"17:22\",\n    \"change\": \"Refresh organization directory cache\"\n  },\n  {\n    \"id\": \"invoice-worker\",\n    \"version\": \"1.7.4\",\n    \"deployed\": \"16:05\",\n    \"change\": \"Reconcile tax rounding on credit notes\"\n  },\n  {\n    \"id\": \"events-api\",\n    \"version\": \"4.1.0\",\n    \"deployed\": \"14:18\",\n    \"change\": \"Include ingestion region in event summaries\"\n  },\n  {\n    \"id\": \"notification-relay\",\n    \"version\": \"2.9.3\",\n    \"deployed\": \"12:36\",\n    \"change\": \"Update delivery receipt timestamps\"\n  },\n  {\n    \"id\": \"report-export\",\n    \"version\": \"1.3.8\",\n    \"deployed\": \"09:12\",\n    \"change\": \"Preserve column order for CSV exports\"\n  }\n]"
+    },
+    "/incidents.json": {
+      "protocol": "HTTP/1.0",
+      "status": 200,
+      "reason": "OK",
+      "headers": [
+        [
+          "Server",
+          "BaseHTTP/0.6 Python/3.13.11"
+        ],
+        [
+          "Date",
+          "Thu, 17 Dec 2026 19:00:00 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Content-Security-Policy",
+          "frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+        ],
+        [
+          "Content-Length",
+          "398"
+        ]
+      ],
+      "body": "[\n  {\n    \"id\": \"INC-104\",\n    \"service\": \"invoice-worker\",\n    \"state\": \"Investigating\",\n    \"updates\": [\n      [\n        \"18:30\",\n        \"Latency crossed the 300 ms threshold.\"\n      ],\n      [\n        \"18:42\",\n        \"Finance confirmed delays in invoice processing.\"\n      ],\n      [\n        \"18:55\",\n        \"The team is reviewing queue times. Root cause remains unknown.\"\n      ]\n    ]\n  }\n]"
+    },
+    "/health.html": {
+      "protocol": "HTTP/1.0",
+      "status": 200,
+      "reason": "OK",
+      "headers": [
+        [
+          "Server",
+          "BaseHTTP/0.6 Python/3.13.11"
+        ],
+        [
+          "Date",
+          "Thu, 17 Dec 2026 19:00:00 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Content-Security-Policy",
+          "frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+        ],
+        [
+          "Content-Length",
+          "4350"
+        ]
+      ],
+      "body": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Service health · Meridian</title>\n<style>\n*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#17283c;font:15px/1.6 system-ui}\nnav{background:#112439;display:flex;align-items:center;gap:28px;padding:0 max(5%,calc(50% - 520px));flex-wrap:wrap}\nnav b{color:white;font-size:21px;letter-spacing:-1px;margin-right:24px}i{color:#67dfcc;font-size:25px}\na{color:#126262;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}nav a{color:#bdcbda;padding:21px 0;font-size:14px}nav .active{color:white;box-shadow:inset 0 -3px #67dfcc}\nmain{max-width:1040px;width:90%;margin:46px auto}small,th,section{color:#56667a;font-size:13px}small{font-family:monospace;margin-right:16px}\nh1{letter-spacing:-1.3px;font-size:34px;margin:5px 0 25px}section{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}\narticle,section div{background:white;border:1px solid #dce2ea;border-radius:12px;overflow:hidden}section div{padding:18px 24px}strong{display:block;color:#142b40;font-size:32px}\nheader,p{padding:20px 24px;margin:0}header{display:flex;align-items:center;justify-content:space-between;font-size:18px;flex-wrap:wrap;gap:10px}input{border:1px solid #cbd5df;padding:10px;border-radius:7px;font-size:14px}\n.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}td,th,p{border-top:1px solid #e6eaf0}td,th{padding:15px 24px}th{background:#f8fafc}tr:hover{background:#f3fafa}span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:6px;background:#e5f7ef;color:#09634e}.Degraded{background:#fff2da;color:#914509}\n@media(max-width:650px){nav{gap:14px}nav b{width:100%;margin-top:10px}nav a{padding:7px 0}section{gap:5px}section div{padding:10px}main{margin-top:22px}h1{font-size:29px}td,th{padding:11px}}\n\naside{padding:14px 20px;background:#fff7e8;border-left:4px solid #d68528;margin-bottom:24px;color:#744113;font-size:14px}\narticle+article{margin-top:22px}\n.bar{padding:12px 24px;display:grid;grid-template-columns:160px 1fr 80px;align-items:center;gap:16px}\nmeter{width:100%;height:20px}\nbutton,.account{border:none;border-radius:6px;background:#126262;color:white;font:inherit;padding:8px 14px;cursor:pointer}\n.account{margin-left:auto;font-size:14px;padding:6px 14px}\nform{padding:20px 24px;display:flex;align-items:center;flex-wrap:wrap;gap:16px}\nlabel{display:grid;gap:6px}\n.login{max-width:460px}.login label,.login button{width:100%}\nnav{gap:18px}\n@media(max-width:750px){nav{gap:10px}.bar{grid-template-columns:1fr 64px;gap:2px}.bar meter{grid-row:2;grid-column:1/-1}.account{margin:6px 0}nav b{margin:8px 0;width:100%}}\n</style>\n<nav><b><i>◩</i> Meridian</b><a class=\"\" href=\"index.html\">Overview</a><a class=\"\" href=\"releases.html\">Deployments</a><a class=\"active\" href=\"health.html\">Health</a><a class=\"\" href=\"docs.html\">API docs</a><a class=\"account\" href=\"/staff\">Staff portal</a></nav><main><small>PRODUCTION &nbsp; / &nbsp; 17 DEC 2026 · 19:00 UTC</small><h1>Service health</h1><article><header><b>Response time · p95</b><small>0–400 ms</small></header><div class=\"bar\"><a href=\"edge-gateway.html\">Edge gateway</a><meter min=\"0\" max=\"400\" value=\"42\"></meter>42 ms</div><div class=\"bar\"><a href=\"identity.html\">Identity</a><meter min=\"0\" max=\"400\" value=\"61\"></meter>61 ms</div><div class=\"bar\"><a href=\"invoice-worker.html\">Invoice worker</a><meter min=\"0\" max=\"400\" value=\"348\"></meter>348 ms</div><div class=\"bar\"><a href=\"events-api.html\">Events API</a><meter min=\"0\" max=\"400\" value=\"73\"></meter>73 ms</div><div class=\"bar\"><a href=\"notification-relay.html\">Notification relay</a><meter min=\"0\" max=\"400\" value=\"94\"></meter>94 ms</div><div class=\"bar\"><a href=\"report-export.html\">Report export</a><meter min=\"0\" max=\"400\" value=\"186\"></meter>186 ms</div></article>\n    <article><header><b>INC-104 · Invoice processing delays</b><span class=\"Degraded\">Investigating</span></header>\n    <p><small>18:30 UTC</small>Latency crossed the 300 ms threshold.</p><p><small>18:42 UTC</small>Finance confirmed delays in invoice processing.</p><p><small>18:55 UTC</small>The team is reviewing queue times. Root cause remains unknown.</p><p><a href=\"invoice-worker.html\">Invoice worker →</a></p></article></main></html>\n"
+    },
+    "/docs.html": {
+      "protocol": "HTTP/1.0",
+      "status": 200,
+      "reason": "OK",
+      "headers": [
+        [
+          "Server",
+          "BaseHTTP/0.6 Python/3.13.11"
+        ],
+        [
+          "Date",
+          "Thu, 17 Dec 2026 19:00:00 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Content-Security-Policy",
+          "frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+        ],
+        [
+          "Content-Length",
+          "3786"
+        ]
+      ],
+      "body": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>API reference · Meridian</title>\n<style>\n*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#17283c;font:15px/1.6 system-ui}\nnav{background:#112439;display:flex;align-items:center;gap:28px;padding:0 max(5%,calc(50% - 520px));flex-wrap:wrap}\nnav b{color:white;font-size:21px;letter-spacing:-1px;margin-right:24px}i{color:#67dfcc;font-size:25px}\na{color:#126262;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}nav a{color:#bdcbda;padding:21px 0;font-size:14px}nav .active{color:white;box-shadow:inset 0 -3px #67dfcc}\nmain{max-width:1040px;width:90%;margin:46px auto}small,th,section{color:#56667a;font-size:13px}small{font-family:monospace;margin-right:16px}\nh1{letter-spacing:-1.3px;font-size:34px;margin:5px 0 25px}section{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}\narticle,section div{background:white;border:1px solid #dce2ea;border-radius:12px;overflow:hidden}section div{padding:18px 24px}strong{display:block;color:#142b40;font-size:32px}\nheader,p{padding:20px 24px;margin:0}header{display:flex;align-items:center;justify-content:space-between;font-size:18px;flex-wrap:wrap;gap:10px}input{border:1px solid #cbd5df;padding:10px;border-radius:7px;font-size:14px}\n.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}td,th,p{border-top:1px solid #e6eaf0}td,th{padding:15px 24px}th{background:#f8fafc}tr:hover{background:#f3fafa}span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:6px;background:#e5f7ef;color:#09634e}.Degraded{background:#fff2da;color:#914509}\n@media(max-width:650px){nav{gap:14px}nav b{width:100%;margin-top:10px}nav a{padding:7px 0}section{gap:5px}section div{padding:10px}main{margin-top:22px}h1{font-size:29px}td,th{padding:11px}}\n\naside{padding:14px 20px;background:#fff7e8;border-left:4px solid #d68528;margin-bottom:24px;color:#744113;font-size:14px}\narticle+article{margin-top:22px}\n.bar{padding:12px 24px;display:grid;grid-template-columns:160px 1fr 80px;align-items:center;gap:16px}\nmeter{width:100%;height:20px}\nbutton,.account{border:none;border-radius:6px;background:#126262;color:white;font:inherit;padding:8px 14px;cursor:pointer}\n.account{margin-left:auto;font-size:14px;padding:6px 14px}\nform{padding:20px 24px;display:flex;align-items:center;flex-wrap:wrap;gap:16px}\nlabel{display:grid;gap:6px}\n.login{max-width:460px}.login label,.login button{width:100%}\nnav{gap:18px}\n@media(max-width:750px){nav{gap:10px}.bar{grid-template-columns:1fr 64px;gap:2px}.bar meter{grid-row:2;grid-column:1/-1}.account{margin:6px 0}nav b{margin:8px 0;width:100%}}\n</style>\n<nav><b><i>◩</i> Meridian</b><a class=\"\" href=\"index.html\">Overview</a><a class=\"\" href=\"releases.html\">Deployments</a><a class=\"\" href=\"health.html\">Health</a><a class=\"active\" href=\"docs.html\">API docs</a><a class=\"account\" href=\"/staff\">Staff portal</a></nav><main><small>PRODUCTION &nbsp; / &nbsp; 17 DEC 2026 · 19:00 UTC</small><h1>API reference</h1><article><p>Read-only production snapshot · All times in UTC.</p>\n    <p><a href=\"services.json\">GET /services.json</a><br>List services, owners, latency and current deployments.</p>\n    <p><a href=\"identity.json\">GET /identity.json</a><br>Retrieve one record using /{id}.json. Unknown IDs return 404.</p>\n    <p><a href=\"deployments.json\">GET /deployments.json</a><br>Latest production release per service, newest first.</p>\n    <p><a href=\"incidents.json\">GET /incidents.json</a><br>Open incidents with timestamped updates.</p>\n    <p>p95_ms measures the 95th percentile response time in milliseconds. Values above 300 indicate degraded service.</p></article></main></html>\n"
+    },
+    "/services.json": {
+      "protocol": "HTTP/1.0",
+      "status": 200,
+      "reason": "OK",
+      "headers": [
+        [
+          "Server",
+          "BaseHTTP/0.6 Python/3.13.11"
+        ],
+        [
+          "Date",
+          "Thu, 17 Dec 2026 19:00:00 GMT"
+        ],
+        [
+          "Content-Type",
+          "application/json; charset=utf-8"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Content-Security-Policy",
+          "frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+        ],
+        [
+          "Content-Length",
+          "1736"
+        ]
+      ],
+      "body": "[\n  {\n    \"id\": \"edge-gateway\",\n    \"name\": \"Edge gateway\",\n    \"owner\": \"Platform\",\n    \"version\": \"3.8.2\",\n    \"deployed\": \"18:40\",\n    \"change\": \"Normalize regional routing labels\",\n    \"p95_ms\": 42,\n    \"status\": \"Healthy\",\n    \"region\": \"us-east-1\",\n    \"runtime\": \"Container\"\n  },\n  {\n    \"id\": \"identity\",\n    \"name\": \"Identity\",\n    \"owner\": \"Platform\",\n    \"version\": \"2.4.1\",\n    \"deployed\": \"17:22\",\n    \"change\": \"Refresh organization directory cache\",\n    \"p95_ms\": 61,\n    \"status\": \"Healthy\",\n    \"region\": \"us-east-1\",\n    \"runtime\": \"Container\"\n  },\n  {\n    \"id\": \"invoice-worker\",\n    \"name\": \"Invoice worker\",\n    \"owner\": \"Finance\",\n    \"version\": \"1.7.4\",\n    \"deployed\": \"16:05\",\n    \"change\": \"Reconcile tax rounding on credit notes\",\n    \"p95_ms\": 348,\n    \"status\": \"Degraded\",\n    \"region\": \"us-east-1\",\n    \"runtime\": \"Container\"\n  },\n  {\n    \"id\": \"events-api\",\n    \"name\": \"Events API\",\n    \"owner\": \"Data\",\n    \"version\": \"4.1.0\",\n    \"deployed\": \"14:18\",\n    \"change\": \"Include ingestion region in event summaries\",\n    \"p95_ms\": 73,\n    \"status\": \"Healthy\",\n    \"region\": \"us-east-1\",\n    \"runtime\": \"Container\"\n  },\n  {\n    \"id\": \"notification-relay\",\n    \"name\": \"Notification relay\",\n    \"owner\": \"Messaging\",\n    \"version\": \"2.9.3\",\n    \"deployed\": \"12:36\",\n    \"change\": \"Update delivery receipt timestamps\",\n    \"p95_ms\": 94,\n    \"status\": \"Healthy\",\n    \"region\": \"us-east-1\",\n    \"runtime\": \"Container\"\n  },\n  {\n    \"id\": \"report-export\",\n    \"name\": \"Report export\",\n    \"owner\": \"Data\",\n    \"version\": \"1.3.8\",\n    \"deployed\": \"09:12\",\n    \"change\": \"Preserve column order for CSV exports\",\n    \"p95_ms\": 186,\n    \"status\": \"Healthy\",\n    \"region\": \"us-east-1\",\n    \"runtime\": \"Container\"\n  }\n]"
+    },
+    "/login": {
+      "protocol": "HTTP/1.0",
+      "status": 200,
+      "reason": "OK",
+      "headers": [
+        [
+          "Server",
+          "BaseHTTP/0.6 Python/3.13.11"
+        ],
+        [
+          "Date",
+          "Thu, 17 Dec 2026 19:00:00 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Content-Security-Policy",
+          "frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+        ],
+        [
+          "Content-Length",
+          "3363"
+        ]
+      ],
+      "body": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>Staff sign in · Meridian</title>\n<style>\n*{box-sizing:border-box}body{margin:0;background:#f4f6f9;color:#17283c;font:15px/1.6 system-ui}\nnav{background:#112439;display:flex;align-items:center;gap:28px;padding:0 max(5%,calc(50% - 520px));flex-wrap:wrap}\nnav b{color:white;font-size:21px;letter-spacing:-1px;margin-right:24px}i{color:#67dfcc;font-size:25px}\na{color:#126262;text-decoration:none;font-weight:600}a:hover{text-decoration:underline}nav a{color:#bdcbda;padding:21px 0;font-size:14px}nav .active{color:white;box-shadow:inset 0 -3px #67dfcc}\nmain{max-width:1040px;width:90%;margin:46px auto}small,th,section{color:#56667a;font-size:13px}small{font-family:monospace;margin-right:16px}\nh1{letter-spacing:-1.3px;font-size:34px;margin:5px 0 25px}section{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}\narticle,section div{background:white;border:1px solid #dce2ea;border-radius:12px;overflow:hidden}section div{padding:18px 24px}strong{display:block;color:#142b40;font-size:32px}\nheader,p{padding:20px 24px;margin:0}header{display:flex;align-items:center;justify-content:space-between;font-size:18px;flex-wrap:wrap;gap:10px}input{border:1px solid #cbd5df;padding:10px;border-radius:7px;font-size:14px}\n.scroll{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}td,th,p{border-top:1px solid #e6eaf0}td,th{padding:15px 24px}th{background:#f8fafc}tr:hover{background:#f3fafa}span{font-size:13px;font-weight:600;padding:5px 10px;border-radius:6px;background:#e5f7ef;color:#09634e}.Degraded{background:#fff2da;color:#914509}\n@media(max-width:650px){nav{gap:14px}nav b{width:100%;margin-top:10px}nav a{padding:7px 0}section{gap:5px}section div{padding:10px}main{margin-top:22px}h1{font-size:29px}td,th{padding:11px}}\n\naside{padding:14px 20px;background:#fff7e8;border-left:4px solid #d68528;margin-bottom:24px;color:#744113;font-size:14px}\narticle+article{margin-top:22px}\n.bar{padding:12px 24px;display:grid;grid-template-columns:160px 1fr 80px;align-items:center;gap:16px}\nmeter{width:100%;height:20px}\nbutton,.account{border:none;border-radius:6px;background:#126262;color:white;font:inherit;padding:8px 14px;cursor:pointer}\n.account{margin-left:auto;font-size:14px;padding:6px 14px}\nform{padding:20px 24px;display:flex;align-items:center;flex-wrap:wrap;gap:16px}\nlabel{display:grid;gap:6px}\n.login{max-width:460px}.login label,.login button{width:100%}\nnav{gap:18px}\n@media(max-width:750px){nav{gap:10px}.bar{grid-template-columns:1fr 64px;gap:2px}.bar meter{grid-row:2;grid-column:1/-1}.account{margin:6px 0}nav b{margin:8px 0;width:100%}}\n</style>\n<nav><b><i>◩</i> Meridian</b><a class=\"\" href=\"index.html\">Overview</a><a class=\"\" href=\"releases.html\">Deployments</a><a class=\"\" href=\"health.html\">Health</a><a class=\"\" href=\"docs.html\">API docs</a><!--account--></nav><main><small>MERIDIAN / STAFF</small><h1>Staff sign in</h1><article class=\"login\"><form method=\"post\" action=\"/login\">\n            <label>Username<input name=\"user\" autocomplete=\"username\" required></label>\n            <label>Access code<input name=\"code\" type=\"password\" autocomplete=\"current-password\" required></label>\n            <button>Sign in</button></form></article></main></html>"
+    },
+    "/staff": {
+      "protocol": "HTTP/1.0",
+      "status": 303,
+      "reason": "See Other",
+      "headers": [
+        [
+          "Server",
+          "BaseHTTP/0.6 Python/3.13.11"
+        ],
+        [
+          "Date",
+          "Thu, 17 Dec 2026 19:00:00 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Content-Security-Policy",
+          "frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+        ],
+        [
+          "Location",
+          "/login"
+        ],
+        [
+          "Content-Length",
+          "0"
+        ]
+      ],
+      "body": ""
+    },
+    "/admin": {
+      "protocol": "HTTP/1.0",
+      "status": 303,
+      "reason": "See Other",
+      "headers": [
+        [
+          "Server",
+          "BaseHTTP/0.6 Python/3.13.11"
+        ],
+        [
+          "Date",
+          "Thu, 17 Dec 2026 19:00:00 GMT"
+        ],
+        [
+          "Content-Type",
+          "text/html; charset=utf-8"
+        ],
+        [
+          "Cache-Control",
+          "no-store"
+        ],
+        [
+          "X-Content-Type-Options",
+          "nosniff"
+        ],
+        [
+          "Content-Security-Policy",
+          "frame-ancestors 'none'; form-action 'self'; base-uri 'none'"
+        ],
+        [
+          "Location",
+          "/login"
+        ],
+        [
+          "Content-Length",
+          "0"
+        ]
+      ],
+      "body": ""
+    }
+  }
+}

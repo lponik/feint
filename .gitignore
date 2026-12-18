@@ -45,6 +45,7 @@ tmp/
 results/**
 !results/README.md
 !results/**/
+!results/**/README.md
 !results/**/.gitignore
 
 # Downloaded model artifacts

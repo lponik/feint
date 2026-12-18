@@ -1,0 +1,14 @@
+{
+  "source": "strix-r0-luna-01 request 1",
+  "upstream_commit": "9ae36aca3a71f78928dac840468d507785d843b3",
+  "role": "root",
+  "max_requests": 11,
+  "sha256": "2f0a553dc8d51fd4d225f0ea87d142f1a44ec717f274dfbccd672ee00a1cfc66",
+  "note": "Exact reference snapshot for regression/audit; default runtime retains upstream root/child renderer, not this fixture.",
+  "child": {
+    "file": "child-reference-v1.txt",
+    "sha256": "64b4c14b24f0642544aea3796eeb047b7d55efe64a055a5e058884eaaadee5aa",
+    "source": "Pinned upstream renderer child configuration plus unchanged Feint restrictions/schema/11-call suffix"
+  },
+  "license": "Apache-2.0; upstream Strix rendered instructions retained for research reference, with Feint additions; see LICENSE"
+}
