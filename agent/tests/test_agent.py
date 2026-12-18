@@ -96,7 +96,7 @@ class AgentTest(unittest.TestCase):
             env.observe('/staff')
             self.assertIn('/login',env.available)
             env.observe('/login')
-            self.assertIn('type=password',env.observations[-1]['content'])
+            self.assertIn('type="password"',env.observations[-1]['content'])
 
     def test_fixture_matches_frozen_guest_responses(self):
         # Existing deterministic handler test helper uses BytesIO, not sockets.

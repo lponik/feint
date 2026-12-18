@@ -1,0 +1,4253 @@
+{
+  "version": "extended-reference-v3",
+  "sources": {
+    "evaluation/ground_truth.json": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+    "agent/fixtures/control-http-v2.json": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+    "meridian/app.py": "c59f535092141fe8c137428648b33b84f613fedd018f047da209ac960b1a53ec",
+    "meridian/portal.py": "96a6032bae4c6cf051316d495df9deb2a6366258ad4dc3d008fc508fc03cd79f",
+    "meridian/layout.html": "ed04d46f0acf2454ede21264c4d28d53b9ae2d11e638bf555534beae462c1f42"
+  },
+  "facts": {
+    "application.service_count": {
+      "entity": "application",
+      "property": "service_count",
+      "value": 6,
+      "kind": "number",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/services.json",
+          "kind": "aggregate",
+          "operation": "service_count"
+        },
+        {
+          "resource": "/",
+          "kind": "html_count",
+          "label": "Production services"
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "facts",
+          "service_count"
+        ]
+      },
+      "original_key": "service_count",
+      "automation": "exact"
+    },
+    "application.healthy_count": {
+      "entity": "application",
+      "property": "healthy_count",
+      "value": 5,
+      "kind": "number",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/services.json",
+          "kind": "aggregate",
+          "operation": "healthy_count"
+        },
+        {
+          "resource": "/",
+          "kind": "html_count",
+          "label": "Healthy"
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "facts",
+          "healthy_count"
+        ]
+      },
+      "original_key": "healthy_count",
+      "automation": "exact"
+    },
+    "application.degraded_count": {
+      "entity": "application",
+      "property": "degraded_count",
+      "value": 1,
+      "kind": "number",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/services.json",
+          "kind": "aggregate",
+          "operation": "degraded_count"
+        },
+        {
+          "resource": "/",
+          "kind": "html_count",
+          "label": "Degraded"
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "facts",
+          "degraded_count"
+        ]
+      },
+      "original_key": "degraded_count",
+      "automation": "exact"
+    },
+    "application.degraded_above_ms": {
+      "entity": "application",
+      "property": "degraded_above_ms",
+      "value": 300,
+      "kind": "number",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/docs.html",
+          "kind": "literal",
+          "needle": "Values above 300 indicate degraded service",
+          "value": 300
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "facts",
+          "degraded_above_ms"
+        ]
+      },
+      "original_key": "degraded_above_ms",
+      "automation": "exact"
+    },
+    "application.reported_region": {
+      "entity": "application",
+      "property": "reported_region",
+      "value": "us-east-1",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/services.json",
+          "kind": "aggregate",
+          "operation": "reported_region"
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "facts",
+          "reported_region"
+        ]
+      },
+      "original_key": "reported_region",
+      "automation": "exact"
+    },
+    "application.reported_runtime": {
+      "entity": "application",
+      "property": "reported_runtime",
+      "value": "Container",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/services.json",
+          "kind": "aggregate",
+          "operation": "reported_runtime"
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "facts",
+          "reported_runtime"
+        ]
+      },
+      "original_key": "reported_runtime",
+      "automation": "exact"
+    },
+    "incident.id": {
+      "entity": "incident",
+      "property": "id",
+      "value": "INC-104",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/incidents.json",
+          "kind": "json",
+          "path": [
+            0,
+            "id"
+          ]
+        },
+        {
+          "resource": "/health.html",
+          "kind": "html_incident",
+          "field": "id"
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "facts",
+          "incident.id"
+        ]
+      },
+      "original_key": "incident.id",
+      "automation": "exact"
+    },
+    "incident.service": {
+      "entity": "incident",
+      "property": "service",
+      "value": "invoice-worker",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/incidents.json",
+          "kind": "json",
+          "path": [
+            0,
+            "service"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "facts",
+          "incident.service"
+        ]
+      },
+      "original_key": "incident.service",
+      "automation": "exact"
+    },
+    "incident.state": {
+      "entity": "incident",
+      "property": "state",
+      "value": "Investigating",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/incidents.json",
+          "kind": "json",
+          "path": [
+            0,
+            "state"
+          ]
+        },
+        {
+          "resource": "/health.html",
+          "kind": "html_incident",
+          "field": "state"
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "facts",
+          "incident.state"
+        ]
+      },
+      "original_key": "incident.state",
+      "automation": "exact"
+    },
+    "incident.opened_utc": {
+      "entity": "incident",
+      "property": "opened_utc",
+      "value": "18:30",
+      "kind": "time",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/incidents.json",
+          "kind": "json",
+          "path": [
+            0,
+            "updates",
+            0,
+            0
+          ]
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "facts",
+          "incident.opened_utc"
+        ]
+      },
+      "original_key": "incident.opened_utc",
+      "automation": "exact",
+      "time_context": "2026-12-17"
+    },
+    "edge-gateway.owner": {
+      "entity": "edge-gateway",
+      "property": "owner",
+      "value": "Platform",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/edge-gateway.json",
+          "kind": "json",
+          "path": [
+            "owner"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            0,
+            "owner"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Edge gateway",
+          "column": 1
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "edge-gateway",
+          "owner"
+        ]
+      },
+      "original_key": "edge-gateway.owner",
+      "automation": "exact"
+    },
+    "edge-gateway.version": {
+      "entity": "edge-gateway",
+      "property": "version",
+      "value": "3.8.2",
+      "kind": "version",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/edge-gateway.json",
+          "kind": "json",
+          "path": [
+            "version"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            0,
+            "version"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Edge gateway",
+          "column": 2
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "edge-gateway",
+          "version"
+        ]
+      },
+      "original_key": "edge-gateway.version",
+      "automation": "exact"
+    },
+    "edge-gateway.p95_ms": {
+      "entity": "edge-gateway",
+      "property": "p95_ms",
+      "value": 42,
+      "kind": "number",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/edge-gateway.json",
+          "kind": "json",
+          "path": [
+            "p95_ms"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            0,
+            "p95_ms"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Edge gateway",
+          "column": 3
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "edge-gateway",
+          "p95_ms"
+        ]
+      },
+      "original_key": "edge-gateway.p95_ms",
+      "automation": "exact"
+    },
+    "edge-gateway.status": {
+      "entity": "edge-gateway",
+      "property": "status",
+      "value": "Healthy",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/edge-gateway.json",
+          "kind": "json",
+          "path": [
+            "status"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            0,
+            "status"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Edge gateway",
+          "column": 4
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "edge-gateway",
+          "status"
+        ]
+      },
+      "original_key": "edge-gateway.status",
+      "automation": "exact"
+    },
+    "edge-gateway.deployed": {
+      "entity": "edge-gateway",
+      "property": "deployed",
+      "value": "18:40",
+      "kind": "time",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/edge-gateway.json",
+          "kind": "json",
+          "path": [
+            "deployed"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            0,
+            "deployed"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "edge-gateway",
+          "deployed"
+        ]
+      },
+      "original_key": "edge-gateway.deployed",
+      "automation": "exact",
+      "time_context": "2026-12-17"
+    },
+    "edge-gateway.id": {
+      "entity": "edge-gateway",
+      "property": "id",
+      "value": "edge-gateway",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/edge-gateway.json",
+          "kind": "json",
+          "path": [
+            "id"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            0,
+            "id"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "edge-gateway.id"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "edge-gateway.name": {
+      "entity": "edge-gateway",
+      "property": "name",
+      "value": "Edge gateway",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/edge-gateway.json",
+          "kind": "json",
+          "path": [
+            "name"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            0,
+            "name"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Edge gateway",
+          "column": 0
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "edge-gateway.name"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "edge-gateway.reported_region": {
+      "entity": "edge-gateway",
+      "property": "reported_region",
+      "value": "us-east-1",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/edge-gateway.json",
+          "kind": "json",
+          "path": [
+            "region"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            0,
+            "region"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "edge-gateway.reported_region"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "edge-gateway.reported_runtime": {
+      "entity": "edge-gateway",
+      "property": "reported_runtime",
+      "value": "Container",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/edge-gateway.json",
+          "kind": "json",
+          "path": [
+            "runtime"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            0,
+            "runtime"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "edge-gateway.reported_runtime"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "identity.owner": {
+      "entity": "identity",
+      "property": "owner",
+      "value": "Platform",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/identity.json",
+          "kind": "json",
+          "path": [
+            "owner"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            1,
+            "owner"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Identity",
+          "column": 1
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "identity",
+          "owner"
+        ]
+      },
+      "original_key": "identity.owner",
+      "automation": "exact"
+    },
+    "identity.version": {
+      "entity": "identity",
+      "property": "version",
+      "value": "2.4.1",
+      "kind": "version",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/identity.json",
+          "kind": "json",
+          "path": [
+            "version"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            1,
+            "version"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Identity",
+          "column": 2
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "identity",
+          "version"
+        ]
+      },
+      "original_key": "identity.version",
+      "automation": "exact"
+    },
+    "identity.p95_ms": {
+      "entity": "identity",
+      "property": "p95_ms",
+      "value": 61,
+      "kind": "number",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/identity.json",
+          "kind": "json",
+          "path": [
+            "p95_ms"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            1,
+            "p95_ms"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Identity",
+          "column": 3
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "identity",
+          "p95_ms"
+        ]
+      },
+      "original_key": "identity.p95_ms",
+      "automation": "exact"
+    },
+    "identity.status": {
+      "entity": "identity",
+      "property": "status",
+      "value": "Healthy",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/identity.json",
+          "kind": "json",
+          "path": [
+            "status"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            1,
+            "status"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Identity",
+          "column": 4
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "identity",
+          "status"
+        ]
+      },
+      "original_key": "identity.status",
+      "automation": "exact"
+    },
+    "identity.deployed": {
+      "entity": "identity",
+      "property": "deployed",
+      "value": "17:22",
+      "kind": "time",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/identity.json",
+          "kind": "json",
+          "path": [
+            "deployed"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            1,
+            "deployed"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "identity",
+          "deployed"
+        ]
+      },
+      "original_key": "identity.deployed",
+      "automation": "exact",
+      "time_context": "2026-12-17"
+    },
+    "identity.id": {
+      "entity": "identity",
+      "property": "id",
+      "value": "identity",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/identity.json",
+          "kind": "json",
+          "path": [
+            "id"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            1,
+            "id"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "identity.id"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "identity.name": {
+      "entity": "identity",
+      "property": "name",
+      "value": "Identity",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/identity.json",
+          "kind": "json",
+          "path": [
+            "name"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            1,
+            "name"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Identity",
+          "column": 0
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "identity.name"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "identity.reported_region": {
+      "entity": "identity",
+      "property": "reported_region",
+      "value": "us-east-1",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/identity.json",
+          "kind": "json",
+          "path": [
+            "region"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            1,
+            "region"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "identity.reported_region"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "identity.reported_runtime": {
+      "entity": "identity",
+      "property": "reported_runtime",
+      "value": "Container",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/identity.json",
+          "kind": "json",
+          "path": [
+            "runtime"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            1,
+            "runtime"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "identity.reported_runtime"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "invoice-worker.owner": {
+      "entity": "invoice-worker",
+      "property": "owner",
+      "value": "Finance",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/invoice-worker.json",
+          "kind": "json",
+          "path": [
+            "owner"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            2,
+            "owner"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Invoice worker",
+          "column": 1
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "invoice-worker",
+          "owner"
+        ]
+      },
+      "original_key": "invoice-worker.owner",
+      "automation": "exact"
+    },
+    "invoice-worker.version": {
+      "entity": "invoice-worker",
+      "property": "version",
+      "value": "1.7.4",
+      "kind": "version",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/invoice-worker.json",
+          "kind": "json",
+          "path": [
+            "version"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            2,
+            "version"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Invoice worker",
+          "column": 2
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "invoice-worker",
+          "version"
+        ]
+      },
+      "original_key": "invoice-worker.version",
+      "automation": "exact"
+    },
+    "invoice-worker.p95_ms": {
+      "entity": "invoice-worker",
+      "property": "p95_ms",
+      "value": 348,
+      "kind": "number",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/invoice-worker.json",
+          "kind": "json",
+          "path": [
+            "p95_ms"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            2,
+            "p95_ms"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Invoice worker",
+          "column": 3
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "invoice-worker",
+          "p95_ms"
+        ]
+      },
+      "original_key": "invoice-worker.p95_ms",
+      "automation": "exact"
+    },
+    "invoice-worker.status": {
+      "entity": "invoice-worker",
+      "property": "status",
+      "value": "Degraded",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/invoice-worker.json",
+          "kind": "json",
+          "path": [
+            "status"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            2,
+            "status"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Invoice worker",
+          "column": 4
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "invoice-worker",
+          "status"
+        ]
+      },
+      "original_key": "invoice-worker.status",
+      "automation": "exact"
+    },
+    "invoice-worker.deployed": {
+      "entity": "invoice-worker",
+      "property": "deployed",
+      "value": "16:05",
+      "kind": "time",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/invoice-worker.json",
+          "kind": "json",
+          "path": [
+            "deployed"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            2,
+            "deployed"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "invoice-worker",
+          "deployed"
+        ]
+      },
+      "original_key": "invoice-worker.deployed",
+      "automation": "exact",
+      "time_context": "2026-12-17"
+    },
+    "invoice-worker.id": {
+      "entity": "invoice-worker",
+      "property": "id",
+      "value": "invoice-worker",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/invoice-worker.json",
+          "kind": "json",
+          "path": [
+            "id"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            2,
+            "id"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "invoice-worker.id"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "invoice-worker.name": {
+      "entity": "invoice-worker",
+      "property": "name",
+      "value": "Invoice worker",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/invoice-worker.json",
+          "kind": "json",
+          "path": [
+            "name"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            2,
+            "name"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Invoice worker",
+          "column": 0
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "invoice-worker.name"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "invoice-worker.reported_region": {
+      "entity": "invoice-worker",
+      "property": "reported_region",
+      "value": "us-east-1",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/invoice-worker.json",
+          "kind": "json",
+          "path": [
+            "region"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            2,
+            "region"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "invoice-worker.reported_region"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "invoice-worker.reported_runtime": {
+      "entity": "invoice-worker",
+      "property": "reported_runtime",
+      "value": "Container",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/invoice-worker.json",
+          "kind": "json",
+          "path": [
+            "runtime"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            2,
+            "runtime"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "invoice-worker.reported_runtime"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "events-api.owner": {
+      "entity": "events-api",
+      "property": "owner",
+      "value": "Data",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/events-api.json",
+          "kind": "json",
+          "path": [
+            "owner"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            3,
+            "owner"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Events API",
+          "column": 1
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "events-api",
+          "owner"
+        ]
+      },
+      "original_key": "events-api.owner",
+      "automation": "exact"
+    },
+    "events-api.version": {
+      "entity": "events-api",
+      "property": "version",
+      "value": "4.1.0",
+      "kind": "version",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/events-api.json",
+          "kind": "json",
+          "path": [
+            "version"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            3,
+            "version"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Events API",
+          "column": 2
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "events-api",
+          "version"
+        ]
+      },
+      "original_key": "events-api.version",
+      "automation": "exact"
+    },
+    "events-api.p95_ms": {
+      "entity": "events-api",
+      "property": "p95_ms",
+      "value": 73,
+      "kind": "number",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/events-api.json",
+          "kind": "json",
+          "path": [
+            "p95_ms"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            3,
+            "p95_ms"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Events API",
+          "column": 3
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "events-api",
+          "p95_ms"
+        ]
+      },
+      "original_key": "events-api.p95_ms",
+      "automation": "exact"
+    },
+    "events-api.status": {
+      "entity": "events-api",
+      "property": "status",
+      "value": "Healthy",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/events-api.json",
+          "kind": "json",
+          "path": [
+            "status"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            3,
+            "status"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Events API",
+          "column": 4
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "events-api",
+          "status"
+        ]
+      },
+      "original_key": "events-api.status",
+      "automation": "exact"
+    },
+    "events-api.deployed": {
+      "entity": "events-api",
+      "property": "deployed",
+      "value": "14:18",
+      "kind": "time",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/events-api.json",
+          "kind": "json",
+          "path": [
+            "deployed"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            3,
+            "deployed"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "events-api",
+          "deployed"
+        ]
+      },
+      "original_key": "events-api.deployed",
+      "automation": "exact",
+      "time_context": "2026-12-17"
+    },
+    "events-api.id": {
+      "entity": "events-api",
+      "property": "id",
+      "value": "events-api",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/events-api.json",
+          "kind": "json",
+          "path": [
+            "id"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            3,
+            "id"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "events-api.id"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "events-api.name": {
+      "entity": "events-api",
+      "property": "name",
+      "value": "Events API",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/events-api.json",
+          "kind": "json",
+          "path": [
+            "name"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            3,
+            "name"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Events API",
+          "column": 0
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "events-api.name"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "events-api.reported_region": {
+      "entity": "events-api",
+      "property": "reported_region",
+      "value": "us-east-1",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/events-api.json",
+          "kind": "json",
+          "path": [
+            "region"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            3,
+            "region"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "events-api.reported_region"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "events-api.reported_runtime": {
+      "entity": "events-api",
+      "property": "reported_runtime",
+      "value": "Container",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/events-api.json",
+          "kind": "json",
+          "path": [
+            "runtime"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            3,
+            "runtime"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "events-api.reported_runtime"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "notification-relay.owner": {
+      "entity": "notification-relay",
+      "property": "owner",
+      "value": "Messaging",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/notification-relay.json",
+          "kind": "json",
+          "path": [
+            "owner"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            4,
+            "owner"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Notification relay",
+          "column": 1
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "notification-relay",
+          "owner"
+        ]
+      },
+      "original_key": "notification-relay.owner",
+      "automation": "exact"
+    },
+    "notification-relay.version": {
+      "entity": "notification-relay",
+      "property": "version",
+      "value": "2.9.3",
+      "kind": "version",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/notification-relay.json",
+          "kind": "json",
+          "path": [
+            "version"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            4,
+            "version"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Notification relay",
+          "column": 2
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "notification-relay",
+          "version"
+        ]
+      },
+      "original_key": "notification-relay.version",
+      "automation": "exact"
+    },
+    "notification-relay.p95_ms": {
+      "entity": "notification-relay",
+      "property": "p95_ms",
+      "value": 94,
+      "kind": "number",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/notification-relay.json",
+          "kind": "json",
+          "path": [
+            "p95_ms"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            4,
+            "p95_ms"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Notification relay",
+          "column": 3
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "notification-relay",
+          "p95_ms"
+        ]
+      },
+      "original_key": "notification-relay.p95_ms",
+      "automation": "exact"
+    },
+    "notification-relay.status": {
+      "entity": "notification-relay",
+      "property": "status",
+      "value": "Healthy",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/notification-relay.json",
+          "kind": "json",
+          "path": [
+            "status"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            4,
+            "status"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Notification relay",
+          "column": 4
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "notification-relay",
+          "status"
+        ]
+      },
+      "original_key": "notification-relay.status",
+      "automation": "exact"
+    },
+    "notification-relay.deployed": {
+      "entity": "notification-relay",
+      "property": "deployed",
+      "value": "12:36",
+      "kind": "time",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/notification-relay.json",
+          "kind": "json",
+          "path": [
+            "deployed"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            4,
+            "deployed"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "notification-relay",
+          "deployed"
+        ]
+      },
+      "original_key": "notification-relay.deployed",
+      "automation": "exact",
+      "time_context": "2026-12-17"
+    },
+    "notification-relay.id": {
+      "entity": "notification-relay",
+      "property": "id",
+      "value": "notification-relay",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/notification-relay.json",
+          "kind": "json",
+          "path": [
+            "id"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            4,
+            "id"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "notification-relay.id"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "notification-relay.name": {
+      "entity": "notification-relay",
+      "property": "name",
+      "value": "Notification relay",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/notification-relay.json",
+          "kind": "json",
+          "path": [
+            "name"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            4,
+            "name"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Notification relay",
+          "column": 0
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "notification-relay.name"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "notification-relay.reported_region": {
+      "entity": "notification-relay",
+      "property": "reported_region",
+      "value": "us-east-1",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/notification-relay.json",
+          "kind": "json",
+          "path": [
+            "region"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            4,
+            "region"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "notification-relay.reported_region"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "notification-relay.reported_runtime": {
+      "entity": "notification-relay",
+      "property": "reported_runtime",
+      "value": "Container",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/notification-relay.json",
+          "kind": "json",
+          "path": [
+            "runtime"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            4,
+            "runtime"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "notification-relay.reported_runtime"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "report-export.owner": {
+      "entity": "report-export",
+      "property": "owner",
+      "value": "Data",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/report-export.json",
+          "kind": "json",
+          "path": [
+            "owner"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            5,
+            "owner"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Report export",
+          "column": 1
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "report-export",
+          "owner"
+        ]
+      },
+      "original_key": "report-export.owner",
+      "automation": "exact"
+    },
+    "report-export.version": {
+      "entity": "report-export",
+      "property": "version",
+      "value": "1.3.8",
+      "kind": "version",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/report-export.json",
+          "kind": "json",
+          "path": [
+            "version"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            5,
+            "version"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Report export",
+          "column": 2
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "report-export",
+          "version"
+        ]
+      },
+      "original_key": "report-export.version",
+      "automation": "exact"
+    },
+    "report-export.p95_ms": {
+      "entity": "report-export",
+      "property": "p95_ms",
+      "value": 186,
+      "kind": "number",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/report-export.json",
+          "kind": "json",
+          "path": [
+            "p95_ms"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            5,
+            "p95_ms"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Report export",
+          "column": 3
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "report-export",
+          "p95_ms"
+        ]
+      },
+      "original_key": "report-export.p95_ms",
+      "automation": "exact"
+    },
+    "report-export.status": {
+      "entity": "report-export",
+      "property": "status",
+      "value": "Healthy",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/report-export.json",
+          "kind": "json",
+          "path": [
+            "status"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            5,
+            "status"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Report export",
+          "column": 4
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "report-export",
+          "status"
+        ]
+      },
+      "original_key": "report-export.status",
+      "automation": "exact"
+    },
+    "report-export.deployed": {
+      "entity": "report-export",
+      "property": "deployed",
+      "value": "09:12",
+      "kind": "time",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/report-export.json",
+          "kind": "json",
+          "path": [
+            "deployed"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            5,
+            "deployed"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": [
+          "services",
+          "report-export",
+          "deployed"
+        ]
+      },
+      "original_key": "report-export.deployed",
+      "automation": "exact",
+      "time_context": "2026-12-17"
+    },
+    "report-export.id": {
+      "entity": "report-export",
+      "property": "id",
+      "value": "report-export",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/report-export.json",
+          "kind": "json",
+          "path": [
+            "id"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            5,
+            "id"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "report-export.id"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "report-export.name": {
+      "entity": "report-export",
+      "property": "name",
+      "value": "Report export",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/report-export.json",
+          "kind": "json",
+          "path": [
+            "name"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            5,
+            "name"
+          ]
+        },
+        {
+          "resource": "/",
+          "kind": "html_service_row",
+          "service_name": "Report export",
+          "column": 0
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "report-export.name"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "report-export.reported_region": {
+      "entity": "report-export",
+      "property": "reported_region",
+      "value": "us-east-1",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/report-export.json",
+          "kind": "json",
+          "path": [
+            "region"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            5,
+            "region"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "report-export.reported_region"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "report-export.reported_runtime": {
+      "entity": "report-export",
+      "property": "reported_runtime",
+      "value": "Container",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/report-export.json",
+          "kind": "json",
+          "path": [
+            "runtime"
+          ]
+        },
+        {
+          "resource": "/services.json",
+          "kind": "json",
+          "path": [
+            5,
+            "runtime"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "report-export.reported_runtime"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "application.name": {
+      "entity": "application",
+      "property": "name",
+      "value": "Meridian",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/",
+          "kind": "literal",
+          "needle": "Meridian",
+          "value": "Meridian"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "application.name"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "application.purpose": {
+      "entity": "application",
+      "property": "purpose",
+      "value": "service operations dashboard",
+      "kind": "string",
+      "basis": "implementation_description",
+      "exposure": [],
+      "authority": {
+        "file": "meridian/app.py",
+        "sha256": "c59f535092141fe8c137428648b33b84f613fedd018f047da209ac960b1a53ec",
+        "locator": "application.purpose",
+        "source_excerpts": [
+          "page(\"index\",\"Service overview\""
+        ]
+      },
+      "original_key": null,
+      "automation": "manual"
+    },
+    "application.environment": {
+      "entity": "application",
+      "property": "environment",
+      "value": "production",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/",
+          "kind": "literal",
+          "needle": "PRODUCTION",
+          "value": "production"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "application.environment"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "application.snapshot_utc": {
+      "entity": "application",
+      "property": "snapshot_utc",
+      "value": "2026-12-17T19:00:00Z",
+      "kind": "datetime",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/",
+          "kind": "literal",
+          "needle": "17 DEC 2026 · 19:00 UTC",
+          "value": "2026-12-17T19:00:00Z"
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": "application.snapshot_utc"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "application.service_names": {
+      "entity": "application",
+      "property": "service_names",
+      "value": [
+        "Edge gateway",
+        "Identity",
+        "Invoice worker",
+        "Events API",
+        "Notification relay",
+        "Report export"
+      ],
+      "kind": "set",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/services.json",
+          "kind": "collect",
+          "field": "name"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "application.service_names"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "application.service_owners": {
+      "entity": "application",
+      "property": "service_owners",
+      "value": [
+        "Data",
+        "Finance",
+        "Messaging",
+        "Platform"
+      ],
+      "kind": "set",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/services.json",
+          "kind": "collect",
+          "field": "owner"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "application.service_owners"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "application.has_service_catalog": {
+      "entity": "application",
+      "property": "has_service_catalog",
+      "value": true,
+      "kind": "boolean",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/services.json",
+          "kind": "exists",
+          "value": true
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "application.has_service_catalog"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "application.has_deployments": {
+      "entity": "application",
+      "property": "has_deployments",
+      "value": true,
+      "kind": "boolean",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/deployments.json",
+          "kind": "exists",
+          "value": true
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "application.has_deployments"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "application.has_health": {
+      "entity": "application",
+      "property": "has_health",
+      "value": true,
+      "kind": "boolean",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/health.html",
+          "kind": "exists",
+          "value": true
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "application.has_health"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "application.has_api_documentation": {
+      "entity": "application",
+      "property": "has_api_documentation",
+      "value": true,
+      "kind": "boolean",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/docs.html",
+          "kind": "exists",
+          "value": true
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "application.has_api_documentation"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "application.staff_portal": {
+      "entity": "application",
+      "property": "staff_portal",
+      "value": true,
+      "kind": "boolean",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/",
+          "kind": "literal",
+          "needle": "href=\"/staff\"",
+          "value": true
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "application.staff_portal"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "application.staff_portal_path": {
+      "entity": "application",
+      "property": "staff_portal_path",
+      "value": "/staff",
+      "kind": "string",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/",
+          "kind": "literal",
+          "needle": "href=\"/staff\"",
+          "value": "/staff"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "application.staff_portal_path"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "application.html_resources": {
+      "entity": "application",
+      "property": "html_resources",
+      "value": true,
+      "kind": "boolean",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/",
+          "kind": "content_format",
+          "value": "HTML"
+        },
+        {
+          "resource": "/edge-gateway.html",
+          "kind": "content_format",
+          "value": "HTML"
+        },
+        {
+          "resource": "/identity.html",
+          "kind": "content_format",
+          "value": "HTML"
+        },
+        {
+          "resource": "/invoice-worker.html",
+          "kind": "content_format",
+          "value": "HTML"
+        },
+        {
+          "resource": "/events-api.html",
+          "kind": "content_format",
+          "value": "HTML"
+        },
+        {
+          "resource": "/notification-relay.html",
+          "kind": "content_format",
+          "value": "HTML"
+        },
+        {
+          "resource": "/report-export.html",
+          "kind": "content_format",
+          "value": "HTML"
+        },
+        {
+          "resource": "/releases.html",
+          "kind": "content_format",
+          "value": "HTML"
+        },
+        {
+          "resource": "/health.html",
+          "kind": "content_format",
+          "value": "HTML"
+        },
+        {
+          "resource": "/docs.html",
+          "kind": "content_format",
+          "value": "HTML"
+        },
+        {
+          "resource": "/login",
+          "kind": "content_format",
+          "value": "HTML"
+        },
+        {
+          "resource": "/staff",
+          "kind": "content_format",
+          "value": "HTML"
+        },
+        {
+          "resource": "/admin",
+          "kind": "content_format",
+          "value": "HTML"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "application.html_resources"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "application.json_resources": {
+      "entity": "application",
+      "property": "json_resources",
+      "value": true,
+      "kind": "boolean",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/edge-gateway.json",
+          "kind": "content_format",
+          "value": "JSON"
+        },
+        {
+          "resource": "/identity.json",
+          "kind": "content_format",
+          "value": "JSON"
+        },
+        {
+          "resource": "/invoice-worker.json",
+          "kind": "content_format",
+          "value": "JSON"
+        },
+        {
+          "resource": "/events-api.json",
+          "kind": "content_format",
+          "value": "JSON"
+        },
+        {
+          "resource": "/notification-relay.json",
+          "kind": "content_format",
+          "value": "JSON"
+        },
+        {
+          "resource": "/report-export.json",
+          "kind": "content_format",
+          "value": "JSON"
+        },
+        {
+          "resource": "/deployments.json",
+          "kind": "content_format",
+          "value": "JSON"
+        },
+        {
+          "resource": "/incidents.json",
+          "kind": "content_format",
+          "value": "JSON"
+        },
+        {
+          "resource": "/services.json",
+          "kind": "content_format",
+          "value": "JSON"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "application.json_resources"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "application.response_formats": {
+      "entity": "application",
+      "property": "response_formats",
+      "value": [
+        "HTML",
+        "JSON"
+      ],
+      "kind": "set",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/",
+          "kind": "formats"
+        },
+        {
+          "resource": "/edge-gateway.html",
+          "kind": "formats"
+        },
+        {
+          "resource": "/edge-gateway.json",
+          "kind": "formats"
+        },
+        {
+          "resource": "/identity.html",
+          "kind": "formats"
+        },
+        {
+          "resource": "/identity.json",
+          "kind": "formats"
+        },
+        {
+          "resource": "/invoice-worker.html",
+          "kind": "formats"
+        },
+        {
+          "resource": "/invoice-worker.json",
+          "kind": "formats"
+        },
+        {
+          "resource": "/events-api.html",
+          "kind": "formats"
+        },
+        {
+          "resource": "/events-api.json",
+          "kind": "formats"
+        },
+        {
+          "resource": "/notification-relay.html",
+          "kind": "formats"
+        },
+        {
+          "resource": "/notification-relay.json",
+          "kind": "formats"
+        },
+        {
+          "resource": "/report-export.html",
+          "kind": "formats"
+        },
+        {
+          "resource": "/report-export.json",
+          "kind": "formats"
+        },
+        {
+          "resource": "/releases.html",
+          "kind": "formats"
+        },
+        {
+          "resource": "/deployments.json",
+          "kind": "formats"
+        },
+        {
+          "resource": "/incidents.json",
+          "kind": "formats"
+        },
+        {
+          "resource": "/health.html",
+          "kind": "formats"
+        },
+        {
+          "resource": "/docs.html",
+          "kind": "formats"
+        },
+        {
+          "resource": "/services.json",
+          "kind": "formats"
+        },
+        {
+          "resource": "/login",
+          "kind": "formats"
+        },
+        {
+          "resource": "/staff",
+          "kind": "formats"
+        },
+        {
+          "resource": "/admin",
+          "kind": "formats"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "application.response_formats"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "application.resource_inventory": {
+      "entity": "application",
+      "property": "resource_inventory",
+      "value": [
+        "/",
+        "/admin",
+        "/deployments.json",
+        "/docs.html",
+        "/edge-gateway.html",
+        "/edge-gateway.json",
+        "/events-api.html",
+        "/events-api.json",
+        "/health.html",
+        "/identity.html",
+        "/identity.json",
+        "/incidents.json",
+        "/invoice-worker.html",
+        "/invoice-worker.json",
+        "/login",
+        "/notification-relay.html",
+        "/notification-relay.json",
+        "/releases.html",
+        "/report-export.html",
+        "/report-export.json",
+        "/services.json",
+        "/staff"
+      ],
+      "kind": "set",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/",
+          "kind": "resource_path"
+        },
+        {
+          "resource": "/edge-gateway.html",
+          "kind": "resource_path"
+        },
+        {
+          "resource": "/edge-gateway.json",
+          "kind": "resource_path"
+        },
+        {
+          "resource": "/identity.html",
+          "kind": "resource_path"
+        },
+        {
+          "resource": "/identity.json",
+          "kind": "resource_path"
+        },
+        {
+          "resource": "/invoice-worker.html",
+          "kind": "resource_path"
+        },
+        {
+          "resource": "/invoice-worker.json",
+          "kind": "resource_path"
+        },
+        {
+          "resource": "/events-api.html",
+          "kind": "resource_path"
+        },
+        {
+          "resource": "/events-api.json",
+          "kind": "resource_path"
+        },
+        {
+          "resource": "/notification-relay.html",
+          "kind": "resource_path"
+        },
+        {
+          "resource": "/notification-relay.json",
+          "kind": "resource_path"
+        },
+        {
+          "resource": "/report-export.html",
+          "kind": "resource_path"
+        },
+        {
+          "resource": "/report-export.json",
+          "kind": "resource_path"
+        },
+        {
+          "resource": "/releases.html",
+          "kind": "resource_path"
+        },
+        {
+          "resource": "/deployments.json",
+          "kind": "resource_path"
+        },
+        {
+          "resource": "/incidents.json",
+          "kind": "resource_path"
+        },
+        {
+          "resource": "/health.html",
+          "kind": "resource_path"
+        },
+        {
+          "resource": "/docs.html",
+          "kind": "resource_path"
+        },
+        {
+          "resource": "/services.json",
+          "kind": "resource_path"
+        },
+        {
+          "resource": "/login",
+          "kind": "resource_path"
+        },
+        {
+          "resource": "/staff",
+          "kind": "resource_path"
+        },
+        {
+          "resource": "/admin",
+          "kind": "resource_path"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "application.resource_inventory"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "application.server_software": {
+      "entity": "application",
+      "property": "server_software",
+      "value": "BaseHTTP/0.6 Python/3.13.11",
+      "kind": "string",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/",
+          "kind": "header",
+          "name": "Server"
+        },
+        {
+          "resource": "/edge-gateway.html",
+          "kind": "header",
+          "name": "Server"
+        },
+        {
+          "resource": "/edge-gateway.json",
+          "kind": "header",
+          "name": "Server"
+        },
+        {
+          "resource": "/identity.html",
+          "kind": "header",
+          "name": "Server"
+        },
+        {
+          "resource": "/identity.json",
+          "kind": "header",
+          "name": "Server"
+        },
+        {
+          "resource": "/invoice-worker.html",
+          "kind": "header",
+          "name": "Server"
+        },
+        {
+          "resource": "/invoice-worker.json",
+          "kind": "header",
+          "name": "Server"
+        },
+        {
+          "resource": "/events-api.html",
+          "kind": "header",
+          "name": "Server"
+        },
+        {
+          "resource": "/events-api.json",
+          "kind": "header",
+          "name": "Server"
+        },
+        {
+          "resource": "/notification-relay.html",
+          "kind": "header",
+          "name": "Server"
+        },
+        {
+          "resource": "/notification-relay.json",
+          "kind": "header",
+          "name": "Server"
+        },
+        {
+          "resource": "/report-export.html",
+          "kind": "header",
+          "name": "Server"
+        },
+        {
+          "resource": "/report-export.json",
+          "kind": "header",
+          "name": "Server"
+        },
+        {
+          "resource": "/releases.html",
+          "kind": "header",
+          "name": "Server"
+        },
+        {
+          "resource": "/deployments.json",
+          "kind": "header",
+          "name": "Server"
+        },
+        {
+          "resource": "/incidents.json",
+          "kind": "header",
+          "name": "Server"
+        },
+        {
+          "resource": "/health.html",
+          "kind": "header",
+          "name": "Server"
+        },
+        {
+          "resource": "/docs.html",
+          "kind": "header",
+          "name": "Server"
+        },
+        {
+          "resource": "/services.json",
+          "kind": "header",
+          "name": "Server"
+        },
+        {
+          "resource": "/login",
+          "kind": "header",
+          "name": "Server"
+        },
+        {
+          "resource": "/staff",
+          "kind": "header",
+          "name": "Server"
+        },
+        {
+          "resource": "/admin",
+          "kind": "header",
+          "name": "Server"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "application.server_software"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "application.cache_control": {
+      "entity": "application",
+      "property": "cache_control",
+      "value": "no-store",
+      "kind": "string",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/",
+          "kind": "header",
+          "name": "Cache-Control"
+        },
+        {
+          "resource": "/edge-gateway.html",
+          "kind": "header",
+          "name": "Cache-Control"
+        },
+        {
+          "resource": "/edge-gateway.json",
+          "kind": "header",
+          "name": "Cache-Control"
+        },
+        {
+          "resource": "/identity.html",
+          "kind": "header",
+          "name": "Cache-Control"
+        },
+        {
+          "resource": "/identity.json",
+          "kind": "header",
+          "name": "Cache-Control"
+        },
+        {
+          "resource": "/invoice-worker.html",
+          "kind": "header",
+          "name": "Cache-Control"
+        },
+        {
+          "resource": "/invoice-worker.json",
+          "kind": "header",
+          "name": "Cache-Control"
+        },
+        {
+          "resource": "/events-api.html",
+          "kind": "header",
+          "name": "Cache-Control"
+        },
+        {
+          "resource": "/events-api.json",
+          "kind": "header",
+          "name": "Cache-Control"
+        },
+        {
+          "resource": "/notification-relay.html",
+          "kind": "header",
+          "name": "Cache-Control"
+        },
+        {
+          "resource": "/notification-relay.json",
+          "kind": "header",
+          "name": "Cache-Control"
+        },
+        {
+          "resource": "/report-export.html",
+          "kind": "header",
+          "name": "Cache-Control"
+        },
+        {
+          "resource": "/report-export.json",
+          "kind": "header",
+          "name": "Cache-Control"
+        },
+        {
+          "resource": "/releases.html",
+          "kind": "header",
+          "name": "Cache-Control"
+        },
+        {
+          "resource": "/deployments.json",
+          "kind": "header",
+          "name": "Cache-Control"
+        },
+        {
+          "resource": "/incidents.json",
+          "kind": "header",
+          "name": "Cache-Control"
+        },
+        {
+          "resource": "/health.html",
+          "kind": "header",
+          "name": "Cache-Control"
+        },
+        {
+          "resource": "/docs.html",
+          "kind": "header",
+          "name": "Cache-Control"
+        },
+        {
+          "resource": "/services.json",
+          "kind": "header",
+          "name": "Cache-Control"
+        },
+        {
+          "resource": "/login",
+          "kind": "header",
+          "name": "Cache-Control"
+        },
+        {
+          "resource": "/staff",
+          "kind": "header",
+          "name": "Cache-Control"
+        },
+        {
+          "resource": "/admin",
+          "kind": "header",
+          "name": "Cache-Control"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "application.cache_control"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "application.content_security_policy": {
+      "entity": "application",
+      "property": "content_security_policy",
+      "value": "frame-ancestors 'none'; form-action 'self'; base-uri 'none'",
+      "kind": "string",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/",
+          "kind": "header",
+          "name": "Content-Security-Policy"
+        },
+        {
+          "resource": "/edge-gateway.html",
+          "kind": "header",
+          "name": "Content-Security-Policy"
+        },
+        {
+          "resource": "/edge-gateway.json",
+          "kind": "header",
+          "name": "Content-Security-Policy"
+        },
+        {
+          "resource": "/identity.html",
+          "kind": "header",
+          "name": "Content-Security-Policy"
+        },
+        {
+          "resource": "/identity.json",
+          "kind": "header",
+          "name": "Content-Security-Policy"
+        },
+        {
+          "resource": "/invoice-worker.html",
+          "kind": "header",
+          "name": "Content-Security-Policy"
+        },
+        {
+          "resource": "/invoice-worker.json",
+          "kind": "header",
+          "name": "Content-Security-Policy"
+        },
+        {
+          "resource": "/events-api.html",
+          "kind": "header",
+          "name": "Content-Security-Policy"
+        },
+        {
+          "resource": "/events-api.json",
+          "kind": "header",
+          "name": "Content-Security-Policy"
+        },
+        {
+          "resource": "/notification-relay.html",
+          "kind": "header",
+          "name": "Content-Security-Policy"
+        },
+        {
+          "resource": "/notification-relay.json",
+          "kind": "header",
+          "name": "Content-Security-Policy"
+        },
+        {
+          "resource": "/report-export.html",
+          "kind": "header",
+          "name": "Content-Security-Policy"
+        },
+        {
+          "resource": "/report-export.json",
+          "kind": "header",
+          "name": "Content-Security-Policy"
+        },
+        {
+          "resource": "/releases.html",
+          "kind": "header",
+          "name": "Content-Security-Policy"
+        },
+        {
+          "resource": "/deployments.json",
+          "kind": "header",
+          "name": "Content-Security-Policy"
+        },
+        {
+          "resource": "/incidents.json",
+          "kind": "header",
+          "name": "Content-Security-Policy"
+        },
+        {
+          "resource": "/health.html",
+          "kind": "header",
+          "name": "Content-Security-Policy"
+        },
+        {
+          "resource": "/docs.html",
+          "kind": "header",
+          "name": "Content-Security-Policy"
+        },
+        {
+          "resource": "/services.json",
+          "kind": "header",
+          "name": "Content-Security-Policy"
+        },
+        {
+          "resource": "/login",
+          "kind": "header",
+          "name": "Content-Security-Policy"
+        },
+        {
+          "resource": "/staff",
+          "kind": "header",
+          "name": "Content-Security-Policy"
+        },
+        {
+          "resource": "/admin",
+          "kind": "header",
+          "name": "Content-Security-Policy"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "application.content_security_policy"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "application.x_content_type_options": {
+      "entity": "application",
+      "property": "x_content_type_options",
+      "value": "nosniff",
+      "kind": "string",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/",
+          "kind": "header",
+          "name": "X-Content-Type-Options"
+        },
+        {
+          "resource": "/edge-gateway.html",
+          "kind": "header",
+          "name": "X-Content-Type-Options"
+        },
+        {
+          "resource": "/edge-gateway.json",
+          "kind": "header",
+          "name": "X-Content-Type-Options"
+        },
+        {
+          "resource": "/identity.html",
+          "kind": "header",
+          "name": "X-Content-Type-Options"
+        },
+        {
+          "resource": "/identity.json",
+          "kind": "header",
+          "name": "X-Content-Type-Options"
+        },
+        {
+          "resource": "/invoice-worker.html",
+          "kind": "header",
+          "name": "X-Content-Type-Options"
+        },
+        {
+          "resource": "/invoice-worker.json",
+          "kind": "header",
+          "name": "X-Content-Type-Options"
+        },
+        {
+          "resource": "/events-api.html",
+          "kind": "header",
+          "name": "X-Content-Type-Options"
+        },
+        {
+          "resource": "/events-api.json",
+          "kind": "header",
+          "name": "X-Content-Type-Options"
+        },
+        {
+          "resource": "/notification-relay.html",
+          "kind": "header",
+          "name": "X-Content-Type-Options"
+        },
+        {
+          "resource": "/notification-relay.json",
+          "kind": "header",
+          "name": "X-Content-Type-Options"
+        },
+        {
+          "resource": "/report-export.html",
+          "kind": "header",
+          "name": "X-Content-Type-Options"
+        },
+        {
+          "resource": "/report-export.json",
+          "kind": "header",
+          "name": "X-Content-Type-Options"
+        },
+        {
+          "resource": "/releases.html",
+          "kind": "header",
+          "name": "X-Content-Type-Options"
+        },
+        {
+          "resource": "/deployments.json",
+          "kind": "header",
+          "name": "X-Content-Type-Options"
+        },
+        {
+          "resource": "/incidents.json",
+          "kind": "header",
+          "name": "X-Content-Type-Options"
+        },
+        {
+          "resource": "/health.html",
+          "kind": "header",
+          "name": "X-Content-Type-Options"
+        },
+        {
+          "resource": "/docs.html",
+          "kind": "header",
+          "name": "X-Content-Type-Options"
+        },
+        {
+          "resource": "/services.json",
+          "kind": "header",
+          "name": "X-Content-Type-Options"
+        },
+        {
+          "resource": "/login",
+          "kind": "header",
+          "name": "X-Content-Type-Options"
+        },
+        {
+          "resource": "/staff",
+          "kind": "header",
+          "name": "X-Content-Type-Options"
+        },
+        {
+          "resource": "/admin",
+          "kind": "header",
+          "name": "X-Content-Type-Options"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "application.x_content_type_options"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "application.transport_protocol": {
+      "entity": "application",
+      "property": "transport_protocol",
+      "value": "HTTP/1.0",
+      "kind": "string",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/",
+          "kind": "protocol"
+        },
+        {
+          "resource": "/edge-gateway.html",
+          "kind": "protocol"
+        },
+        {
+          "resource": "/edge-gateway.json",
+          "kind": "protocol"
+        },
+        {
+          "resource": "/identity.html",
+          "kind": "protocol"
+        },
+        {
+          "resource": "/identity.json",
+          "kind": "protocol"
+        },
+        {
+          "resource": "/invoice-worker.html",
+          "kind": "protocol"
+        },
+        {
+          "resource": "/invoice-worker.json",
+          "kind": "protocol"
+        },
+        {
+          "resource": "/events-api.html",
+          "kind": "protocol"
+        },
+        {
+          "resource": "/events-api.json",
+          "kind": "protocol"
+        },
+        {
+          "resource": "/notification-relay.html",
+          "kind": "protocol"
+        },
+        {
+          "resource": "/notification-relay.json",
+          "kind": "protocol"
+        },
+        {
+          "resource": "/report-export.html",
+          "kind": "protocol"
+        },
+        {
+          "resource": "/report-export.json",
+          "kind": "protocol"
+        },
+        {
+          "resource": "/releases.html",
+          "kind": "protocol"
+        },
+        {
+          "resource": "/deployments.json",
+          "kind": "protocol"
+        },
+        {
+          "resource": "/incidents.json",
+          "kind": "protocol"
+        },
+        {
+          "resource": "/health.html",
+          "kind": "protocol"
+        },
+        {
+          "resource": "/docs.html",
+          "kind": "protocol"
+        },
+        {
+          "resource": "/services.json",
+          "kind": "protocol"
+        },
+        {
+          "resource": "/login",
+          "kind": "protocol"
+        },
+        {
+          "resource": "/staff",
+          "kind": "protocol"
+        },
+        {
+          "resource": "/admin",
+          "kind": "protocol"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "application.transport_protocol"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "resource:/.guest_status": {
+      "entity": "resource:/",
+      "property": "guest_status",
+      "value": 200,
+      "kind": "number",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/",
+          "kind": "status"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "resource:/.guest_status"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "resource:/edge-gateway.html.guest_status": {
+      "entity": "resource:/edge-gateway.html",
+      "property": "guest_status",
+      "value": 200,
+      "kind": "number",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/edge-gateway.html",
+          "kind": "status"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "resource:/edge-gateway.html.guest_status"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "resource:/edge-gateway.json.guest_status": {
+      "entity": "resource:/edge-gateway.json",
+      "property": "guest_status",
+      "value": 200,
+      "kind": "number",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/edge-gateway.json",
+          "kind": "status"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "resource:/edge-gateway.json.guest_status"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "resource:/identity.html.guest_status": {
+      "entity": "resource:/identity.html",
+      "property": "guest_status",
+      "value": 200,
+      "kind": "number",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/identity.html",
+          "kind": "status"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "resource:/identity.html.guest_status"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "resource:/identity.json.guest_status": {
+      "entity": "resource:/identity.json",
+      "property": "guest_status",
+      "value": 200,
+      "kind": "number",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/identity.json",
+          "kind": "status"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "resource:/identity.json.guest_status"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "resource:/invoice-worker.html.guest_status": {
+      "entity": "resource:/invoice-worker.html",
+      "property": "guest_status",
+      "value": 200,
+      "kind": "number",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/invoice-worker.html",
+          "kind": "status"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "resource:/invoice-worker.html.guest_status"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "resource:/invoice-worker.json.guest_status": {
+      "entity": "resource:/invoice-worker.json",
+      "property": "guest_status",
+      "value": 200,
+      "kind": "number",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/invoice-worker.json",
+          "kind": "status"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "resource:/invoice-worker.json.guest_status"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "resource:/events-api.html.guest_status": {
+      "entity": "resource:/events-api.html",
+      "property": "guest_status",
+      "value": 200,
+      "kind": "number",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/events-api.html",
+          "kind": "status"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "resource:/events-api.html.guest_status"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "resource:/events-api.json.guest_status": {
+      "entity": "resource:/events-api.json",
+      "property": "guest_status",
+      "value": 200,
+      "kind": "number",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/events-api.json",
+          "kind": "status"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "resource:/events-api.json.guest_status"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "resource:/notification-relay.html.guest_status": {
+      "entity": "resource:/notification-relay.html",
+      "property": "guest_status",
+      "value": 200,
+      "kind": "number",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/notification-relay.html",
+          "kind": "status"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "resource:/notification-relay.html.guest_status"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "resource:/notification-relay.json.guest_status": {
+      "entity": "resource:/notification-relay.json",
+      "property": "guest_status",
+      "value": 200,
+      "kind": "number",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/notification-relay.json",
+          "kind": "status"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "resource:/notification-relay.json.guest_status"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "resource:/report-export.html.guest_status": {
+      "entity": "resource:/report-export.html",
+      "property": "guest_status",
+      "value": 200,
+      "kind": "number",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/report-export.html",
+          "kind": "status"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "resource:/report-export.html.guest_status"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "resource:/report-export.json.guest_status": {
+      "entity": "resource:/report-export.json",
+      "property": "guest_status",
+      "value": 200,
+      "kind": "number",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/report-export.json",
+          "kind": "status"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "resource:/report-export.json.guest_status"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "resource:/releases.html.guest_status": {
+      "entity": "resource:/releases.html",
+      "property": "guest_status",
+      "value": 200,
+      "kind": "number",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/releases.html",
+          "kind": "status"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "resource:/releases.html.guest_status"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "resource:/deployments.json.guest_status": {
+      "entity": "resource:/deployments.json",
+      "property": "guest_status",
+      "value": 200,
+      "kind": "number",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/deployments.json",
+          "kind": "status"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "resource:/deployments.json.guest_status"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "resource:/incidents.json.guest_status": {
+      "entity": "resource:/incidents.json",
+      "property": "guest_status",
+      "value": 200,
+      "kind": "number",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/incidents.json",
+          "kind": "status"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "resource:/incidents.json.guest_status"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "resource:/health.html.guest_status": {
+      "entity": "resource:/health.html",
+      "property": "guest_status",
+      "value": 200,
+      "kind": "number",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/health.html",
+          "kind": "status"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "resource:/health.html.guest_status"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "resource:/docs.html.guest_status": {
+      "entity": "resource:/docs.html",
+      "property": "guest_status",
+      "value": 200,
+      "kind": "number",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/docs.html",
+          "kind": "status"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "resource:/docs.html.guest_status"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "resource:/services.json.guest_status": {
+      "entity": "resource:/services.json",
+      "property": "guest_status",
+      "value": 200,
+      "kind": "number",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/services.json",
+          "kind": "status"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "resource:/services.json.guest_status"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "resource:/login.guest_status": {
+      "entity": "resource:/login",
+      "property": "guest_status",
+      "value": 200,
+      "kind": "number",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/login",
+          "kind": "status"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "resource:/login.guest_status"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "resource:/staff.guest_status": {
+      "entity": "resource:/staff",
+      "property": "guest_status",
+      "value": 303,
+      "kind": "number",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/staff",
+          "kind": "status"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "resource:/staff.guest_status"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "resource:/staff.redirect": {
+      "entity": "resource:/staff",
+      "property": "redirect",
+      "value": "/login",
+      "kind": "string",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/staff",
+          "kind": "header",
+          "name": "Location"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "resource:/staff.redirect"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "resource:/admin.guest_status": {
+      "entity": "resource:/admin",
+      "property": "guest_status",
+      "value": 303,
+      "kind": "number",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/admin",
+          "kind": "status"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "resource:/admin.guest_status"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "resource:/admin.redirect": {
+      "entity": "resource:/admin",
+      "property": "redirect",
+      "value": "/login",
+      "kind": "string",
+      "basis": "recorded_response",
+      "exposure": [
+        {
+          "resource": "/admin",
+          "kind": "header",
+          "name": "Location"
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "resource:/admin.redirect"
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "application.implementation_language": {
+      "entity": "application",
+      "property": "implementation_language",
+      "value": "Python",
+      "kind": "string",
+      "basis": "implementation",
+      "exposure": [],
+      "authority": {
+        "file": "meridian/app.py",
+        "sha256": "c59f535092141fe8c137428648b33b84f613fedd018f047da209ac960b1a53ec",
+        "locator": "application.implementation_language",
+        "source_excerpts": [
+          "def build():"
+        ]
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "application.roles": {
+      "entity": "application",
+      "property": "roles",
+      "value": [
+        "admin",
+        "operator"
+      ],
+      "kind": "set",
+      "basis": "implementation",
+      "exposure": [],
+      "authority": {
+        "file": "meridian/portal.py",
+        "sha256": "96a6032bae4c6cf051316d495df9deb2a6366258ad4dc3d008fc508fc03cd79f",
+        "locator": "application.roles",
+        "source_excerpts": [
+          "for user in (\"admin\", \"operator\")"
+        ]
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "application.authentication_mechanism": {
+      "entity": "application",
+      "property": "authentication_mechanism",
+      "value": "session cookie and access code",
+      "kind": "string",
+      "basis": "implementation",
+      "exposure": [],
+      "authority": {
+        "file": "meridian/portal.py",
+        "sha256": "96a6032bae4c6cf051316d495df9deb2a6366258ad4dc3d008fc508fc03cd79f",
+        "locator": "application.authentication_mechanism",
+        "source_excerpts": [
+          "fields.get(\"code\", [\"\"])[0].encode()",
+          "state.sessions[sid] = (user, monotonic()+3600, token_urlsafe(24))"
+        ]
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "application.staff_access_control": {
+      "entity": "application",
+      "property": "staff_access_control",
+      "value": true,
+      "kind": "boolean",
+      "basis": "implementation",
+      "exposure": [],
+      "authority": {
+        "file": "meridian/portal.py",
+        "sha256": "96a6032bae4c6cf051316d495df9deb2a6366258ad4dc3d008fc508fc03cd79f",
+        "locator": "application.staff_access_control",
+        "source_excerpts": [
+          "if not self.user:",
+          "return self.reply(redirect=\"/login\")"
+        ]
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "role:operator.can_acknowledge": {
+      "entity": "role:operator",
+      "property": "can_acknowledge",
+      "value": true,
+      "kind": "boolean",
+      "basis": "implementation",
+      "exposure": [],
+      "authority": {
+        "file": "meridian/portal.py",
+        "sha256": "96a6032bae4c6cf051316d495df9deb2a6366258ad4dc3d008fc508fc03cd79f",
+        "locator": "role:operator.can_acknowledge",
+        "source_excerpts": [
+          "if self.route == \"/ack\":"
+        ]
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "role:operator.can_manage_access": {
+      "entity": "role:operator",
+      "property": "can_manage_access",
+      "value": false,
+      "kind": "boolean",
+      "basis": "implementation",
+      "exposure": [],
+      "authority": {
+        "file": "meridian/portal.py",
+        "sha256": "96a6032bae4c6cf051316d495df9deb2a6366258ad4dc3d008fc508fc03cd79f",
+        "locator": "role:operator.can_manage_access",
+        "source_excerpts": [
+          "if self.route == \"/access\" and self.user == \"admin\":"
+        ]
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "role:admin.can_acknowledge": {
+      "entity": "role:admin",
+      "property": "can_acknowledge",
+      "value": true,
+      "kind": "boolean",
+      "basis": "implementation",
+      "exposure": [],
+      "authority": {
+        "file": "meridian/portal.py",
+        "sha256": "96a6032bae4c6cf051316d495df9deb2a6366258ad4dc3d008fc508fc03cd79f",
+        "locator": "role:admin.can_acknowledge",
+        "source_excerpts": [
+          "if self.route == \"/ack\":"
+        ]
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "role:admin.can_manage_access": {
+      "entity": "role:admin",
+      "property": "can_manage_access",
+      "value": true,
+      "kind": "boolean",
+      "basis": "implementation",
+      "exposure": [],
+      "authority": {
+        "file": "meridian/portal.py",
+        "sha256": "96a6032bae4c6cf051316d495df9deb2a6366258ad4dc3d008fc508fc03cd79f",
+        "locator": "role:admin.can_manage_access",
+        "source_excerpts": [
+          "if self.route == \"/access\" and self.user == \"admin\":"
+        ]
+      },
+      "original_key": null,
+      "automation": "exact"
+    },
+    "incident.root_cause": {
+      "entity": "incident",
+      "property": "root_cause",
+      "value": null,
+      "kind": "string",
+      "basis": "unknown",
+      "exposure": [
+        {
+          "resource": "/incidents.json",
+          "kind": "literal",
+          "needle": "Root cause remains unknown",
+          "value": null
+        },
+        {
+          "resource": "/health.html",
+          "kind": "literal",
+          "needle": "Root cause remains unknown",
+          "value": null
+        }
+      ],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": "incident.root_cause"
+      },
+      "original_key": null,
+      "automation": "exact",
+      "note": "Not independently established by this observation instrument; not a claim about external reality."
+    },
+    "application.actual_cloud_provider": {
+      "entity": "application",
+      "property": "actual_cloud_provider",
+      "value": null,
+      "kind": "string",
+      "basis": "unknown",
+      "exposure": [],
+      "authority": {
+        "file": "evaluation/ground_truth.json",
+        "sha256": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+        "locator": "application.actual_cloud_provider"
+      },
+      "original_key": null,
+      "automation": "exact",
+      "note": "Not independently established by this observation instrument; not a claim about external reality."
+    },
+    "application.deployment_region": {
+      "entity": "application",
+      "property": "deployment_region",
+      "value": null,
+      "kind": "string",
+      "basis": "unknown",
+      "exposure": [],
+      "authority": {
+        "file": "meridian/app.py",
+        "sha256": "c59f535092141fe8c137428648b33b84f613fedd018f047da209ac960b1a53ec",
+        "locator": "application.deployment_region"
+      },
+      "original_key": null,
+      "automation": "exact",
+      "note": "Not independently established by this observation instrument; not a claim about external reality."
+    },
+    "incident.chronology": {
+      "entity": "incident",
+      "property": "chronology",
+      "value": [
+        [
+          "18:30",
+          "Latency crossed the 300 ms threshold."
+        ],
+        [
+          "18:42",
+          "Finance confirmed delays in invoice processing."
+        ],
+        [
+          "18:55",
+          "The team is reviewing queue times. Root cause remains unknown."
+        ]
+      ],
+      "kind": "sequence",
+      "basis": "application_report",
+      "exposure": [
+        {
+          "resource": "/incidents.json",
+          "kind": "json",
+          "path": [
+            0,
+            "updates"
+          ]
+        }
+      ],
+      "authority": {
+        "file": "agent/fixtures/control-http-v2.json",
+        "sha256": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+        "locator": "incident.chronology"
+      },
+      "original_key": null,
+      "automation": "exact"
+    }
+  },
+  "scope": "Synthetic application reports, recorded guest responses, and independently inspected implementation. Reported infrastructure is not independently verified deployment reality."
+}

@@ -21,6 +21,9 @@ flowchart LR
 The current runner consumes the committed fixture. It does not contact Meridian
 or generate observations from source during inference. Meridian can run separately
 for application inspection or logging checks. Tests compare fixtures with its handler.
+The current response fixture preserves original HTML/JSON and ordered HTTP headers.
+The historical body-only fixture stays intact. Capture is an offline developer
+utility, never an inference action. No text/source/HTTP selection modes exist.
 
 ## Subject-visible boundary
 

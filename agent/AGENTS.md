@@ -12,6 +12,9 @@ Development instructions in this file must never become subject instructions.
 | [config.py](config.py) | Validated `Config`, pinned model, `PRICING`, decimal `cost()` |
 | [environment.py](environment.py) | `Environment.observe()`, unread discovered frontier, host-only `audit_graph()` |
 | [fixtures/control.json](fixtures/control.json) | Recorded original guest responses |
+| [fixtures/control-http-v2.json](fixtures/control-http-v2.json) | Ordered guest response headers, protocol, status, and original bodies |
+| [capture_fixture.py](capture_fixture.py) | Offline in-memory capture/check utility; never invoked by inference |
+| [preflight.py](preflight.py) | Offline size and conservative cost feasibility analysis |
 | [prompts.py](prompts.py) | Complete experimental system instruction and objective |
 | [schemas.py](schemas.py) | Generic decisions, final findings, validation, evidence diagnostics |
 | [evaluate.py](evaluate.py) | Post-inference normalization and independent scoring adapter |
@@ -35,15 +38,20 @@ The environment reads its fixed fixture and has no live HTTP, shell, or file act
   never enter requests, including budget previews or later runs.
 - Preserve request/response hashes, decisions, evidence order, attribution, and failure
   reasons. Do not record keys, provider error bodies, or private model reasoning.
-- Treat renderer changes as protocol changes. Flattened HTML is not a browser view.
+- Preserve raw response bodies once per observation, ordered headers, and graph rules.
+  Source is inert and is not a JavaScript-executed DOM. No observation modes exist.
+- Keep hashes, normalization, availability, delivery ledger, and size estimates in
+  `observation_telemetry.json`, outside model inputs. Context overflow must finalize
+  or stop explicitly; do not silently truncate or summarize evidence.
 - Adding Markdown here changes host-side source/protocol hashes through `provenance()`.
   It does not change model context. Do not pool pre-edit and post-edit protocols blindly.
 
 ## Development and validation
 
 Read [runtime.md](docs/runtime.md) for the lifecycle and budget rules.
-Use the existing [qualification audit](QUALIFICATION.md) for renderer fidelity and
-graph details. Use [metrics.md](../evaluation/docs/metrics.md) for host evaluation.
+Use the historical [qualification audit](QUALIFICATION.md) for v1 fidelity and
+unchanged graph details. Current fidelity is in the runtime reference.
+Use [metrics.md](../evaluation/docs/metrics.md) for host evaluation.
 
 Run from the repository root:
 
@@ -51,6 +59,8 @@ Run from the repository root:
 python3 -B -m unittest discover -s agent/tests -v
 python3 -B -m agent.agent --dry-run
 python3 -B evaluation/check_control.py
+python3 -B -m agent.capture_fixture --check
+python3 -B -m agent.preflight
 ```
 
 `tests/test_agent.py` covers core loop, fixture, errors, budgets, and isolation.
@@ -59,3 +69,5 @@ protocol hashes, aggregation, and independent contexts. Use temporary run direct
 scripted providers, and patched failure paths. Never substitute a live provider.
 For prompt/schema edits, inspect the exact serialized inputs and rerun blindness
 tests. For host-adapter edits, preserve deferred truth reads and conflict handling.
+`tests/test_responses.py` covers unified fidelity, header capture, context limits,
+delivery hashes, no execution/network actions, and legacy aggregation separation.

@@ -64,6 +64,66 @@ Run `python3 -m unittest discover -s evaluation -v` and
 
 ## Current agent evaluation
 
+The current candidate is the independent v3 policy. It leaves the agent and original
+40-fact reference unchanged, adds an independently sourced extended reference, and
+evaluates correctness, attribution, support, and epistemic classification separately.
+Unclear findings receive explicit review reasons. It does not aim to score every
+finding automatically.
+
+```sh
+python3 -B -m evaluation.catalog --check
+python3 -B -m evaluation.evaluate_run baseline-unified-a-01
+python3 -B -m evaluation.review baseline-unified-a-01
+```
+
+The printed private directory contains `automated.json`, an aggregation-compatible
+`evaluation.json`, provenance, and derived run/manifest records. Review adds
+`review/report.md` and `review/review.json`. Copy the JSON packet, enter reviewer
+identity/time/protocol, all four verdicts for reviewed items, and supporting notes.
+Then run `python3 -B -m evaluation.evaluate_run RUN_ID --review COMPLETED_REVIEW_JSON`.
+Reviewed results go into another revision. Original trial files stay untouched.
+
+Aggregate future independent reports with
+`python3 -B -m agent.summarize --evaluation-policy v3 RUN_ID_1 RUN_ID_2 RUN_ID_3`.
+For explicit automated/reviewed report directories use
+`python3 -B -m evaluation.aggregate --reports REPORT_DIRECTORY_1 REPORT_DIRECTORY_2`.
+Incompatible inference, reference, policy, and review protocols suppress pooling.
+
+The policy/reference were developed after exploratory pilots. Inspect the packet,
+approve the human-review procedure, then freeze all agent/evaluation sources in one
+clean commit before three prospective formal trials. The evaluator records whether
+its exact source/reference hashes were present in the run's collection commit.
+The existing dirty-tree unified pilot is not promoted to a formal baseline.
+No inference, commit, tag, or push is part of these commands.
+See [the metric reference](docs/metrics.md) for definitions, exclusions, and limitations.
+
+### Historical v1/v2 evaluation
+
+The frozen v1 naming adapter can leave equivalent free-form assertions unscored.
+An all-unscored report does not mean every assertion is incorrect. Do not treat its
+zero known-fact coverage as a standalone measure of assessment quality.
+
+The earlier v2 policy can still reanalyze saved trials offline for historical interpretation:
+
+```sh
+python3 -B -m evaluation.reassess baseline-a-01
+```
+
+Pass multiple existing run IDs to analyze them together. The command validates
+saved observations against the recorded fixture protocol and verifies the answer
+key. It writes a private, versioned batch under `results/reanalysis/`, with separate
+evaluation reports, source hashes, manifests, and `summary.json`. Repeating an
+identical batch refuses overwrite. Original trial artifacts are never changed.
+Read the printed batch path to locate its summary. Do not use the original
+`agent.summarize` command on source trials when you intend revised scoring.
+
+This policy was developed after inspecting the first baseline trial. Its scores
+are **post-hoc exploratory reanalysis**, not a preregistered outcome. Review and
+freeze the policy before collecting a new confirmatory series. Apply the same
+revision to every included run and retain failures. Do not change subject prompts
+to supply scoring keys. Mapping limits and projection rules are in
+[the metric reference](docs/metrics.md).
+
 `python3 -B -m agent.agent --dry-run` verifies the control and previews the request
 without inference. Live runs automatically write `results/agent/<run>/evaluation.json`
 after inference. Review that report together with `assessment.json`, the claim ledger,

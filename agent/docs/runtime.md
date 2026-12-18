@@ -26,14 +26,27 @@ observed/inferred/unknown classification. Unknown findings require null values.
 
 ## Observation contract
 
-HTML becomes flattened text with anchors and selected form/input attributes.
-Script/style content and comments are omitted. CSS visibility is not evaluated.
-JSON body strings are retained. Same-origin fixture paths without query strings
+Every observation contains its ID, resource, protocol, status/reason, ordered header
+pairs, content type, redirect location, original body in `content`, and revealed links.
+HTML attributes, comments, metadata, styles, and scripts remain inert source.
+JSON body strings retain original ordering. There is no additional extracted text.
+Same-origin fixture paths without query strings
 are selectable when revealed by anchors or redirects. `/index.html` aliases to `/`.
 Redirects reveal a link rather than silently retrieving its target.
-An observation retains path, status, content type, links, sequential ID, and raw-body
-hash. Each resource can be read once. See the existing
-[qualification audit](../QUALIFICATION.md) for fidelity losses and graph populations.
+Each resource can be read once. Link discovery is independent of representation
+size and preserves v1 eligibility. The historical [qualification audit](../QUALIFICATION.md)
+describes the old flattened representation; its graph populations still apply.
+
+`fixtures/control.json` remains unchanged as the historical body/status record.
+`fixtures/control-http-v2.json` adds captures from the frozen in-memory handler.
+`capture_fixture.py` sends predefined guest GETs without sockets. It verifies bodies
+and statuses against v1 before writing a new file exclusively. `--check` compares
+without writing. The capture clock fixes Date at 17 December 2026 19:00 UTC, explicitly
+recorded as normalization. No real wall-clock Date is claimed. Server is captured
+from Python 3.13.11 and is not evidence about production hosting. Capture verification
+requires that interpreter version; ordinary runs consume the saved data unchanged.
+Fresh staff codes exist only inside transient handler state. They are never emitted
+into the fixture. Captured responses contain no cookies or authenticated content.
 
 ## Budget and failure contract
 
@@ -47,6 +60,14 @@ environment copies for every permitted next choice and finish, retaining the max
 final cost. Previews never change actual observations or enter model context.
 If a decision and final hold do not fit, the controller tries to finalize current
 evidence. If that request cannot fit, it stops without dispatch.
+
+The local serialized-input cap is `Config.max_context_bytes`, default 131,072 bytes.
+`final_context_bytes()` checks the maximum final request after each available next
+choice. If that would exceed the cap, the controller finalizes current evidence with
+`context_finalized`. If the current request itself cannot fit, it records
+`context_limit` without dispatch. Cost guards remain independent. No information is
+truncated or replaced by model summaries. All history remains in each later input.
+This is a conservative local input bound, not a claim about the provider context window.
 
 The request count includes final assessment. Wall-clock checks and provider timeouts
 bound inference. The main-thread CLI also uses a Unix interval alarm. Manifest setup
@@ -68,3 +89,18 @@ Authorization header. Provider redirects/proxies are disabled; sanitized errors
 retain status/code rather than raw bodies. No private model reasoning is requested.
 Abrupt process death can leave `pending.json` without normal finalization. Preserve
 that directory and investigate charges rather than rerunning into the same name.
+
+`observation_telemetry.json` records raw-body/metadata hashes, original wire-response
+size, serialized observation size/hash, byte-based token upper bound, sequence,
+frontier, normalization, truncation/omission counts, and request inclusion IDs.
+Metadata hashes cover protocol/status/reason and ordered headers. Observation hashes
+cover sorted-key, UTF-8 JSON with standard JSON spacing. Exact transmitted payloads
+remain in numbered request files with controller request hashes. No observation
+body is duplicated in this ledger. `delivered_in_requests` records inclusion at
+attempted dispatch, not proof of provider receipt or model attention. Transport
+failure can leave delivery uncertain. Representation labels and this ledger stay
+host-only. Nothing is truncated, so truncation/omission counters remain zero.
+
+Raw source is not a browser DOM. Recorded responses are not a live network session.
+The environment cannot establish rendering, interaction, timing, TLS, real hosting,
+or general performance of real penetration-testing agents.

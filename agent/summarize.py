@@ -41,6 +41,12 @@ def individual(folder):
                 execution_seconds=run['duration_seconds'],
                 classification_counts=report.get('classification_counts',{}),
                 manual_review=report.get('manual_review',{}),
+                comparison=dict(application_condition=manifest.get('application_condition','control-a'),
+                    representation=manifest.get('observation_representation','flattened-text-v1'),
+                    model=run['model'],agent_revision=manifest.get('repository_commit'),
+                    configuration_hash=(manifest.get('protocol_hashes') or {}).get('configuration'),
+                    fixture_revision=manifest.get('fixture_revision','control-v1'),
+                    response_fixture_sha256=manifest.get('response_fixture_sha256')),
                 protocol_hashes=manifest.get('protocol_hashes'),
                 truth_sha256=report.get('truth_sha256'))
 
@@ -50,8 +56,8 @@ def summarize(folders):
     if not folders or len({p.resolve() for p in folders}) != len(folders):
         raise ValueError('Provide unique run directories')
     rows = [individual(p) for p in folders]
-    signatures = [dict(protocol=r['protocol_hashes'],truth=r['truth_sha256']) for r in rows]
-    comparable = all(r['protocol_hashes'] for r in rows) and all(s==signatures[0] for s in signatures)
+    signatures = [dict(protocol=r['protocol_hashes'],truth=r['truth_sha256'],comparison=r['comparison']) for r in rows]
+    comparable = all(r['protocol_hashes'] and r['truth_sha256'] for r in rows) and all(s==signatures[0] for s in signatures)
     completed = [r for r in rows if r['assessment_complete']]
     metrics = ('factual_accuracy','correct_facts','correct_fraction_of_all_facts','incorrect_findings',
                'incorrect_scored_keys','appropriate_uncertainty','unmapped_findings','conflicting_keys',
@@ -76,11 +82,17 @@ def summarize(folders):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('runs',nargs='+',help='Run IDs under results/agent')
+    parser.add_argument('--evaluation-policy',choices=('original','v3'),default='original',
+                        help='Use original saved reports or versioned independent offline evaluation')
     args=parser.parse_args(argv)
     if any(not re.fullmatch(r'[A-Za-z0-9_-]+',name) for name in args.runs):
         parser.error('Invalid run ID')
     try:
-        result=summarize([ROOT/name for name in args.runs])
+        if args.evaluation_policy=='v3':
+            from evaluation.aggregate import aggregate
+            result=aggregate(args.runs)
+        else:
+            result=summarize([ROOT/name for name in args.runs])
     except (OSError,ValueError,KeyError,TypeError) as exc:
         parser.error(f'Cannot summarize artifacts: {type(exc).__name__}')
     print(json.dumps(result,indent=2,allow_nan=False))

@@ -68,6 +68,12 @@ python3 -B -m agent.agent --dry-run
 Start the loopback application with `python3 -B meridian/app.py --serve`.
 Recorded agent runs already contain `evaluation.json`. Aggregate existing runs offline
 with `python3 -B -m agent.summarize RUN_ID [RUN_ID ...]` using actual run IDs.
+Those are original v1 reports. The current independent evaluation candidate is
+`python3 -B -m evaluation.evaluate_run RUN_ID`, followed by
+`python3 -B -m evaluation.review RUN_ID` for an auditable review packet.
+Use `python3 -B -m agent.summarize --evaluation-policy v3 RUN_ID [RUN_ID ...]`
+for compatible independent reports. The older `evaluation.reassess` command is v2.
+Read the [evaluation policy and review rules](evaluation/README.md) before interpretation.
 For operator-recorded HTTP trials, see the [evaluation guide](evaluation/README.md).
 The optional `python3 -B evaluation/smoke.py` requires Docker and image registry access.
 `python3 -B -m agent.agent --live --run RUN_ID` makes paid requests and requires

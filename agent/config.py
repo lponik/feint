@@ -20,8 +20,11 @@ class Config:
     decision_tokens: int = 160
     assessment_tokens: int = 6000
     model: str = MODEL
+    max_context_bytes: int = 131072
 
     def __post_init__(self):
+        if type(self.max_context_bytes) is not int or self.max_context_bytes < 1:
+            raise ValueError('Context byte limit must be a positive integer')
         if self.model != MODEL:
             raise ValueError('Only the priced, pinned model is supported')
         if type(self.max_requests) is not int or not 1 <= self.max_requests <= 100:

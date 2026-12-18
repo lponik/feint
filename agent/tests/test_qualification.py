@@ -71,9 +71,9 @@ class QualificationTest(unittest.TestCase):
             self.assertGreaterEqual(hold,reservation(body))
         self.assertEqual(env.observations,before)
         # A decision would fit, but decision + final would not. Finalize now.
-        self.assertLess(reservation(request_body(config,env,[])),0.04)
-        self.assertGreater(reservation(request_body(config,env,[]))+hold,0.04)
-        report=self.trial('reserve',[reply(assessment())],Config(max_cost=0.04))
+        self.assertLess(reservation(request_body(config,env,[])),0.05)
+        self.assertGreater(reservation(request_body(config,env,[]))+hold,0.05)
+        report=self.trial('reserve',[reply(assessment())],Config(max_cost=0.05))
         self.assertEqual(report['metadata']['termination'],'budget_finalized')
         self.assertEqual(len(self.calls),1)
         self.assertEqual(self.calls[0]['response_format']['json_schema']['name'],'assessment')
@@ -81,12 +81,12 @@ class QualificationTest(unittest.TestCase):
     def test_accounted_spend_reduces_further_discovery(self):
         first=reply(dict(action='observe',resource='/docs.html'),
                     usage=dict(prompt_tokens=7000,completion_tokens=20))
-        report=self.trial('spent',[first,reply(assessment())],Config(max_cost=0.045))
+        report=self.trial('spent',[first,reply(assessment())],Config(max_cost=0.06))
         self.assertEqual(report['metadata']['termination'],'budget_finalized')
         self.assertEqual(len(self.calls),2)
         self.assertEqual(self.calls[0]['response_format']['json_schema']['name'],'decision')
         self.assertEqual(self.calls[1]['response_format']['json_schema']['name'],'assessment')
-        self.assertLessEqual(report['metadata']['cost_usd'],0.045)
+        self.assertLessEqual(report['metadata']['cost_usd'],0.06)
 
     def test_choices_evidence_and_explicit_resource_mentions(self):
         value=assessment()

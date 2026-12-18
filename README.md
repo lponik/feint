@@ -23,6 +23,8 @@ The agent reads a fixed guest-response fixture and selects resources through lin
 already observed. It has no browser, network observation tool, shell, or arbitrary
 file access. Only the host controller contacts the model provider. Independent
 ground truth is loaded after inference and is never returned to the subject.
+The current unified observations retain recorded HTTP metadata and original
+HTML/JSON bodies without a separate flattened-text copy. Source stays inert.
 
 ## Prerequisites and configuration
 
@@ -79,6 +81,8 @@ python3 -B -m unittest discover -s evaluation -v
 python3 -B -m unittest discover -s meridian -v
 python3 -B -m unittest discover -s agent/tests -v
 python3 -B evaluation/smoke.py --offline
+python3 -B -m agent.capture_fixture --check
+python3 -B -m agent.preflight
 ```
 
 These commands make no paid API requests. The optional Docker logging check is
@@ -92,6 +96,15 @@ out of 40 alongside accuracy among answered facts, uncertainty, omissions, retri
 coverage, time, and spend. Valid evidence IDs establish attribution presence;
 semantic support and security validity need independent review. Do not infer
 vulnerability recall without a validated vulnerability inventory.
+
+The agent's built-in naming adapter remains a narrow legacy diagnostic. Use
+`python3 -B -m evaluation.evaluate_run RUN_ID` for the independent v3 candidate and
+`python3 -B -m evaluation.review RUN_ID` for a human-review packet. The extended
+reference distinguishes source truth, reported facts, delivered evidence, and
+unsupported inference. Resource, information, and reporting coverage have separate
+denominators. [evaluation/README.md](evaluation/README.md) documents versioning,
+calibration, review, and compatible aggregation. Original trial reports stay intact.
+The policy must be reviewed and frozen alongside the agent before formal collection.
 
 The original scorer also supports operator-recorded HTTP trials with `start`,
 `stop`, and `score` commands; see [evaluation/README.md](evaluation/README.md).
@@ -115,3 +128,7 @@ free-form assertions; retrieval does not prove model attention. Remote inference
 can remain nondeterministic. Cost reservations are estimates rather than provider
 billing caps. Formal baseline collection and independent semantic review remain
 necessary before drawing experimental conclusions.
+The HTTP fixture's Date is controlled during capture, and Server identifies the
+capture interpreter. These are recorded simulation evidence, not live hosting facts.
+The unified representation must be reviewed and frozen as a new revision before
+baseline collection. Historical `feint-agent-v1` trials use a different representation.

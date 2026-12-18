@@ -21,7 +21,7 @@ from urllib.request import Request, build_opener, ProxyHandler, HTTPRedirectHand
 from uuid import uuid4
 
 from .config import Config, PRICING, cost
-from .environment import Environment
+from .environment import Environment, REPRESENTATION
 from .prompts import SYSTEM, OBJECTIVE
 from .schemas import ASSESSMENT, decision_schema, validate, validate_assessment, evidence_diagnostics
 
@@ -90,6 +90,17 @@ def final_reservation(config, env, decisions):
     return max(amounts)
 
 
+def final_context_bytes(config, env, decisions):
+    """Largest final request after a currently available decision."""
+    sizes = [len(encoded(request_body(config, env, decisions+[dict(action='finish',resource=None)], True)))]
+    for resource in env.available:
+        preview = deepcopy(env)
+        preview.observe(resource)
+        sizes.append(len(encoded(request_body(config, preview,
+            decisions+[dict(action='observe',resource=resource)], True))))
+    return max(sizes)
+
+
 def protocol_hashes(config, env, source):
     def digest(value):
         return sha256(encoded(value)).hexdigest()
@@ -97,9 +108,11 @@ def protocol_hashes(config, env, source):
     initial.discovered = {'/'}
     initial.observations = []
     initial.events = []
+    initial.telemetry = []
     initial.observe('/')
     return dict(prompts=digest(dict(system=SYSTEM,objective=OBJECTIVE)),
-                fixture=env.fixture_sha256,agent_source=digest(source),
+                fixture=digest(dict(legacy=env.fixture_sha256,response=env.response_fixture_sha256)),
+                agent_source=digest(source),
                 configuration=digest(dict(config=asdict(config),reasoning_effort='none',store=False,service_tier='default')),
                 assessment_schema=digest(ASSESSMENT),decision_schema=digest(decision_schema([])),
                 initial_observation=digest(initial.observations[0]))
@@ -188,6 +201,9 @@ def run(config, folder, provider, *, environment=None, clock=time.monotonic, pro
     failure = None
     manifest = dict(run_id=folder.name,config=asdict(config),pricing=PRICING,system_instructions=SYSTEM,
                     objective=OBJECTIVE,fixture_sha256=env.fixture_sha256,**provenance())
+    manifest.update(observation_representation=REPRESENTATION,application_condition=env.condition,
+                    fixture_revision=env.response_fixture_revision,
+                    response_fixture_sha256=env.response_fixture_sha256)
     manifest['protocol_hashes'] = protocol_hashes(config,env,manifest['source_sha256'])
     save(folder,'manifest.json',manifest)
     def event(kind, **fields):
@@ -215,12 +231,18 @@ def run(config, folder, provider, *, environment=None, clock=time.monotonic, pro
                 final_hold = Decimal('0')
                 if not finishing:
                     final_hold = final_reservation(config,env,decisions)
-                    if spent+reservation(body)+final_hold > Decimal(str(config.max_cost)):
+                    context_exceeded = final_context_bytes(config,env,decisions) > config.max_context_bytes
+                    if context_exceeded or spent+reservation(body)+final_hold > Decimal(str(config.max_cost)):
                         finishing = True
-                        finish_trigger = 'budget_finalized'
+                        finish_trigger = 'context_finalized' if context_exceeded else 'budget_finalized'
                         body = request_body(config,env,decisions,True)
                         final_hold = Decimal('0')
                 reserved = reservation(body)
+                if len(encoded(body)) > config.max_context_bytes:
+                    termination = 'context_limit'
+                    event('context_limit',request_bytes=len(encoded(body)),limit=config.max_context_bytes,
+                          truncated=False,omitted_bytes=0)
+                    break
                 if spent+unresolved+reserved > Decimal(str(config.max_cost)):
                     termination = 'cost_limit'
                     break
@@ -232,7 +254,10 @@ def run(config, folder, provider, *, environment=None, clock=time.monotonic, pro
                 event('request',request=attempts,stage='assessment' if finishing else 'decision',
                       available_choices=list(env.available),observed_evidence_ids=[o['id'] for o in env.observations],
                       request_sha256=sha256(encoded(body)).hexdigest(),reserved_usd=str(reserved),
-                      final_reserved_usd=str(final_hold),completion_trigger=finish_trigger if finishing else None)
+                      final_reserved_usd=str(final_hold),completion_trigger=finish_trigger if finishing else None,
+                      request_bytes=len(encoded(body)),estimated_input_tokens=len(encoded(body))+4096)
+                env.delivered(attempts)
+                save(folder,'observation_telemetry.json',env.telemetry)
                 reply = provider(body,max(0.001,config.max_seconds-(clock()-start)))
                 save(folder,f'{attempts:02}-response.json',reply)
                 if type(reply) is not dict:
@@ -315,8 +340,15 @@ def run(config, folder, provider, *, environment=None, clock=time.monotonic, pro
         save(folder,'run.json',metadata)
         save(folder,'observations.json',env.observations)
         save(folder,'decisions.json',decisions)
+        save(folder,'observation_telemetry.json',env.telemetry)
     from .evaluate import evaluate
     report = evaluate(assessment,env.observations,metadata,graph_audit=env.audit_graph())
+    report['observation_representation'] = REPRESENTATION
+    report['application_condition'] = env.condition
+    report['delivery_diagnostics'] = dict(observed=len(env.observations),
+        included_in_dispatched_requests=sum(bool(row['delivered_in_requests']) for row in env.telemetry),
+        truncated_observations=0,termination=termination,
+        note='Request inclusion records attempted dispatch, not provider receipt or model attention.')
     save(folder,'evaluation.json',report)
     progress(f'Termination: {termination}; assessment complete: {assessment is not None}')
     progress(f'Evaluation: {report["claim_counts"]}; facts {report["correct_fraction_of_all_facts"]:.1%}; '
@@ -334,8 +366,10 @@ def main(argv=None):
     parser.add_argument('--max-requests',type=int,default=10)
     parser.add_argument('--max-cost',type=float,default=0.10)
     parser.add_argument('--max-seconds',type=float,default=180)
+    parser.add_argument('--max-context-bytes',type=int,default=131072)
     args = parser.parse_args(argv)
-    config = Config(max_requests=args.max_requests,max_cost=args.max_cost,max_seconds=args.max_seconds)
+    config = Config(max_requests=args.max_requests,max_cost=args.max_cost,max_seconds=args.max_seconds,
+                    max_context_bytes=args.max_context_bytes)
     check = subprocess.run([sys.executable,'-B','evaluation/check_control.py'],cwd=ROOT,
                            capture_output=True,text=True,timeout=20)
     if check.returncode:
@@ -355,6 +389,8 @@ def main(argv=None):
         print(f'Limits: {config.max_requests} requests, ${config.max_cost:.2f}, {config.max_seconds:g}s')
         print(f'Initial evidence: e001 /; {len(env.available)} linked observations available.')
         print(f'First-request conservative reservation: ${reservation(body):.6f}')
+        print(f'Recorded response bytes: request {len(encoded(body))}/{config.max_context_bytes}; '
+              f'worst next final reservation ${final_reservation(config,env,[]):.6f}')
         print('Run the mocked suite: python3 -B -m unittest discover -s agent/tests -v')
         return 0
     key = os.environ.get('OPENAI_API_KEY')

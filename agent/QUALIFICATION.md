@@ -1,5 +1,10 @@
 # Pre-baseline qualification
 
+This is the historical qualification record for `feint-agent-v1` and its flattened
+text observations. The unified response upgrade supersedes that representation.
+See [README.md](README.md) and [runtime.md](docs/runtime.md) for current behavior.
+Do not pool historical v1 trials with unified-response trials or reuse their run IDs.
+
 The existing single-model architecture is retained. No paid inference was used
 for qualification, no separate pilot was added, and the original application,
 fixtures, scorer, answer key, and earlier results were preserved.
