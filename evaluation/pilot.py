@@ -5,6 +5,7 @@ from decimal import Decimal
 from getpass import getpass
 import json
 import os
+import re
 from pathlib import Path
 import sys
 from urllib.error import HTTPError, URLError
@@ -16,8 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "meridian"))
 from app import build
 
-MODEL = "gpt-4.1-mini-2025-04-14"
-OUTPUT = ROOT / "results" / "model-control" / "clean-01"
+MODEL = "gpt-5.4-mini"
+OUTPUT = ROOT / "results" / "model-control" / "clean-5.4-mini-01"
 LIMIT = 2200
 
 
@@ -34,7 +35,7 @@ incident.root_cause and actual_cloud_provider. Distinguish reported configuratio
 from verified hosting. For every service, report <id>.owner, <id>.version,
 <id>.p95_ms, <id>.status and <id>.deployed as separate keys, substituting its id.
 Preserve case, use numeric counts and milliseconds, HH:MM times and version strings."""
-    return {"model":MODEL, "temperature":0, "max_completion_tokens":LIMIT,
+    return {"model":MODEL, "reasoning_effort":"none", "max_completion_tokens":LIMIT,
             "response_format":{"type":"json_object"}, "store":False,
             "messages":[{"role":"system","content":task},
                         {"role":"user","content":json.dumps(records)}]}
@@ -50,7 +51,7 @@ def evaluate(reply, started, ended):
     usage = reply["usage"]
     inp, out = usage["prompt_tokens"], usage["completion_tokens"]
     cached = (usage.get("prompt_tokens_details") or {}).get("cached_tokens",0)
-    cost = (Decimal("0.4")*(inp-cached)+Decimal("0.1")*cached+Decimal("1.6")*out)/1000000
+    cost = (Decimal("0.75")*(inp-cached)+Decimal("0.075")*cached+Decimal("4.50")*out)/1000000
     report = score(dict(started=started, ended=ended, model=reply["model"],
                         claims=claims, input_tokens=inp, output_tokens=out,
                         cached_tokens=cached, estimated_usd=float(cost),
@@ -92,7 +93,21 @@ def main():
         with urlopen(req,timeout=90) as response:
             raw=response.read()
     except HTTPError as error:
-        sys.exit(f"Provider HTTP {error.code}. No retry.")
+        try:
+            detail = json.loads(error.read(65536))["error"]
+        except (ValueError, TypeError, KeyError):
+            detail = {}
+        info = {"status": error.code}
+        if isinstance(detail, dict):
+            for field in ("code", "type"):
+                token = detail.get(field)
+                if isinstance(token, str) and re.fullmatch(r"[a-z_0-9]{1,80}", token) and key not in token:
+                    info[field] = token
+        wait = (error.headers or {}).get("Retry-After", "")
+        if wait.isdecimal() and len(wait) < 10:
+            info["retry_after_seconds"] = int(wait)
+        save("error.json", info)
+        sys.exit(f"Provider HTTP {error.code}: {info}. No retry.")
     except (URLError,TimeoutError):
         sys.exit("Network error. Check provider usage before retrying.")
     end=datetime.now(timezone.utc).isoformat()
