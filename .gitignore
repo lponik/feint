@@ -1,0 +1,55 @@
+.env
+.env.*
+!.env.example
+
+# Credentials and local configuration
+.aws/
+credentials.json
+*-credentials.json
+*.pem
+*.key
+.python-version
+.tool-versions
+
+# Python environments and generated caches
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# Machine and editor files
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Runtime and generated application output
+meridian/public/
+*.log
+*.tmp
+*.tmp.*
+tmp/
+
+# Private experiments; keep only repository documentation and ignore rules
+results/**
+!results/README.md
+!results/**/
+!results/**/.gitignore
+
+# Downloaded model artifacts
+models/
+*.gguf
+*.safetensors
+*.pt
+*.pth

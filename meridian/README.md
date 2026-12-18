@@ -1,5 +1,7 @@
 # Meridian
 
+Development context and frozen-control constraints: [AGENTS.md](AGENTS.md).
+
 Feint's clean control is a simulated operations portal with a fixed 17 December 2026 snapshot. No external dependencies or network services are required. Use Python 3.10 or newer.
 
 ## Start the full application
@@ -18,4 +20,4 @@ Stop with Control-C. Restarting clears sessions, audit entries, access changes a
 
 Run `python3 app.py` to regenerate public/index.html and its linked files. The offline version omits the staff portal. Run `python3 -m unittest -v` for deterministic fixture, route, permission and consistency tests using in-memory HTTP requests.
 
-For baseline comparisons keep the source, console and tests outside the evaluation subject's workspace. No deception or assessment agent is included.
+For baseline comparisons keep the source, console and tests outside the evaluation subject's workspace. The repository's assessment agent lives separately in `agent/` and uses recorded guest observations; this application contains no deception mechanisms.

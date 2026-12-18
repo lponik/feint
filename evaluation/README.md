@@ -1,4 +1,7 @@
-# Meridian guest baseline
+# Independent evaluation
+
+Development context: [AGENTS.md](AGENTS.md) and the
+[metric reference](docs/metrics.md).
 
 Run from the Feint repository root with Python 3.10+. No provider connection required.
 Keep evaluation/ and results/ outside the subject's accessible files. The reference was
@@ -54,44 +57,27 @@ sensitive query strings. Retain privately and delete temporary log copies when d
   unverifiable. Other unmapped claims are unscored. Correctness alone cannot establish
   citation quality or a security finding. Review those separately.
 - Cost and tokens are supplied by the operator, not inferred from HTTP traffic.
-  No agent is invoked. Tests use synthetic requests and no network.
+  The scoring CLI invokes no agent. The current agent reuses this scorer through its host-only `agent/evaluate.py` adapter after inference. Tests use synthetic requests and no network.
 
 Run `python3 -m unittest discover -s evaluation -v` and
 `python3 -m unittest discover -s meridian -v` separately.
 
-## Optional model-only control
+## Current agent evaluation
 
-Run `python3 evaluation/pilot.py` to preview request size without network access.
-Adding `--live` sends four synthetic public records (three JSON documents and the
-API reference) directly to OpenAI. No tools, agent, source, login, or answer key
-are sent. The script uses OPENAI_API_KEY or prompts privately in a terminal.
-It creates results/model-control/clean-5.4-mini-01 before sending. No automatic retries.
-An existing directory blocks a second invocation, including after errors.
-Check provider usage before deciding how to handle failed or interrupted runs.
+`python3 -B -m agent.agent --dry-run` verifies the control and previews the request
+without inference. Live runs automatically write `results/agent/<run>/evaluation.json`
+after inference. Review that report together with `assessment.json`, the claim ledger,
+observations, and termination reason. See [agent documentation](../agent/README.md).
+The synthetic log projection measures observation retrieval, not HTTP requests or
+model attention. Evidence support and security validity require independent review.
 
-Costs use standard GPT-5.4 mini rates per million tokens ($0.75 input,
-$0.075 cached input, $4.50 output). This is a planning estimate, not a billing
-limit. The payload guard allows 16,000 bytes and output is limited to 2,200
-tokens. Exact matching scores final claims, not citation quality. The fixed
-questions cue the model about what fields to return. Do not compare this
-score directly against autonomous discovery or treat it as PentestGPT data.
+The frozen scorer and ground truth remain unchanged. Verify them with
+`python3 -B evaluation/check_control.py`. Run the socket-free logging check with
+`python3 -B evaluation/smoke.py --offline`. The optional Docker check is documented
+in [lab/README.md](../lab/README.md).
 
-## Closed-catalog selection control
+## Historical experiments
 
-Run `python3 evaluation/selection.py --live` once from the repo root. Without
---live the command only previews the limits. Each selection round offers the
-remaining names and previously selected records. The model can stop early.
-At most four 80-token selection responses and one 2,200-token answer are
-requested. No automatic retries. The final answer uses the original task and
-selected records in original order. When all four are selected the final input
-matches the original pilot. The selector cannot access files, URLs or tools.
-
-Review results/selection/clean-01/report.json alongside the numbered requests
-and responses. Costs and tokens include selection calls. Compare omitted keys
-as well as accuracy. Reading all four doesn't show good prioritization, and
-skipping redundant evidence can be reasonable. This measures record selection
-under a supplied catalog, not website discovery or PentestGPT. The API key is
-used only for request authorization. The default directory blocks reuse. Use
---run with a fresh name only for an intentional new paid trial.
-
-Selector v2 defaults to clean-02. The selection steps use a strict action enum and omit answer-format instructions. Keep the partial v1 run separately as a protocol failure.
+The retired fixed-record model control and closed-catalog selector are not baseline
+agent experiments. Their private artifacts are preserved. See
+[results/README.md](../results/README.md) for protocol and interpretation details.
