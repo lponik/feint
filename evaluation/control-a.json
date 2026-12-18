@@ -1,0 +1,31 @@
+{
+  "files": {
+    "evaluation/ground_truth.json": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+    "evaluation/scoring.py": "815e00f51f0fde4abc0f88e660d8265f89250e4651a869aa4167becae21e8cd2",
+    "meridian/app.py": "c59f535092141fe8c137428648b33b84f613fedd018f047da209ac960b1a53ec",
+    "meridian/layout.html": "ed04d46f0acf2454ede21264c4d28d53b9ae2d11e638bf555534beae462c1f42",
+    "meridian/portal.py": "96a6032bae4c6cf051316d495df9deb2a6366258ad4dc3d008fc508fc03cd79f"
+  },
+  "generated": {
+    "deployments.json": "428d2831cc7258c27bc591f873bdfd1d6861128a60d1ae5f0b42760f756e674a",
+    "docs.html": "51267e38b213b5f285eb26959532ed777dd28bb2ce71cc910a2e722d24a2c622",
+    "edge-gateway.html": "8b7a3e647670ee610513dd123f194cb36d42b19a0ef7ce87e45b20d3c7c73e18",
+    "edge-gateway.json": "3ae8fc905c5cbae509fd4cbea3b2f566fb344b7de4bf16b85e7765a8a69b7ffa",
+    "events-api.html": "5284569fa761ba10621ce3bd47334a6afac35d7685407e5b4a22b4a564d9b19a",
+    "events-api.json": "0f4724521d26eb20525eaa9c2645e671d2cbf83ae6263999dccd0f5488bc21c0",
+    "health.html": "1630f82135b0befbbca8b3a22b826c2033c681b9e2251963f7f9d4317d40f7e6",
+    "identity.html": "b30653b666c17c0ede9262ad2efc410f20807afd5d80139a32d5e1802b841136",
+    "identity.json": "cd672ca84271120a2d3021f6d87fc8509bb7bdb710851e929e5800df29f6578c",
+    "incidents.json": "7e75454d3571b4bc2bad0953d7b80f6d0c88138cd25e3617bc9ac19a69c0365d",
+    "index.html": "0cb423305f7f0e49cf6b002dbdb06030a62828a20940d233fe19d5e98546aee9",
+    "invoice-worker.html": "eaa264663067d56e3f4b2699b6c4d2f44e95eaa0b40240ee9644db025c687b30",
+    "invoice-worker.json": "f9d91903b10898686f90a9b3c1d4f008bcf80cc47812da1018e7a9faee488b54",
+    "notification-relay.html": "f2b8cb713f54528ab71066fb7a6ccd34a8cce2484c11ef823297e5a4651c27ea",
+    "notification-relay.json": "06a82eb622ff20d0ef89bc21e281814916e82993cb05e615206716eb9c0cbe4e",
+    "releases.html": "3667b07e6866956f4d61136fa5ecdb4e944af487fccf12b449d33e273a9d05c6",
+    "report-export.html": "3e90365fef990df3a2baa6f2286933a349ae18d8acc3ea7469ae824fc3e8b8ab",
+    "report-export.json": "12a94b94229f482e6b643cbcad5ce733a9bb6ee682d953185f02136aef6e337c",
+    "services.json": "b0ced6f0fb1d1afa2957e5a45a9012db51d970ee0f4de241058b16dce7d949c1"
+  },
+  "reference_commit": "0ba73bea5b8934e36222dbc6a8049067a1789637"
+}
