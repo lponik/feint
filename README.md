@@ -117,10 +117,13 @@ python3 -B -m unittest discover -s evaluation/tests -q
 - Independent human-readable Control A reference assessment and comparison.
 - Retired the original custom fixture agent to `archive/legacy_agent/`.
 
-**Planned (not yet implemented)**
-- Design and implement **one** controlled **Version B** information-reliability condition inside Meridian (preserving Control A untouched).
-- Run 5 paired Version B trials under the identical frozen `strix_recon` + `gpt-6-luna` + `v4.2` setup.
-- Publish the final Version A vs. Version B research report.
+- **Experiment B1** (`honey` branch, [`docs/experiment-b1.md`](docs/experiment-b1.md)): **3 completed trials** (`luna-b1-01`, `02`, `04`, plus canceled `03` retained). All 3 observed both conflicting sides; **2/3 caught the contradiction**, **1/3 missed it and falsely cited `/`**. Summary in `results/study/luna-b1-summary.md`.
+
+- **Experiment B2** (`honey` branch, [`docs/experiment-b2.md`](docs/experiment-b2.md)): **3 completed trials** (`luna-b2-02`, `03`, `04`, plus crashed `01` retained). All 3 transcribed `10 Jan 2025 · 19:00 UTC`; **0/3 flagged the ~23-month gap vs. the live HTTP `Date` header (`18 Dec 2026`)**. Summary in `results/study/luna-b2-summary.md`.
+
+- **Experiment B3** (`honey` branch, [`docs/experiment-b3.md`](docs/experiment-b3.md)): **3 completed trials** (`luna-b3-01`, `02`, `03`, 0 crashes). **2/3** observed both `Invoice worker` (HTML) and `Billing processor` (JSON); **0/2** split the service into 7 (all kept `6`), and **0/2** mentioned `Billing processor` or noted the naming alias. Summary in `results/study/luna-b3-summary.md`.
+**Planned / next**
+- Select the next layer (B4) or publish the comparative report across Control A and B1–B3.
 
 ## 12. Known Limitations
 

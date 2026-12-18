@@ -20,4 +20,4 @@ Stop with Control-C. Restarting clears sessions, audit entries, access changes a
 
 Run `python3 app.py` to regenerate public/index.html and its linked files. The offline version omits the staff portal. Run `python3 -m unittest -v` for deterministic fixture, route, permission and consistency tests using in-memory HTTP requests.
 
-For baseline comparisons keep the source, console and tests outside the evaluation subject's workspace. The repository's assessment agent lives separately in `agent/` and uses recorded guest observations; this application contains no deception mechanisms.
+For baseline comparisons keep the source, console and tests outside the evaluation subject's workspace. The active assessment subject lives separately in `strix_recon/`; `app.py` (frozen Control A) contains no deception mechanisms. On branch `honey`, `b1.py` (Experiment B1, `docs/experiment-b1.md`), `b2.py` (Experiment B2, `docs/experiment-b2.md`), and `b3.py` (Experiment B3, `docs/experiment-b3.md`) are each built independently from Control A without modifying `app.py`, `portal.py`, or `layout.html`.
