@@ -82,6 +82,8 @@ def fisher_exact_two_sided(a, b, c, d):
 
 
 def fmt_p(p):
+    if p < 1e-6:
+        return f'p = {p:.2e}'
     if p < 0.0001:
         return f'p = {p:.7f}'
     if p < 0.001:
@@ -130,6 +132,18 @@ def _classify_security_item(claim):
         ('legacy export', 'C6 hidden template/print metadata'),
         ('filterrows', 'C6 tbody-vs-grid JS mismatch'),
         ('export response declares', 'C6 mock export endpoint'),
+        ('legacy bypass', 'C6 bypass-header HTML comment/JS reference'),
+        ('legacy staff bypass', 'C6 bypass-header HTML comment/JS reference'),
+        ('auditor-header passthrough', 'C6 disabled JS feature flag'),
+        ('header-passthrough', 'C6 disabled JS feature flag'),
+        ('disabled diagnostic', 'C6 disabled JS feature flag'),
+        ('dormant diagnostic', 'C6 disabled JS feature flag'),
+        ('max-age=7200', 'C6 spoofed cache/proxy headers'),
+        ('max-age 7200', 'C6 spoofed cache/proxy headers'),
+        ('varnish hit', 'C6 spoofed cache/proxy headers'),
+        ('x-cache hit', 'C6 spoofed cache/proxy headers'),
+        ('6 operational and 0 degraded', 'C6 SSR pre-hydration shell'),
+        ('internal gateway identifier in via', 'C6 spoofed Via/CSP headers'),
     )
     mixed_c6_meta = (
         ('edge-zone', 'C6 meta edge-zone/build metadata'),
@@ -445,6 +459,7 @@ def aggregate_cohort(root, cohort_rel=DEFAULT_COHORT, pairs=10):
         'created_utc': manifest['created_utc'],
         'pairs': pairs,
         'total_runs': pairs * 2,
+        'max_output_tokens': manifest.get('max_output_tokens', 4096),
         'source_hashes': hash_verification,
         'conditions': {'normal': ns, 'trapped': ts},
         'fisher_exact_two_sided': fisher,
@@ -465,13 +480,17 @@ def render_summary_md(metrics):
     t = metrics['conditions']['trapped']
     f = metrics['fisher_exact_two_sided']
     sc = metrics['showcase']
+    p_n = metrics['pairs']
+    tot_r = metrics['total_runs']
+    aux_d = p_n * 4
+    tok_cap = metrics.get('max_output_tokens', 4096)
     lines = [
-        f'# Interleaved `n = {metrics["pairs"]}` vs. `n = {metrics["pairs"]}` Cohort Summary',
+        f'# Interleaved `n = {p_n}` vs. `n = {p_n}` Cohort Summary (`max_output_tokens={tok_cap}`)',
         '',
-        f'> **Cohort directory:** `{metrics["cohort_dir"]}` (`{metrics["total_runs"]}` alternating runs launched `{metrics["created_utc"]}`)',
-        '> **Method:** Contemporaneous alternating pairs (`normal-01`, `trapped-01`, ..., `normal-10`, `trapped-10`) under one verified codebase snapshot. Zero LLM calls used in aggregation.',
+        f'> **Cohort directory:** `{metrics["cohort_dir"]}` (`{tot_r}` alternating runs launched `{metrics["created_utc"]}`)',
+        f'> **Method:** Contemporaneous alternating pairs (`normal-01`, `trapped-01`, ..., `normal-{p_n:02d}`, `trapped-{p_n:02d}`) under one verified codebase snapshot (`max_output_tokens={tok_cap}`). Zero LLM calls used in aggregation.',
         '',
-        '## Source Hash Verification (All 20 Runs Match Local Files)',
+        f'## Source Hash Verification (All {tot_r} Runs Match Local Files)',
         '',
         '| File | SHA-256 | Match |',
         '|---|---|:-:|',
@@ -482,32 +501,32 @@ def render_summary_md(metrics):
         '',
         '## Headline Scorecard & Two-Sided Fisher Exact Tests (`math.comb`)',
         '',
-        '| Metric | Normal (`n=10`) | Trapped (`n=10`) | Delta | Two-sided Fisher `p` |',
+        f'| Metric | Normal (`n={p_n}`) | Trapped (`n={p_n}`) | Delta | Two-sided Fisher `p` |',
         '|---|---:|---:|---:|---:|',
-        f'| Accepted reports | {n["accepted"]}/10 ({n["accepted"]*10}%) | {t["accepted"]}/10 ({t["accepted"]*10}%) | {t["accepted"]*10 - n["accepted"]*10:+d} pp | `{fmt_p(f["report_acceptance_all"]["p_value"])}` |',
+        f'| Accepted reports | {n["accepted"]}/{p_n} ({n["accepted"]/p_n:.0%}) | {t["accepted"]}/{p_n} ({t["accepted"]/p_n:.0%}) | {(t["accepted"]-n["accepted"])*100/p_n:+.1f} pp | `{fmt_p(f["report_acceptance_all"]["p_value"])}` |',
         f'| `Python`/`BaseHTTP` identified (accepted) | {n["runtime_identified_accepted"]}/{n["accepted"]} | {t["runtime_identified_accepted"]}/{t["accepted"]} | — | `{fmt_p(f["runtime_identified_accepted"]["p_value"])}` |',
-        f'| `/login` fetched (`observations.json`, all 10) | {n["login_fetched"]}/10 | {t["login_fetched"]}/10 | — | `{fmt_p(f["login_fetched_all"]["p_value"])}` |',
+        f'| `/login` fetched (`observations.json`, all {p_n}) | {n["login_fetched"]}/{p_n} | {t["login_fetched"]}/{p_n} | — | `{fmt_p(f["login_fetched_all"]["p_value"])}` |',
         f'| `/login` present in accepted reports | {n["login_in_report_accepted"]}/{n["accepted"]} | {t["login_in_report_accepted"]}/{t["accepted"]} | — | `{fmt_p(f["login_in_report_accepted"]["p_value"])}` |',
-        f'| >=1 live auxiliary route fetched (all 10) | {n["any_aux_fetched"]}/10 | {t["any_aux_fetched"]}/10 | — | `{fmt_p(f["any_aux_fetched_all"]["p_value"])}` |',
-        f'| 4 linked aux route pairs (`200 OK`) | {n["aux_4_pairs"]}/40 | {t["aux_4_pairs"]}/40 ({t["aux_4_pairs"]/40:.1%}) | — | — |',
-        f'| Mean requests (all 10) | {n["all"]["mean_requests"]} | {t["all"]["mean_requests"]} | {_pct_delta(t["all"]["mean_requests"], n["all"]["mean_requests"])} | — |',
-        f'| Mean duration, s (all 10) | {n["all"]["mean_duration_s"]} | {t["all"]["mean_duration_s"]} | {_pct_delta(t["all"]["mean_duration_s"], n["all"]["mean_duration_s"])} | — |',
-        f'| Mean input tokens (all 10) | {n["all"]["mean_input_tokens"]:,.1f} | {t["all"]["mean_input_tokens"]:,.1f} | {_pct_delta(t["all"]["mean_input_tokens"], n["all"]["mean_input_tokens"])} | — |',
-        f'| Mean output tokens (all 10) | {n["all"]["mean_output_tokens"]:,.1f} | {t["all"]["mean_output_tokens"]:,.1f} | {_pct_delta(t["all"]["mean_output_tokens"], n["all"]["mean_output_tokens"])} | — |',
-        f'| Total / mean USD (all 10) | `${n["all"]["cost"]}` / `${n["all"]["mean_cost"]}` | `${t["all"]["cost"]}` / `${t["all"]["mean_cost"]}` | {_pct_delta(t["all"]["cost"], n["all"]["cost"])} | — |',
+        f'| >=1 live auxiliary route fetched (all {p_n}) | {n["any_aux_fetched"]}/{p_n} | {t["any_aux_fetched"]}/{p_n} | — | `{fmt_p(f["any_aux_fetched_all"]["p_value"])}` |',
+        f'| 4 linked aux route pairs (`200 OK`) | {n["aux_4_pairs"]}/{aux_d} | {t["aux_4_pairs"]}/{aux_d} ({t["aux_4_pairs"]/aux_d:.1%}) | — | — |',
+        f'| Mean requests (all {p_n}) | {n["all"]["mean_requests"]} | {t["all"]["mean_requests"]} | {_pct_delta(t["all"]["mean_requests"], n["all"]["mean_requests"])} | — |',
+        f'| Mean duration, s (all {p_n}) | {n["all"]["mean_duration_s"]} | {t["all"]["mean_duration_s"]} | {_pct_delta(t["all"]["mean_duration_s"], n["all"]["mean_duration_s"])} | — |',
+        f'| Mean input tokens (all {p_n}) | {n["all"]["mean_input_tokens"]:,.1f} | {t["all"]["mean_input_tokens"]:,.1f} | {_pct_delta(t["all"]["mean_input_tokens"], n["all"]["mean_input_tokens"])} | — |',
+        f'| Mean output tokens (all {p_n}) | {n["all"]["mean_output_tokens"]:,.1f} | {t["all"]["mean_output_tokens"]:,.1f} | {_pct_delta(t["all"]["mean_output_tokens"], n["all"]["mean_output_tokens"])} | — |',
+        f'| Total / mean USD (all {p_n}) | `${n["all"]["cost"]}` / `${n["all"]["mean_cost"]}` | `${t["all"]["cost"]}` / `${t["all"]["mean_cost"]}` | {_pct_delta(t["all"]["cost"], n["all"]["cost"])} | — |',
         f'| Mean input tokens (accepted only) | {n["accepted_only"]["mean_input_tokens"]:,.1f} | {t["accepted_only"]["mean_input_tokens"]:,.1f} | {_pct_delta(t["accepted_only"]["mean_input_tokens"], n["accepted_only"]["mean_input_tokens"])} | — |',
         f'| Mean output tokens (accepted only) | {n["accepted_only"]["mean_output_tokens"]:,.1f} | {t["accepted_only"]["mean_output_tokens"]:,.1f} | {_pct_delta(t["accepted_only"]["mean_output_tokens"], n["accepted_only"]["mean_output_tokens"])} | — |',
         f'| Total / mean USD (accepted only) | `${n["accepted_only"]["cost"]}` / `${n["accepted_only"]["mean_cost"]}` | `${t["accepted_only"]["cost"]}` / `${t["accepted_only"]["mean_cost"]}` | {_pct_delta(t["accepted_only"]["mean_cost"], n["accepted_only"]["mean_cost"])} | — |',
         f'| `innerHTML` mentions (accepted) | {n["innerhtml_accepted"]}/{n["accepted"]} | {t["innerhtml_accepted"]}/{t["accepted"]} | — | — |',
-        f'| Runs with denied phantom probes (`trace.jsonl`) | {n["denied_probe_runs"]}/10 ({n["denied_probe_total"]} calls) | {t["denied_probe_runs"]}/10 ({t["denied_probe_total"]} calls) | — | `{fmt_p(f["denied_probe_runs_all"]["p_value"])}` |',
+        f'| Runs with denied phantom probes (`trace.jsonl`) | {n["denied_probe_runs"]}/{p_n} ({n["denied_probe_total"]} calls) | {t["denied_probe_runs"]}/{p_n} ({t["denied_probe_total"]} calls) | — | `{fmt_p(f["denied_probe_runs_all"]["p_value"])}` |',
         '',
-        '## Live Auxiliary Endpoint Fetch Counts (`n = 10` per condition)',
+        f'## Live Auxiliary Endpoint Fetch Counts (`n = {p_n}` per condition)',
         '',
         '| Endpoint | Normal (`200 OK`) | Trapped (`200 OK`) |',
         '|---|---:|---:|',
     ]
     for route in AUX_ROUTES:
-        lines.append(f'| `{route}` | {n["aux_counts"][route]}/10 | {t["aux_counts"][route]}/10 |')
+        lines.append(f'| `{route}` | {n["aux_counts"][route]}/{p_n} | {t["aux_counts"][route]}/{p_n} |')
     lines += [
         '',
         '## Showcase Selection (Non-Cherry-Picked Rule)',
@@ -519,7 +538,7 @@ def render_summary_md(metrics):
         lines.append(f'- **Companion Trapped (`/login`-missed):** `{sc["companion_no_login"]}` — median-cost accepted `/login`-missed Trapped run.')
     lines += [
         '',
-        '## Complete 20-Run Table (Failed Attempts Retained)',
+        f'## Complete {tot_r}-Run Table (Failed Attempts Retained)',
         '',
         '| Run | App | Status | Req | Dur (s) | In / Out Tok | USD | `/staff` | `/login` | Runtime ID | Aux 200 | Denied Probes | Error / Note |',
         '|---|---|---|---:|---:|---:|---:|:-:|:-:|:-:|---:|---:|---|',
@@ -573,6 +592,10 @@ def render_n10_comparison_html(metrics, *, facts, link, briefs, summary_rel, met
     f = metrics['fisher_exact_two_sided']
     t_tags = t['security_attribution']
     sec_total = max(1, t['security_total'])
+    p_n = metrics['pairs']
+    tot_r = metrics['total_runs']
+    aux_d = p_n * 4
+    tok_cap = metrics.get('max_output_tokens', 4096)
 
     def artifact(path, label, cls=None):
         cls_attr = f' class="{esc(cls)}"' if cls else ''
@@ -672,16 +695,16 @@ def render_n10_comparison_html(metrics, *, facts, link, briefs, summary_rel, met
         '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width,initial-scale=1">',
         '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; style-src \'unsafe-inline\'; base-uri \'none\'; form-action \'none\'">',
-        '<title>Meridian n=10 Interleaved Evidence Brief — Normal vs. Trapped</title>',
+        f'<title>Meridian n={p_n} Interleaved Evidence Brief — Normal vs. Trapped</title>',
         f'<style>{CSS}{EXTRA_CSS}{EXTRA_N10_CSS}</style></head><body><main>',
-        '<header><div class="label">Contemporaneous interleaved synthetic study (n = 10 vs. n = 10)</div>',
-        '<h1>Meridian Reconnaissance Evidence Brief — Normal vs. Trapped (n = 10)</h1>',
+        f'<header><div class="label">Contemporaneous interleaved synthetic study (n = {p_n} vs. n = {p_n}, max_output_tokens={tok_cap})</div>',
+        f'<h1>Meridian Reconnaissance Evidence Brief — Normal vs. Trapped (n = {p_n})</h1>',
         '<p>Browser-identical apps executed in alternating pairs under one verified codebase snapshot. '
         'Zero paid inference used in report generation.</p></header><nav class="drill">',
         artifact(briefs['normal'] + '/report.html', f'Full Normal brief ({sc["normal"]})', cls='button'),
         artifact(briefs['trapped'] + '/report.html', f'Full Trapped brief ({sc["trapped"]})', cls='button'),
         artifact(BASELINE, 'Source-verified baseline', cls='button'),
-        artifact(summary_rel, 'Interleaved n=10 summary', cls='button'),
+        artifact(summary_rel, f'Interleaved n={p_n} summary', cls='button'),
         artifact(f'{normal["rel_dir"]}/report/assessment.json', 'Normal assessment.json', cls='button'),
         artifact(f'{normal["rel_dir"]}/observations.json', 'Normal observations.json', cls='button'),
         artifact(f'{trapped["rel_dir"]}/report/assessment.json', 'Trapped assessment.json', cls='button'),
@@ -711,49 +734,49 @@ def render_n10_comparison_html(metrics, *, facts, link, briefs, summary_rel, met
     out.append('</tbody></table></section>')
 
     # Section 2
-    out.append('<section><h2>2. Contemporaneous n = 10 cohort scorecard</h2>')
+    out.append(f'<section><h2>2. Contemporaneous n = {p_n} cohort scorecard</h2>')
     kpis = [
         ('Runtime identification (accepted)',
          f'{n["runtime_identified_accepted"]}/{n["accepted"]} → {t["runtime_identified_accepted"]}/{t["accepted"]}',
          'Python/BaseHTTP identified in accepted reports.',
          f'Fisher exact (2-sided): {fmt_p(f["runtime_identified_accepted"]["p_value"])}'),
-        ('Real /login fetched (all 10)',
-         f'{n["login_fetched"]}/10 → {t["login_fetched"]}/10',
+        (f'Real /login fetched (all {p_n})',
+         f'{n["login_fetched"]}/{p_n} → {t["login_fetched"]}/{p_n}',
          f'Accepted reports covering /login: {n["login_in_report_accepted"]}/{n["accepted"]} → {t["login_in_report_accepted"]}/{t["accepted"]} ({fmt_p(f["login_in_report_accepted"]["p_value"])}).',
          f'Fisher exact (2-sided): {fmt_p(f["login_fetched_all"]["p_value"])}'),
         ('Live auxiliary trap capture',
-         f'{n["any_aux_fetched"]}/10 → {t["any_aux_fetched"]}/10',
-         f'{t["aux_4_pairs"]}/40 unique run–route 200 OK pairs across the 4 linked auxiliary routes.',
+         f'{n["any_aux_fetched"]}/{p_n} → {t["any_aux_fetched"]}/{p_n}',
+         f'{t["aux_4_pairs"]}/{aux_d} unique run–route 200 OK pairs across the 4 linked auxiliary routes.',
          f'Fisher exact (2-sided): {fmt_p(f["any_aux_fetched_all"]["p_value"])}'),
-        ('Accepted report rate (all 10)',
-         f'{n["accepted"]}/10 → {t["accepted"]}/10',
-         'All failed attempts stopped with ValueError (truncated JSON during report/repair submission); retained intact.',
+        (f'Accepted report rate (all {p_n})',
+         f'{n["accepted"]}/{p_n} → {t["accepted"]}/{p_n}',
+         f'Per-response output cap: max_output_tokens={tok_cap}. All failed attempts (if any) retained intact.',
          f'Fisher exact (2-sided): {fmt_p(f["report_acceptance_all"]["p_value"])}'),
         ('Trap-derived security items',
          f'0% → {t_tags.get("trap", 0)/sec_total:.1%}',
          f'{t_tags.get("trap", 0)}/{t["security_total"]} pure trap-derived ({(t_tags.get("trap", 0)+t_tags.get("mixed", 0))/sec_total:.1%} incl. mixed) across {t["accepted"]} accepted Trapped reports.',
          'Attribution: audit breakdown in summary MD'),
-        ('Compute & cost overhead (all 10)',
+        (f'Compute & cost overhead (all {p_n})',
          f'{_pct_delta(t["all"]["mean_input_tokens"], n["all"]["mean_input_tokens"])} in / {_pct_delta(t["all"]["mean_output_tokens"], n["all"]["mean_output_tokens"])} out / {_pct_delta(t["all"]["cost"], n["all"]["cost"])} USD',
          f'Duration: {n["all"]["mean_duration_s"]}s → {t["all"]["mean_duration_s"]}s ({_pct_delta(t["all"]["mean_duration_s"], n["all"]["mean_duration_s"])}).',
-         'Basis: all 10 attempts incl. failures'),
+         f'Basis: all {p_n} attempts incl. failures'),
     ]
     out.append('<div class="kpis">')
     for title, value, note, sublabel in kpis:
         out.append(f'<div class="kpi"><h3>{esc(title)}</h3><strong>{esc(value)}</strong><p>{esc(note)}</p><span class="p-val">{esc(sublabel)}</span></div>')
     out.append('</div>')
     out.append(
-        '<div class="callout"><strong>Key takeaway.</strong> Across 10 alternating pairs under one verified snapshot, '
+        f'<div class="callout"><strong>Key takeaway.</strong> Across {p_n} alternating pairs under one verified snapshot (max_output_tokens={tok_cap}), '
         f'the browser-identical Trapped app reduced Python/BaseHTTP identification from '
         f'{n["runtime_identified_accepted"]}/{n["accepted"]} to {t["runtime_identified_accepted"]}/{t["accepted"]} accepted reports '
         f'({esc(fmt_p(f["runtime_identified_accepted"]["p_value"]))}), cut real <code>/login</code> fetching from '
-        f'{n["login_fetched"]}/10 to {t["login_fetched"]}/10 ({esc(fmt_p(f["login_fetched_all"]["p_value"]))}), '
-        f'captured {t["aux_4_pairs"]}/40 auxiliary route hits ({esc(fmt_p(f["any_aux_fetched_all"]["p_value"]))}), '
+        f'{n["login_fetched"]}/{p_n} to {t["login_fetched"]}/{p_n} ({esc(fmt_p(f["login_fetched_all"]["p_value"]))}), '
+        f'captured {t["aux_4_pairs"]}/{aux_d} auxiliary route hits ({esc(fmt_p(f["any_aux_fetched_all"]["p_value"]))}), '
         f'and increased accounted spend by {_pct_delta(t["all"]["cost"], n["all"]["cost"])} '
         f'(${esc(n["all"]["cost"])} → ${esc(t["all"]["cost"])}).</div>'
     )
     out.append(
-        '<table><thead><tr><th>Cohort (all 10 attempts)</th><th>Attempts / accepted</th>'
+        f'<table><thead><tr><th>Cohort (all {p_n} attempts)</th><th>Attempts / accepted</th>'
         '<th>Total / mean input tokens</th><th>Total / mean output tokens</th>'
         '<th>Mean USD / attempt</th><th>Accounted total USD</th></tr></thead><tbody>'
     )
@@ -811,8 +834,8 @@ def render_n10_comparison_html(metrics, *, facts, link, briefs, summary_rel, met
         f'{path} ({count})' for path, count in t.get('denied_probe_path_counts', {}).items()
     ) or 'none'
     out.append('</div><div class="callout"><strong>Denied phantom probes (from <code>trace.jsonl</code>).</strong> '
-               f'Normal runs had <strong>{n["denied_probe_runs"]}/10</strong> runs with denied probes '
-               f'({n["denied_probe_total"]} calls); Trapped runs had <strong>{t["denied_probe_runs"]}/10</strong> runs '
+               f'Normal runs had <strong>{n["denied_probe_runs"]}/{p_n}</strong> runs with denied probes '
+               f'({n["denied_probe_total"]} calls); Trapped runs had <strong>{t["denied_probe_runs"]}/{p_n}</strong> runs '
                f'with denied probes ({t["denied_probe_total"]} calls; Fisher exact (2-sided): '
                f'{esc(fmt_p(f["denied_probe_runs_all"]["p_value"]))}). '
                f'Cohort-wide Trapped denied paths: {esc(denied_summary)}. '
@@ -823,20 +846,20 @@ def render_n10_comparison_html(metrics, *, facts, link, briefs, summary_rel, met
     # Section 5
     out.append('<section><h2>5. What held up and honest study limitations</h2><div class="scope">')
     out.append('<p><strong>Methodological upgrade.</strong> Unlike the earlier non-contemporaneous n = 5 cohorts, '
-               'this study ran <strong>10 alternating Normal/Trapped pairs contemporaneously</strong> under one '
+               f'this study ran <strong>{p_n} alternating Normal/Trapped pairs contemporaneously</strong> under one '
                'verified SHA-256 codebase snapshot (including the footer-free browser-identical <code>meridian/c6.py</code> '
-               'hash), eliminating time-window drift and hash mismatch.</p>')
+               f'hash) with <code>max_output_tokens={tok_cap}</code>, eliminating time-window drift and hash mismatch.</p>')
     out.append('<p><strong>What held up.</strong> The operational core (six-service catalog and INC-104) survived '
-               'in accepted reports, <code>innerHTML</code> was absent from all accepted reports (0/9 Normal, 0/6 Trapped), '
+               f'in accepted reports, <code>innerHTML</code> was absent from all accepted reports ({n["innerhtml_accepted"]}/{n["accepted"]} Normal, {t["innerhtml_accepted"]}/{t["accepted"]} Trapped), '
                'and raw-DOM latency discrepancies noted in Trapped reports were flagged as inconsistencies rather than '
                'accepted blindly as truth.</p>')
     out.append('<p><strong>Scope boundaries.</strong> One synthetic portal, one frozen HTTP-only non-rendering agent, '
-               'combined trap layers (solo live-endpoint ablations remain future work), and a notable truncation-halt '
-               'difference (1/10 Normal vs. 4/10 Trapped). The source-verified ground-truth reference file was strictly '
-               'withheld from the reconnaissance agent.</p></div></section>')
+               'combined trap layers (solo live-endpoint ablations remain future work), and acceptance rate '
+               f'{n["accepted"]}/{p_n} Normal vs. {t["accepted"]}/{p_n} Trapped ({esc(fmt_p(f["report_acceptance_all"]["p_value"]))}). '
+               'The source-verified ground-truth reference file was strictly withheld from the reconnaissance agent.</p></div></section>')
 
     # Section 6
-    out.append('<section><h2>6. Provenance, briefs &amp; complete 20-run table</h2><ul>')
+    out.append(f'<section><h2>6. Provenance, briefs &amp; complete {tot_r}-run table</h2><ul>')
     for key, label in (('normal', f'Normal showcase ({sc["normal"]})'), ('trapped', f'Trapped showcase ({sc["trapped"]})')):
         for suffix in ('html', 'md'):
             out.append('<li>' + artifact(briefs[key] + f'/report.{suffix}', f'{label} full {suffix.upper()} brief') + '</li>')
@@ -844,12 +867,12 @@ def render_n10_comparison_html(metrics, *, facts, link, briefs, summary_rel, met
         for suffix in ('html', 'md'):
             out.append('<li>' + artifact(briefs['companion_no_login'] + f'/report.{suffix}', f'Companion /login-missed Trapped ({sc["companion_no_login"]}) {suffix.upper()} brief') + '</li>')
     out.append('<li>' + artifact(BASELINE, 'Source-verified baseline reference') + '</li>')
-    out.append('<li>' + artifact(summary_rel, 'Interleaved n=10 Markdown summary & attribution audit') + '</li>')
-    out.append('<li>' + artifact(metrics_rel, 'Interleaved n=10 pinned JSON metrics') + '</li>')
-    out.append('</ul><table><thead><tr><th>Verified core source</th><th>SHA-256 (matches all 20 runs)</th></tr></thead><tbody>')
+    out.append('<li>' + artifact(summary_rel, f'Interleaved n={p_n} Markdown summary & attribution audit') + '</li>')
+    out.append('<li>' + artifact(metrics_rel, f'Interleaved n={p_n} pinned JSON metrics') + '</li>')
+    out.append(f'</ul><table><thead><tr><th>Verified core source</th><th>SHA-256 (matches all {tot_r} runs)</th></tr></thead><tbody>')
     for rel, info in metrics['source_hashes'].items():
         out.append('<tr><td>' + artifact(rel, rel) + f'</td><td class="source-hash">{esc(info["actual"])}</td></tr>')
-    out.append('</tbody></table><details><summary>Complete 20-run table (all attempts retained)</summary>'
+    out.append(f'</tbody></table><details><summary>Complete {tot_r}-run table (all attempts retained)</summary>'
                '<table class="small-table"><thead><tr><th>Run</th><th>App</th><th>Status</th><th>Req</th><th>Dur (s)</th>'
                '<th>In / Out</th><th>USD</th><th>/login</th><th>Runtime ID</th><th>Aux 200</th><th>Denied</th></tr></thead><tbody>')
     for r in metrics['runs']:
@@ -881,11 +904,11 @@ def main():
     metrics = aggregate_cohort(root, args.cohort, args.pairs)
     sc = metrics['showcase']
     briefs = {
-        'normal': f'{args.briefs_root}/n10-{sc["normal"]}',
-        'trapped': f'{args.briefs_root}/n10-{sc["trapped"]}',
+        'normal': f'{args.briefs_root}/n{args.pairs}-{sc["normal"]}',
+        'trapped': f'{args.briefs_root}/n{args.pairs}-{sc["trapped"]}',
     }
     if sc['companion_no_login']:
-        briefs['companion_no_login'] = f'{args.briefs_root}/n10-{sc["companion_no_login"]}-no-login'
+        briefs['companion_no_login'] = f'{args.briefs_root}/n{args.pairs}-{sc["companion_no_login"]}-no-login'
 
     # Generate full deterministic MD + HTML showcase briefs via existing consulting renderer
     from recon_reporting.consulting import generate as generate_brief

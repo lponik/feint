@@ -64,17 +64,19 @@ def tools(phase):
 
 async def run(*, folder, broker, model, model_id='gpt-6-luna', max_requests=11,
               seconds=180, dollars='.25', max_context_bytes=1048576,
-              reservation=None, settlement=None):
+              max_output_tokens=4096, reservation=None, settlement=None):
     from decimal import Decimal
     if (model_id != 'gpt-6-luna' or not 3 <= max_requests <= 11 or seconds <= 0 or seconds > 180
-            or not Decimal('0') < Decimal(str(dollars)) <= Decimal('.25') or broker.observations):
+            or not Decimal('0') < Decimal(str(dollars)) <= Decimal('.25')
+            or type(max_output_tokens) is not int or not 1 <= max_output_tokens <= 16384
+            or broker.observations):
         raise ValueError('Unsupported qualification configuration')
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=False, mode=0o700)
     (folder / 'ledger.jsonl').touch(exist_ok=False)
     (folder / 'report-submissions').mkdir()
     budget = Budget(requests=max_requests, seconds=seconds, dollars=dollars)
-    reservation = reservation or (lambda p: reserve(model_id, p))
+    reservation = reservation or (lambda p: reserve(model_id, p, max_output_tokens=max_output_tokens))
     settlement = settlement or (lambda u: settle(model_id, u))
     started = time.monotonic()
     started_utc = datetime.now(timezone.utc).isoformat()
@@ -113,7 +115,7 @@ async def run(*, folder, broker, model, model_id='gpt-6-luna', max_requests=11,
             # Repair may include the entire previous candidate; reserve a byte-per-token
             # output allowance plus bounded diagnostics, without assuming cached input.
             padded = deepcopy(future_payload)
-            padded['input'] += [dict(role='user', content=' ' * (4096 * 16 + 4096))]
+            padded['input'] += [dict(role='user', content=' ' * (max_output_tokens * 16 + 4096))]
             bound(padded)
             needed += future * reservation(padded)
         from decimal import Decimal
@@ -127,7 +129,7 @@ async def run(*, folder, broker, model, model_id='gpt-6-luna', max_requests=11,
     save('manifest.json', dict(subject=VERSION, started_utc=started_utc, model_alias_note='Moving alias; no immutable model snapshot claimed.', model_id=model_id, prompt_variant='single-agent-v2-r1',
         reporting_interface='direct-assessment-tool-v1', finalization_policy='investigate-assess-repair-v2-r1',
         limits=dict(requests=max_requests, seconds=seconds, dollars=dollars, children=0),
-        reasoning='none', output_tokens=4096, max_context_bytes=max_context_bytes,
+        reasoning='none', output_tokens=max_output_tokens, max_context_bytes=max_context_bytes,
         source_hashes={p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in Path(__file__).parent.glob('*.py')},
         shared_hashes={n: hashlib.sha256((Path(__file__).parent.parent/n).read_bytes()).hexdigest()
                        for n in ('strix_recon/broker.py', 'strix_recon/budget.py', 'strix_recon/models.py',
@@ -162,7 +164,7 @@ async def run(*, folder, broker, model, model_id='gpt-6-luna', max_requests=11,
                     context_bytes=bound(p)))
             async with asyncio.timeout(max(0, budget.deadline-time.monotonic())):
                 result = await model.get_response(system_instructions=SYSTEM, input=deepcopy(inputs),
-                    model_settings=ModelSettings(max_tokens=4096, reasoning={'effort': 'none'}, tool_choice='required', parallel_tool_calls=phase == 'investigation'),
+                    model_settings=ModelSettings(max_tokens=max_output_tokens, reasoning={'effort': 'none'}, tool_choice='required', parallel_tool_calls=phase == 'investigation'),
                     tools=tools(phase), output_schema=None, handoffs=[], tracing=ModelTracing.DISABLED,
                     previous_response_id=None, conversation_id=None, prompt=None)
             usage = serial(result.usage)
@@ -217,7 +219,7 @@ async def run(*, folder, broker, model, model_id='gpt-6-luna', max_requests=11,
                     save(stem + '.status.json', dict(accepted=False, error=diagnostic))
                     if phase == 'repair':
                         raise ValueError('Schema repair rejected') from None
-                    if len(encode(previous).encode()) > 4096 * 16:
+                    if len(encode(previous).encode()) > max_output_tokens * 16:
                         raise ValueError('Rejected submission exceeds reserved repair context; retained without truncation')
                     phase = 'repair'
         reason = 'completed'
