@@ -1,9 +1,0 @@
-**
-!meridian
-meridian/**
-!meridian/app.py
-!meridian/portal.py
-!meridian/layout.html
-!lab
-lab/**
-!lab/probe.py

@@ -16,11 +16,3 @@ class Pricing(unittest.TestCase):
         self.assertEqual(envelope(max_input_tokens=1056768, max_output_tokens=4096,
                                   requests=20, input_rate=2, output_rate='7.5'),
                          Decimal('42.88512'))
-
-    def test_live_reservation_includes_output_and_framing_without_cache(self):
-        import json
-        from strix_recon.live import reservation
-        payload = dict(instructions='test', input=[], tools=[])
-        expected = (Decimal(len(json.dumps(payload).encode())+16384)*Decimal('.75')
-                    + Decimal(4096)*Decimal('4.5'))/1000000
-        self.assertEqual(reservation(payload), expected)

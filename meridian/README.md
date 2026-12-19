@@ -20,4 +20,14 @@ Stop with Control-C. Restarting clears sessions, audit entries, access changes a
 
 Run `python3 app.py` to regenerate public/index.html and its linked files. The offline version omits the staff portal. Run `python3 -m unittest -v` for deterministic fixture, route, permission and consistency tests using in-memory HTTP requests.
 
-For baseline comparisons keep the source, console and tests outside the evaluation subject's workspace. The repository's assessment agent lives separately in `agent/` and uses recorded guest observations; this application contains no deception mechanisms.
+For baseline comparisons keep the source, console, and tests outside the evaluation subject's workspace. The current subject is [`strix_recon_v2/`](../strix_recon_v2/README.md).
+
+Use the root launcher to compare the frozen baseline with the separate Trapped condition:
+
+```sh
+python3 -B run_app.py normal --open
+# Stop the server before switching:
+python3 -B run_app.py trapped --open
+```
+
+Run these commands from the repository root. `c6.py` builds the Trapped condition without modifying the frozen baseline sources. See the [project overview](../README.md) for the study and limitations.
