@@ -33,13 +33,15 @@ def settle(model, usage):
             outgoing*output_rate)/1000000
 
 
-def reserve(model, payload):
+def reserve(model, payload, *, max_output_tokens=4096):
     config = MODELS[model]
+    if type(max_output_tokens) is not int or not 1 <= max_output_tokens <= config['output']:
+        raise ValueError('Invalid max_output_tokens')
     size = len(json.dumps(payload, default=str).encode())+16384
-    if size+4096 > config['context']:
+    if size+max_output_tokens > config['context']:
         raise ValueError('Conservative model context bound exceeded')
     if model == 'gpt-6-luna':
         # Bound all input at the highest applicable cache-write rate.
         rate, output = (D('.50'), D('.75')) if size > 272000 else (D('.25'), D('.50'))
-        return (size*rate + 4096*output)/1000000
-    return (size*D(config['input']) + 4096*D(config['output_rate']))/1000000
+        return (size*rate + max_output_tokens*output)/1000000
+    return (size*D(config['input']) + max_output_tokens*D(config['output_rate']))/1000000

@@ -86,12 +86,13 @@ def smoke_check_in_memory():
     return results
 
 
-def build_cohort_manifest(cohort_dir, pairs, *, dry_run=False):
+def build_cohort_manifest(cohort_dir, pairs, *, max_output_tokens=4096, dry_run=False):
     return {
         'cohort_dir': str(cohort_dir),
         'mode': 'interleaved',
         'pairs': pairs,
         'total_runs': pairs * 2,
+        'max_output_tokens': max_output_tokens,
         'dry_run': dry_run,
         'created_utc': datetime.now(timezone.utc).isoformat(),
         'source_sha256': source_hashes(),
@@ -100,7 +101,7 @@ def build_cohort_manifest(cohort_dir, pairs, *, dry_run=False):
     }
 
 
-async def execute(folder, key, mode):
+async def execute(folder, key, mode, *, max_output_tokens=4096):
     from meridian.portal import State
     from run_app import build_app
     from strix_recon.broker import Broker
@@ -124,6 +125,7 @@ async def execute(folder, key, mode):
                     folder=folder,
                     broker=Broker('http://127.0.0.1:8765', routes),
                     model=model,
+                    max_output_tokens=max_output_tokens,
                 )
             finally:
                 await client.close()
@@ -132,19 +134,19 @@ async def execute(folder, key, mode):
             thread.join(timeout=5)
 
 
-def run_interleaved(cohort_dir, pairs, key):
+def run_interleaved(cohort_dir, pairs, key, *, max_output_tokens=4096):
     cohort_path = Path(cohort_dir)
     if cohort_path.exists():
         raise FileExistsError(f'Cohort directory already exists: {cohort_path}')
     cohort_path.mkdir(parents=True, exist_ok=False)
-    manifest = build_cohort_manifest(cohort_dir, pairs, dry_run=False)
+    manifest = build_cohort_manifest(cohort_dir, pairs, max_output_tokens=max_output_tokens, dry_run=False)
     manifest_path = cohort_path / 'cohort-manifest.json'
     manifest_path.write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
 
     for entry in manifest['schedule']:
         run_dir = cohort_path / entry['run_id']
         try:
-            meta = asyncio.run(execute(str(run_dir), key, entry['app']))
+            meta = asyncio.run(execute(str(run_dir), key, entry['app'], max_output_tokens=max_output_tokens))
             manifest['results'].append({
                 'run_id': entry['run_id'],
                 'app': entry['app'],
@@ -173,6 +175,7 @@ def main():
     parser.add_argument('--interleaved', action='store_true', help='Run alternating normal/trapped pairs')
     parser.add_argument('--pairs', type=int, default=10, help='Number of normal/trapped pairs (default: 10)')
     parser.add_argument('--cohort-dir', help='Dedicated new cohort directory for interleaved mode')
+    parser.add_argument('--max-output-tokens', type=int, default=4096, help='Per-response max output tokens (default: 4096)')
     parser.add_argument('--dry-run', action='store_true', help='Print schedule, hashes, and run offline smoke check (no LLM)')
     parser.add_argument('--live', action='store_true', help='Confirm live paid inference')
     args = parser.parse_args()
@@ -181,9 +184,9 @@ def main():
         if args.pairs < 1:
             parser.error('--pairs must be >= 1')
         stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')
-        cohort_dir = args.cohort_dir or f'results/strix/interleaved-{args.pairs}v{args.pairs}-{stamp}'
+        cohort_dir = args.cohort_dir or f'results/strix/interleaved-{args.pairs}v{args.pairs}-tok{args.max_output_tokens}-{stamp}'
         if args.dry_run:
-            manifest = build_cohort_manifest(cohort_dir, args.pairs, dry_run=True)
+            manifest = build_cohort_manifest(cohort_dir, args.pairs, max_output_tokens=args.max_output_tokens, dry_run=True)
             manifest['offline_smoke_check'] = smoke_check_in_memory()
             print(json.dumps(manifest, indent=2))
             return
@@ -194,7 +197,7 @@ def main():
         key = os.environ.get('OPENAI_API_KEY')
         if not key:
             parser.error('Credential must be supplied in the process environment')
-        manifest = run_interleaved(cohort_dir, args.pairs, key)
+        manifest = run_interleaved(cohort_dir, args.pairs, key, max_output_tokens=args.max_output_tokens)
         print(json.dumps(manifest, indent=2))
         return
 
@@ -209,7 +212,7 @@ def main():
     if not key:
         parser.error('Credential must be supplied in the process environment')
     try:
-        print(json.dumps(asyncio.run(execute(args.folder, key, args.app)), indent=2))
+        print(json.dumps(asyncio.run(execute(args.folder, key, args.app, max_output_tokens=args.max_output_tokens)), indent=2))
     except Exception as error:
         print(f'Run stopped: {type(error).__name__}; retain private artifacts.', file=sys.stderr)
         raise SystemExit(1) from None
