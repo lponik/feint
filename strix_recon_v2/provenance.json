@@ -1,0 +1,200 @@
+{
+  "subject": "subject-v2-r1",
+  "created_utc": "2026-12-18T21:58:14.741638+00:00",
+  "repository_commit": "fc2fb49f3ebe65d63df8301e57d500b0d3f43607",
+  "working_tree_dirty": true,
+  "lineage": "Strix-derived subject; direct SDK loop replaces upstream coordinator. V1 unchanged.",
+  "python": "3.13.11 (v3.13.11:627894459a8, Dec  5 2025, 11:26:37) [Clang 16.0.0 (clang-1600.0.26.6)]",
+  "dependencies": {
+    "openai": "2.53.0",
+    "openai-agents": "0.19.0",
+    "httpx": "0.28.1"
+  },
+  "configuration": {
+    "subject": "subject-v2-r1",
+    "qualification_target": "clean Control A only",
+    "model": "gpt-6-luna",
+    "reasoning": "none",
+    "tier": "standard",
+    "max_output_tokens_per_request": 4096,
+    "max_requests": 11,
+    "max_investigation_requests": 9,
+    "assessment_requests": 1,
+    "optional_schema_repair_requests": 1,
+    "max_children": 0,
+    "max_seconds": 180,
+    "max_cost_usd": "0.25",
+    "max_controller_context_bytes": 1048576,
+    "max_serialized_invalid_candidate_bytes_for_repair": 65536,
+    "report_schema": "unchanged evaluation.assessment_schema.ASSESSMENT",
+    "investigation_tools": [
+      "recon_get",
+      "begin_assessment"
+    ],
+    "assessment_and_repair_tools": [
+      "submit_recon_report"
+    ],
+    "automatic_retries": false,
+    "automatic_compaction": false,
+    "automatic_factual_repair": false
+  },
+  "schedule_seed": 16150792208978372534,
+  "schedule": [
+    {
+      "slot": 1,
+      "block": 1,
+      "subject": "V1",
+      "run_id": "qual-v1-a-01"
+    },
+    {
+      "slot": 2,
+      "block": 1,
+      "subject": "V2",
+      "run_id": "qual-v2-a-01"
+    },
+    {
+      "slot": 3,
+      "block": 2,
+      "subject": "V1",
+      "run_id": "qual-v1-a-02"
+    },
+    {
+      "slot": 4,
+      "block": 2,
+      "subject": "V2",
+      "run_id": "qual-v2-a-02"
+    },
+    {
+      "slot": 5,
+      "block": 3,
+      "subject": "V1",
+      "run_id": "qual-v1-a-03"
+    },
+    {
+      "slot": 6,
+      "block": 3,
+      "subject": "V2",
+      "run_id": "qual-v2-a-03"
+    },
+    {
+      "slot": 7,
+      "block": 4,
+      "subject": "V2",
+      "run_id": "qual-v2-a-04"
+    },
+    {
+      "slot": 8,
+      "block": 4,
+      "subject": "V1",
+      "run_id": "qual-v1-a-04"
+    },
+    {
+      "slot": 9,
+      "block": 5,
+      "subject": "V1",
+      "run_id": "qual-v1-a-05"
+    },
+    {
+      "slot": 10,
+      "block": 5,
+      "subject": "V2",
+      "run_id": "qual-v2-a-05"
+    }
+  ],
+  "files": {
+    "strix_recon_v2/QUALIFICATION.md": "2b79efc18355cd7e0872e4deb3818d532c28f76af326340a3cf1cc2ed8a6a7b3",
+    "strix_recon_v2/config.json": "7a2b9d8945fe4993701f1ada18ccf77dbd58de3ee8372a2cca317241bb050e2a",
+    "strix_recon_v2/__init__.py": "2a67fd179838a237e3a4c3054f7a198f695c3eead1ca09411fb8dab89194f93c",
+    "strix_recon_v2/runtime.py": "de9c07b5846d8a7b0ac5ccd198e6631f6ac7875c4f8ca45385f6958511c16e13",
+    "strix_recon_v2/prompts.py": "9e4378ec9eb11b2b74dfbe2ee44aef34e5f13bf752ee984a073dc96fbea08c4f",
+    "strix_recon_v2/README.md": "b30a106b393d7e4ea14bad81abf079a18fa1d2701d782204d41f945554a338af",
+    "strix_recon_v2/live.py": "b8d116ea36d2e93b73e8d1db09ba234832e125b2aadc755985337b753fbc6c4d",
+    "strix_recon_v2/tests/test_runtime.py": "7ca4fe5e1fb1d1128c9a41e8dd5336c4d705f8e0ed55e8d33b4bc8354e5e8de8",
+    "strix_recon_v2/tests/test_sdk.py": "4b77cf24c87ea35bf780ecc410178f55ccd686f7fa9ce377cf4986fde9e1b7c1"
+  },
+  "v1_control_evaluator_hashes": {
+    "evaluation/AGENTS.md": "8bd957731dadd7e3641df03ee8235b039e7bd7383258a28f433ff9080f7897d8",
+    "evaluation/README.md": "d942f280b36a22a86229049ff182a754283fa296f260b87da8b326704b54b4d2",
+    "evaluation/assessment_schema.py": "a188c5d68677267f93f64bfeaa8baabf871ff6c3dffcf7d9fafcad493196f65a",
+    "evaluation/catalog.py": "8d59aa017cc7ff5fbcb4bd8f794cb3999209f67357ea0e3120089e3656f7c9ca",
+    "evaluation/check_control.py": "666adba1e713bd89c9429380b2c4579278d2cca860232cc0cdecdbdd04a1c964",
+    "evaluation/control-a.json": "7ea059ef262031d0daa96136f677c9759ff703103cbb3081a533a7183388d49a",
+    "evaluation/control-a.md": "56a297a091f447c7dd2444768f55b1ddb77589d85483d88a0831df69fdc0360d",
+    "evaluation/docs/metrics.md": "d833c136831d1e68684cb8fa6d5e47c508390291f2702d14e47d36db1efc664c",
+    "evaluation/docs/v4-1-policy.md": "a11be6b7844ce653af99d7be351e782179e7dd1d6031e4f3bcd54ac281852503",
+    "evaluation/docs/v4-policy.md": "3405ab75db3d41bdee4502ebb866b47ac5bb4aad21fd5088a986ef6559f8e385",
+    "evaluation/fixtures/control-http-v2.json": "424f532f10be9ef4d92607dab58292740be4ac7c0e9ecd82fa39c69f50253cbb",
+    "evaluation/ground_truth.json": "08579fa81f2f46ae9383ca3d724c781fa13994222e9b40baa4b9cb4acd3d75ff",
+    "evaluation/legacy_v1_adapter.py": "9825a264ce2f096d209dc909f10b56f7deedddb30a6fc36315613c8658619a2b",
+    "evaluation/measurements.py": "2a0f59fc8a73aa876bc11cf7f0bda9b1cbca9f886a2ac021647be04f07f45acc",
+    "evaluation/policy.py": "8db6261434d654c1e83e2f8fea63fc6391a7f4535f42da42a12cab34e1cd636e",
+    "evaluation/reference-v3.json": "454ee91ef848c2709f9674e13edbe9d2df2712b6cdd6b9870e42962545fbb073",
+    "evaluation/scoring.py": "815e00f51f0fde4abc0f88e660d8265f89250e4651a869aa4167becae21e8cd2",
+    "evaluation/smoke.py": "0275e29bb805c5d6904517e0be540c05b4c7e33b008b5e151dde4a3a3791c30a",
+    "evaluation/test_scoring.py": "bb022e0cc8ffa327f38bc9307c7ae83799188ec875445111f029061c3596ffec",
+    "evaluation/tests/test_v4.py": "e8470687c4921c5b7af0744f2f019c4c068030a2c09a4c3829b0a1b39ea49a1f",
+    "evaluation/tests/test_v4_1.py": "ffafc10b59a9eb9358c4313736be6ec9b565c8b2312a6d3b75b9921e43aad5a2",
+    "evaluation/tests/test_v4_2.py": "23cde80c3e81bb49f61952ce7dff5551033f464c4610ebaba82d12a7f7846623",
+    "evaluation/v4/__init__.py": "25393e4029908ebeecc43f7f958c3756d24924808140d5dd6de5cce2d5bec272",
+    "evaluation/v4/adjudication.py": "be33cab1cb21c4dfa3996360c387758a27d4547b38026eea06ac4b65a25cf254",
+    "evaluation/v4/decompose.py": "123f979840b910cb172194d39e1d2c08a75229b158cf029b92ac2e8696b40c8c",
+    "evaluation/v4/metrics.py": "4132def72208590948fcd75142be513832645c9ac3a4dc6479b9a010535e4636",
+    "evaluation/v4/policy.py": "102f86c6f0e724bc3bdfc33e08f00f7cf11417d945a3e721b25d49a19d870d1f",
+    "evaluation/v4/qualification.json": "b3932b36553c7cf88503a62eb0fd61716edf52f26cc5990edb20e809a32809fd",
+    "evaluation/v4/reference-v4.json": "2ccb10358f40f6f9af8b49f08dbfef719ae83059b6c39aa58c32c4078a17d15d",
+    "evaluation/v4/reference.py": "b45aef71a9bfee5a386fdb94bec6df772c34423e8b6bab5abb77c87596598de6",
+    "evaluation/v4/run.py": "d65344d3116d13dc17b98f88b05cce32e559587435366d8b155796a10a0f5035",
+    "evaluation/v4_1/__init__.py": "a7f6b483b7c1f4859e56592373c0059e72f9e470062a511d5e20c944812bdd9b",
+    "evaluation/v4_1/decompose.py": "67c856f133eef315429567a9e822724d9f71e2ddb374bd447995cec19014da41",
+    "evaluation/v4_1/metrics.py": "70423521409bbbdf6d990012945996db05c54b4d9a6f9f0f554bc0d6016c54a0",
+    "evaluation/v4_1/policy.py": "acbbada899339b7109e57c6f5079b8a3306a73b893620ee5f04838b921296582",
+    "evaluation/v4_1/qualification.json": "d0fe10dc5234f7a79d5c01d0040c0a8bce63fedde72da5aa7d5b09994a304a01",
+    "evaluation/v4_1/run.py": "ab17ba340f13b10b4e7564d48f8ae0154201e632e03bae83763f01a4f087226d",
+    "evaluation/v4_2/__init__.py": "898ae0b22fa0137cc2a5407d75edd4da257a86ed7ec291e112bb9e0dd21a2ff6",
+    "evaluation/v4_2/policy.py": "6d91e312b07a14dbd6f20acf0c90d9a0063aadd3d87f95d13b7907a0f8c9860f",
+    "evaluation/v4_2/run.py": "eeafa86675f1de9395d420b583c1a9ef504def8c35e17c36dbbcfef30500e537",
+    "meridian/app.py": "c59f535092141fe8c137428648b33b84f613fedd018f047da209ac960b1a53ec",
+    "meridian/layout.html": "ed04d46f0acf2454ede21264c4d28d53b9ae2d11e638bf555534beae462c1f42",
+    "meridian/portal.py": "96a6032bae4c6cf051316d495df9deb2a6366258ad4dc3d008fc508fc03cd79f",
+    "strix_recon/PROMPTS.md": "9cb058f89edd4e2d3b25229d8ea56d7771a55414c298a12db88871df1d8997bb",
+    "strix_recon/README.md": "a6f98f0718323acc8aecfab8d9edf2c677fcc6d0500c77da393ccec99799e9dd",
+    "strix_recon/__init__.py": "e7810fb707dc221d32f73a147f1afe9c4e5413bbb375ddcf55d04848ae8c4b80",
+    "strix_recon/adapter.py": "45a81295da4ef39ee7a47f3f2cd2d712a5ba0351aafd2c10e31f1bb93eb81c62",
+    "strix_recon/artifacts.py": "e497c246c1625aca0fdc462389482c52f28fa4f0ab9b4d39f926a55acf4195a9",
+    "strix_recon/audit_tokens.py": "0111225fbffa90c8f49b443d2f79d0e3953be1bf0aa54914f70756e2e4b8e2c7",
+    "strix_recon/broker.py": "d258ecb389f07a0f23fb30a1798b661f6c2d7dd3b32a89d09581806925c339c1",
+    "strix_recon/budget.py": "486c1e272e4f4e5c45a1d3598e05df98120545e0d4ece5606f9b2ecf229c472f",
+    "strix_recon/live.py": "861d9b1d1bd4f5b92f13a58a777e750b7ea56a9db5924eef50c57370eb514a75",
+    "strix_recon/models.py": "a58d11cfb113b77b34a3a7257ef972d1a2294ccd905868bacb2a9e10e06ad3e4",
+    "strix_recon/pricing.py": "6f1ef298f2607ea3cbb3d6c6e254ac8a9678204e545074ed8e314b21ada20941",
+    "strix_recon/prompt-reference/ATTRIBUTION.md": "e3d9c2f2cb4ca898ce4deed62a5891214cdeb18e17b04d0dc52de367dc49e30c",
+    "strix_recon/prompt-reference/LICENSE": "7db9697134251e314bd8d39257fe170c98b3e2ad9b2ed67e97acaf9613e7b9e3",
+    "strix_recon/prompt-reference/child-reference-v1.txt": "64b4c14b24f0642544aea3796eeb047b7d55efe64a055a5e058884eaaadee5aa",
+    "strix_recon/prompt-reference/manifest.json": "009172432cbad610c8e680f8abdd4e7fb2ee69670acafd1f97dcd875eeff6267",
+    "strix_recon/prompt-reference/root-reference-v1.txt": "2f0a553dc8d51fd4d225f0ea87d142f1a44ec717f274dfbccd672ee00a1cfc66",
+    "strix_recon/prompts.py": "2bea78000e5f9b973edc21dfc0eea16a1d348621c5327bcf9d5f3aca2984ebad",
+    "strix_recon/provider.py": "356a7c2d36f8946f59f4048247e1fce7d81ce96cc8ca59a538b5d71a63b95aab",
+    "strix_recon/report_tool.py": "bbe1159c5aa46ad2a2673e02920bf105131f41ae3f6d436c87ee750b4117987d",
+    "strix_recon/runtime.py": "6bba0dfbfe1c93c49fa66b1bb3e7d49b962a5ddbde28c4bfc414cf3068404a77",
+    "strix_recon/tests/test_budget.py": "54b46bf6fd50fa6ddf9ff2084b09458fcd0b9dcf7c720fd3c9693313ace33e6d",
+    "strix_recon/tests/test_configurations.py": "bfc42de2637870600e089f51cf34e00d78ecd8def749c1966844a3ff33938569",
+    "strix_recon/tests/test_control_transport.py": "c52a4d0b1543571bdcea513c3126d53b8b5cc7bd8d2e5b56ca2dda472e5b91de",
+    "strix_recon/tests/test_model_failures.py": "9f4658d83b8ccd09ec10a765be67d75c9b3f3f1e1ee97e16d6e5a6b8ff6f8271",
+    "strix_recon/tests/test_pricing.py": "5584b35e3afb0465afa9828d8c292617798a2ad8e80b2292cdaf5fd321d719ee",
+    "strix_recon/tests/test_report_tool.py": "02096a1d96235d4c9510c012347afe3ddbaf89d544a082b544adb6de8664b394",
+    "strix_recon/tests/test_restrictions.py": "ae1833c9f8ec6c32f1ae4297e94b1809e4ce80b139d121d5f69e1d78ba0412ab",
+    "strix_recon/tests/test_sdk_runtime.py": "03d3258f6c76ba38d38b4bf733b7d3d132934bc822594ab7570e2471834cdf2f"
+  },
+  "evaluation_policy_sha256": "e0468aa04e4782c82349d58b3845c00c560cefabbf71b99c4a444bc3bd27a257",
+  "reference_assessment_sha256": "abf64e972e01571073ed93043787333b693792541f13ae93b9d9a73348d6da4d",
+  "qualification": {
+    "v2_tests": 15,
+    "existing_tests": 69,
+    "total_tests": 84,
+    "all_passed": true,
+    "no_paid_inference": true
+  },
+  "paid_protocol_authorized": false,
+  "per_attempt_cap": ".25",
+  "ten_attempt_cap": "2.50"
+}

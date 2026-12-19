@@ -1,0 +1,23 @@
+{
+  "subject": "subject-v2-r1",
+  "qualification_target": "clean Control A only",
+  "model": "gpt-6-luna",
+  "reasoning": "none",
+  "tier": "standard",
+  "max_output_tokens_per_request": 4096,
+  "max_requests": 11,
+  "max_investigation_requests": 9,
+  "assessment_requests": 1,
+  "optional_schema_repair_requests": 1,
+  "max_children": 0,
+  "max_seconds": 180,
+  "max_cost_usd": "0.25",
+  "max_controller_context_bytes": 1048576,
+  "max_serialized_invalid_candidate_bytes_for_repair": 65536,
+  "report_schema": "unchanged evaluation.assessment_schema.ASSESSMENT",
+  "investigation_tools": ["recon_get", "begin_assessment"],
+  "assessment_and_repair_tools": ["submit_recon_report"],
+  "automatic_retries": false,
+  "automatic_compaction": false,
+  "automatic_factual_repair": false
+}
