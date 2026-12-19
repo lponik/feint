@@ -117,4 +117,3 @@ Temporary demo login codes are printed in the terminal. Restarting the applicati
 | [`evaluation/`](evaluation/) | Reference ground truth, offline evaluation, and scoring |
 | [`recon_reporting/`](recon_reporting/) | Human-readable assessments and comparative reports |
 | [`experiments/`](experiments/) | Experiment launchers and execution configuration |
-
